@@ -619,6 +619,44 @@
     color: #241c16;
     font-weight: 700;
   }
+
+  /* Répertoire */
+  .repertoire { margin-top: 14px; }
+  .rep-search {
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 10px 14px;
+    background: var(--panel-raised);
+    color: var(--text);
+    border: 1px solid var(--rule-dim);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.9rem;
+  }
+  .rep-search:focus-visible { outline: 2px solid var(--rule); outline-offset: 2px; }
+  .rep-count { margin: 0 0 8px; font-size: 0.75rem; color: var(--muted); text-align: left; }
+  .rep-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 420px;
+    overflow-y: auto;
+    text-align: left;
+  }
+  .rep-list li + li { border-top: 1px solid var(--rule-dim); }
+  .rep-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+  .rep-list a::after { content: "PDF ↗"; font-size: 0.68rem; letter-spacing: 0.08em; color: var(--rule); flex: none; }
+  .rep-list a:hover, .rep-list a:focus-visible { background: var(--panel-raised); outline: none; }
+  .rep-empty { padding: 14px 6px; color: var(--muted); font-size: 0.85rem; }
 </style>
 </head>
 <body>
@@ -806,6 +844,16 @@
           <button id="exRestartBtn" type="button" class="secondary">Recommencer</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="card repertoire">
+    <div class="card-inner">
+      <p class="eyebrow">Répertoire</p>
+      <p class="subtitle">Partitions de violon — touchez un titre pour ouvrir le PDF</p>
+      <input type="search" id="repSearch" class="rep-search" placeholder="Rechercher un morceau…" aria-label="Rechercher un morceau" autocomplete="off">
+      <p class="rep-count" id="repCount"></p>
+      <ul class="rep-list" id="repList"></ul>
     </div>
   </div>
 </div>
@@ -1673,6 +1721,40 @@
   }
 
   resetRun();
+})();
+</script>
+
+<script>
+(function () {
+  const PIECES = [{"t":"A Star Is Born – Shallow (accompagnement)","f":"a-star-is-born-Shallow-guitar-acc.pdf"},{"t":"A Thousand Years","f":"A-thousand-years.pdf"},{"t":"Across the Stars","f":"Across-the-stars-.pdf"},{"t":"All of Me","f":"All-of-me.pdf"},{"t":"Aria (Bach)","f":"Aria-de-Bach-.pdf"},{"t":"Ave Maria","f":"Ave-Maria.pdf"},{"t":"Blackbird","f":"Blackbird-jouerduviolon.pdf"},{"t":"Boléro (facile)","f":"Bolero Facile.pdf"},{"t":"Boléro (Ravel)","f":"Ravel - Bolero.pdf"},{"t":"Brahms – Danse hongroise n°5","f":"brahms-hungarian-dance-5-2-violin.pdf"},{"t":"Can't Help Falling in Love","f":"cant-help-falling-in-love-.pdf"},{"t":"Canon (Pachelbel)","f":"Canon.pachelbel.pdf"},{"t":"Carnaval des animaux – Violon 1","f":"CarnavalAnimaux.Violin1.pdf"},{"t":"Carnaval des animaux – Violon 2","f":"CarnavalAnimaux.Violin2.pdf"},{"t":"Carol of the Bells","f":"Carol-of-the-bells.pdf"},{"t":"Chandelier","f":"Chandelier.pdf"},{"t":"Christophe Colomb","f":"Christophe-Colom.pdf"},{"t":"Clair de lune – Violon I (quatuor)","f":"IMSLP965645-PMLP2397-Clair_de_lune_string_quartet-Violin_I.pdf"},{"t":"Comptine d'un autre été","f":"comptine-dun-autre-ete-originale.pdf"},{"t":"Corpse Bride","f":"corpsebride.pdf"},{"t":"Crystallize","f":"crystallize.pdf"},{"t":"Crystallize (facile)","f":"crystallize-easy.pdf"},{"t":"Da Vinci Code – spiccato","f":"Davincicode-spiccato.pdf"},{"t":"Da Vinci Code – Violon 1","f":"Dacinvicodeviolin1.pdf"},{"t":"Da Vinci Code – Violon 2","f":"Davincicodeviolin2.pdf"},{"t":"Don't Stop Me Now","f":"Dont-stop-me-now.pdf"},{"t":"Douce nuit","f":"douce-nuit-2.pdf"},{"t":"E.T.","f":"E.T.pdf"},{"t":"Game of Thrones (1)","f":"Game-of-thrones-Violon-1.pdf"},{"t":"Game of Thrones (2)","f":"Game-of-thrones-Violon.pdf"},{"t":"Gladiator","f":"Gladiator.pdf"},{"t":"Godfather","f":"Godfather.pdf"},{"t":"Hallelujah","f":"Hallelujah.pdf"},{"t":"Harry Potter – Hedwig's Theme","f":"Harry-Potter-Hedwigs-Theme.mus_.pdf"},{"t":"Harry Potter – Hedwig's Theme (solo, toutes parties)","f":"Harry Potter Hedwig_s Theme (solo)all parts.pdf"},{"t":"Harry Potter – thème","f":"Harry-Potter-jouerduviolon.pdf"},{"t":"He's a Pirate","f":"Hes-a-Pirate-Violin-1.pdf"},{"t":"Inception (loop)","f":"Inception-loop-pdf.pdf"},{"t":"James Bond","f":"James-Bond-originale.pdf"},{"t":"Je t'emmène au vent","f":"Jtemmene-au-vent.pdf"},{"t":"Jingle Bell Rock","f":"Jinglebellrock.pdf"},{"t":"Jingle Bells","f":"Jinglebells-2.pdf"},{"t":"Jurassic World","f":"Jurrasic_world.pdf"},{"t":"L'oiseau (Sébastien)","f":"oiseausebastien.pdf"},{"t":"La Casa de Papel","f":"La-casa-de-Papel-jouer-du-violon.com_.pdf"},{"t":"La La Land","f":"La-La-Land-jouer-du-violon.com_.pdf"},{"t":"La valse d'Amélie","f":"la-valse-damelie-jouer-du-violon.pdf"},{"t":"La vie en rose","f":"La-vie-en-rose.pdf"},{"t":"La vie en rose (2025)","f":"La-vie-en-rose-2025.pdf"},{"t":"Le Dernier des Mohicans","f":"Thelastofthemohicans.pdf"},{"t":"Le Lac des cygnes","f":"lac-des-cygnes-Violon.pdf"},{"t":"Le Seigneur des anneaux","f":"The-Lord-of-the-Rings-Violons.pdf"},{"t":"Lift Me Up","f":"Liftmeup.pdf"},{"t":"Lift Me Up (facile)","f":"Liftmeup-easy.pdf"},{"t":"Love Yourself","f":"Love-Yourself.pdf"},{"t":"Minuit, chrétiens","f":"Minuit-Chretiens.pdf"},{"t":"Minuit, chrétiens (facile)","f":"Minuit_Chretienseasy.pdf"},{"t":"Misirlou","f":"Misirlou.pdf"},{"t":"Mission: Impossible","f":"Mission-impossible.pdf"},{"t":"Monti – Csárdás","f":"monti-czardas-violin.pdf"},{"t":"Mutter (Rammstein)","f":"Mutter.pdf"},{"t":"No Time to Die","f":"No-time-to-die.pdf"},{"t":"Ode to Joy (Violon 2)","f":"Ode-To-Joy-Violin-2.pdf"},{"t":"Pavane","f":"Pavane.pdf"},{"t":"Perfect","f":"Perfect.pdf"},{"t":"Petit Papa Noël","f":"petit-papa-noel-2.pdf"},{"t":"Pirates des Caraïbes","f":"Pirates-des-caraibes.pdf"},{"t":"Princess Mononoke","f":"Princess-Mononoke.pdf"},{"t":"Princess Mononoke (thème principal)","f":"Princessmononokemain.pdf"},{"t":"Roméo et Juliette","f":"Romeo-and-Juliet.pdf"},{"t":"Russian Dance – Violon I","f":"IMSLP404769-PMLP03607-Russian_Dance_-_Violin_I.pdf"},{"t":"Saint-Saëns – Le Cygne","f":"saint-saens-carnival-of-the-animals-the-swan-violin-part.pdf"},{"t":"Sally's Song","f":"Sallys_song.pdf"},{"t":"Sérénade (Schubert)","f":"Serenade-Schubert.pdf"},{"t":"Shallow","f":"Shallow.pdf"},{"t":"Skyfall","f":"Skyfall-violon.pdf"},{"t":"Somewhere Over the Rainbow","f":"Somewhere-over-the-rainbow-.pdf"},{"t":"Star Wars – Force Theme","f":"Star-Wars-The-Force-Theme.pdf"},{"t":"Terminator","f":"Terminator.pdf"},{"t":"The Ecstasy of Gold","f":"The-ecstasy-of-Gold.pdf"},{"t":"The Lannisters","f":"The-Lannisters.pdf"},{"t":"The Sound of Silence","f":"The_sound_of_silence.pdf"},{"t":"The Sound of Silence (facile)","f":"The_sound_of_silence-easy.pdf"},{"t":"Thinking Out Loud","f":"Thinking-out-loud.pdf"},{"t":"Titanic","f":"Titanic.pdf"},{"t":"Titanium","f":"Titanium-jouer-du-violon.com_.pdf"},{"t":"Viva la Vida","f":"Viva-la-vida.pdf"},{"t":"Wake Me Up","f":"wake-me-up-p.pdf"},{"t":"Waltz No. 2 (Chostakovitch)","f":"Waltz+No.+2+Free+Violin+Sheet+Music.pdf"},{"t":"Waltz No. 2 (Chostakovitch, version 2)","f":"Waltz_2.pdf"},{"t":"White Christmas","f":"White-Christmas-Partition-complete.pdf"},{"t":"Zombie","f":"Zombie.pdf"}];
+  const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const list = document.getElementById("repList");
+  const count = document.getElementById("repCount");
+  const search = document.getElementById("repSearch");
+  function render() {
+    const q = norm(search.value.trim());
+    const hits = PIECES.filter(p => norm(p.t).includes(q));
+    list.textContent = "";
+    hits.forEach(p => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = "Partitions/" + encodeURIComponent(p.f);
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = p.t;
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    if (!hits.length) {
+      const li = document.createElement("li");
+      li.className = "rep-empty";
+      li.textContent = "Aucun morceau trouvé.";
+      list.appendChild(li);
+    }
+    count.textContent = hits.length + " / " + PIECES.length + " partitions";
+  }
+  search.addEventListener("input", render);
+  render();
 })();
 </script>
 </body>
