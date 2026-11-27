@@ -641,6 +641,8 @@
     padding: 0;
     max-height: 420px;
     overflow-y: auto;
+    color-scheme: dark;
+    scrollbar-color: var(--rule-dim) transparent;
     text-align: left;
   }
   .rep-list li + li { border-top: 1px solid var(--rule-dim); }
@@ -657,11 +659,57 @@
   .rep-list a::after { content: "PDF ↗"; font-size: 0.68rem; letter-spacing: 0.08em; color: var(--rule); flex: none; }
   .rep-list a:hover, .rep-list a:focus-visible { background: var(--panel-raised); outline: none; }
   .rep-empty { padding: 14px 6px; color: var(--muted); font-size: 0.85rem; }
+
+  /* ---- menu & views ---- */
+  .menu {
+    display: flex;
+    gap: 6px;
+    margin: 0 0 18px;
+    padding: 5px;
+    background: var(--panel);
+    border-radius: 12px;
+    border: 1px solid var(--rule-dim);
+  }
+  .menu button {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 6px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border-radius: 8px;
+    transition: none;
+  }
+  .menu button:hover:not(:disabled) { background: var(--panel-raised); color: var(--text); }
+  .menu button[aria-selected="true"] { background: var(--rule); color: #241c16; }
+  .view[hidden] { display: none; }
+  .view .card { margin-top: 0; }
+
+  /* tuner gets the full page in its own view */
+  .tuner-page .tuner { flex: none; width: 100%; }
+  .tuner-page .tuner-inner { display: block; text-align: center; padding: 30px 24px 26px; }
+  .tuner-page .tuner-eyebrow { display: inline; font-size: 0.72rem; }
+  .tuner-page .tuner-switch-row { flex-direction: row; order: 0; justify-content: center; margin: 0 0 24px; gap: 12px; }
+  .tuner-page .tuner-note { font-size: 5rem; }
+  .tuner-page .tuner-note .octave { font-size: 1.4rem; }
+  .tuner-page .tuner-freq { margin: 8px 0 22px; font-size: 0.9rem; }
+  .tuner-page .tuner-cents { font-size: 0.85rem; margin-top: 12px; }
+  .tuner-page .tuner-pegs { display: flex; gap: 8px; margin-top: 20px; padding-top: 18px; }
+  .tuner-page .tuner-peg-tag { font-size: 0.8rem; padding: 5px 14px; }
 </style>
 </head>
 <body>
 <div class="stage">
-  <div class="app">
+  <nav class="menu" role="tablist" aria-label="Menu">
+    <button type="button" role="tab" data-view="accordeur" id="tab-accordeur" aria-controls="view-accordeur">Accordeur</button>
+    <button type="button" role="tab" data-view="gammes" id="tab-gammes" aria-controls="view-gammes">Gammes</button>
+    <button type="button" role="tab" data-view="exercices" id="tab-exercices" aria-controls="view-exercices">Exercices</button>
+    <button type="button" role="tab" data-view="repertoire" id="tab-repertoire" aria-controls="view-repertoire">Répertoire</button>
+  </nav>
+
+  <section class="view tuner-page" id="view-accordeur" role="tabpanel" aria-labelledby="tab-accordeur">
     <div class="tuner">
       <div class="tuner-inner">
         <label class="switch-row tuner-switch-row" for="tunerToggle">
@@ -690,7 +738,9 @@
         </div>
       </div>
     </div>
+  </section>
 
+  <section class="view" id="view-gammes" role="tabpanel" aria-labelledby="tab-gammes" hidden>
     <div class="card practice">
       <div class="card-inner">
         <p class="eyebrow">Gammes</p>
@@ -779,8 +829,9 @@
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
+  <section class="view" id="view-exercices" role="tabpanel" aria-labelledby="tab-exercices" hidden>
   <div class="card exercise-card">
     <div class="card-inner">
       <p class="eyebrow">Exercices</p>
@@ -846,7 +897,9 @@
       </div>
     </div>
   </div>
+  </section>
 
+  <section class="view" id="view-repertoire" role="tabpanel" aria-labelledby="tab-repertoire" hidden>
   <div class="card repertoire">
     <div class="card-inner">
       <p class="eyebrow">Répertoire</p>
@@ -858,6 +911,7 @@
       <p class="rep-count" style="margin-top:6px">Partitions classiques de violinsheetmusic.org et Mutopia Project (domaine public / CC BY-SA : Martini, Paganini, Bach BWV 1041), et Wikimedia Commons / IMSLP (Bach Partita n°2).</p>
     </div>
   </div>
+  </section>
 </div>
 
 <script>
@@ -1757,6 +1811,42 @@
   }
   search.addEventListener("input", render);
   render();
+})();
+</script>
+
+<script>
+(function () {
+  const tabs = Array.from(document.querySelectorAll('.menu [role="tab"]'));
+  const views = tabs.map(t => document.getElementById('view-' + t.dataset.view));
+  const tunerToggle = document.getElementById('tunerToggle');
+  const stoppables = {
+    accordeur: () => { if (tunerToggle.checked) { tunerToggle.checked = false; tunerToggle.dispatchEvent(new Event('change')); } },
+    gammes: () => { const b = document.getElementById('toggleBtn'); if (b.classList.contains('stop')) b.click(); },
+    exercices: () => { const b = document.getElementById('exToggleBtn'); if (b.classList.contains('stop')) b.click(); },
+    repertoire: () => {}
+  };
+  let current = null;
+  function show(name, push) {
+    if (!stoppables[name]) name = 'accordeur';
+    if (current && current !== name) stoppables[current](); // never leave the mic running on a hidden page
+    current = name;
+    tabs.forEach((t, i) => {
+      const on = t.dataset.view === name;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      views[i].hidden = !on;
+    });
+    if (push && location.hash !== '#' + name) history.pushState(null, '', '#' + name);
+    window.scrollTo(0, 0);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.view, true)));
+  tabs.forEach((t, i) => t.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    n.focus(); show(n.dataset.view, true);
+  }));
+  window.addEventListener('popstate', () => show(location.hash.slice(1), false));
+  show(location.hash.slice(1), false);
 })();
 </script>
 </body>
