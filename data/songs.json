@@ -1,0 +1,117 @@
+[
+ {
+  "id": "ode-a-la-joie",
+  "title": "Ode à la joie",
+  "composer": "Beethoven",
+  "category": "Débutant",
+  "level": 1,
+  "bpm": 96,
+  "beatsPerBar": 4,
+  "license": "domaine public",
+  "source": "Mélodie traditionnelle, en ré majeur",
+  "notation": "F#4:1 F#4:1 G4:1 A4:1 | A4:1 G4:1 F#4:1 E4:1 | D4:1 D4:1 E4:1 F#4:1 | F#4:1.5 E4:0.5 E4:2 | F#4:1 F#4:1 G4:1 A4:1 | A4:1 G4:1 F#4:1 E4:1 | D4:1 D4:1 E4:1 F#4:1 | E4:1.5 D4:0.5 D4:2 | E4:1 E4:1 F#4:1 D4:1 | E4:1 F#4:0.5 G4:0.5 F#4:1 D4:1 | E4:1 F#4:0.5 G4:0.5 F#4:1 E4:1 | D4:1 E4:1 A3:2 | F#4:1 F#4:1 G4:1 A4:1 | A4:1 G4:1 F#4:1 E4:1 | D4:1 D4:1 E4:1 F#4:1 | E4:1.5 D4:0.5 D4:2"
+ },
+ {
+  "id": "au-clair-de-la-lune",
+  "title": "Au clair de la lune",
+  "composer": "Traditionnel",
+  "category": "Débutant",
+  "level": 1,
+  "bpm": 88,
+  "beatsPerBar": 4,
+  "license": "domaine public",
+  "source": "Chanson traditionnelle française, en sol majeur",
+  "notation": "G4:1 G4:1 G4:1 A4:1 | B4:2 A4:2 | G4:1 B4:1 A4:1 A4:1 | G4:4 | G4:1 G4:1 G4:1 A4:1 | B4:2 A4:2 | G4:1 B4:1 A4:1 A4:1 | G4:4 | A4:1 A4:1 A4:1 A4:1 | E4:2 E4:2 | A4:1 G4:1 F#4:1 E4:1 | D4:4 | G4:1 G4:1 G4:1 A4:1 | B4:2 A4:2 | G4:1 B4:1 A4:1 A4:1 | G4:4"
+ },
+ {
+  "id": "frere-jacques",
+  "title": "Frère Jacques",
+  "composer": "Traditionnel",
+  "category": "Débutant",
+  "level": 1,
+  "bpm": 104,
+  "beatsPerBar": 4,
+  "license": "domaine public",
+  "source": "Chanson traditionnelle française, en sol majeur",
+  "notation": "G4:1 A4:1 B4:1 G4:1 | G4:1 A4:1 B4:1 G4:1 | B4:1 C5:1 D5:2 | B4:1 C5:1 D5:2 | D5:0.5 E5:0.5 D5:0.5 C5:0.5 B4:1 G4:1 | D5:0.5 E5:0.5 D5:0.5 C5:0.5 B4:1 G4:1 | G4:1 D4:1 G4:2 | G4:1 D4:1 G4:2"
+ },
+ {
+  "id": "vive-le-vent",
+  "title": "Jingle Bells (refrain)",
+  "composer": "J. Pierpont",
+  "category": "Débutant",
+  "level": 2,
+  "bpm": 112,
+  "beatsPerBar": 4,
+  "license": "domaine public",
+  "source": "Refrain, en sol majeur",
+  "notation": "B4:1 B4:1 B4:2 | B4:1 B4:1 B4:2 | B4:1 D5:1 G4:1.5 A4:0.5 | B4:4 | C5:1 C5:1 C5:1.5 C5:0.5 | C5:1 B4:1 B4:1 B4:0.5 B4:0.5 | B4:1 A4:1 A4:1 B4:1 | A4:2 D5:2"
+ },
+ {
+  "id": "twinkle",
+  "title": "Ah ! vous dirai-je, maman (Twinkle Twinkle)",
+  "composer": "Traditionnel",
+  "category": "Débutant",
+  "level": 2,
+  "bpm": 100,
+  "beatsPerBar": 4,
+  "license": "domaine public",
+  "source": "Air traditionnel, en la majeur",
+  "notation": "A4:1 A4:1 E5:1 E5:1 | F#5:1 F#5:1 E5:2 | D5:1 D5:1 C#5:1 C#5:1 | B4:1 B4:1 A4:2 | E5:1 E5:1 D5:1 D5:1 | C#5:1 C#5:1 B4:2 | E5:1 E5:1 D5:1 D5:1 | C#5:1 C#5:1 B4:2 | A4:1 A4:1 E5:1 E5:1 | F#5:1 F#5:1 E5:2 | D5:1 D5:1 C#5:1 C#5:1 | B4:1 B4:1 A4:2"
+ },
+ {
+  "id": "soldiers-joy",
+  "title": "Soldier's Joy",
+  "composer": "Traditionnel",
+  "category": "Folk",
+  "level": 2,
+  "midi": "Midi/soldiers-joy.mid",
+  "track": 1,
+  "license": "domaine public",
+  "source": "Mutopia Project"
+ },
+ {
+  "id": "red-apple-rag",
+  "title": "Red Apple Rag",
+  "composer": "Traditionnel",
+  "category": "Folk",
+  "level": 3,
+  "midi": "Midi/red-apple-rag.mid",
+  "track": 1,
+  "license": "domaine public",
+  "source": "Mutopia Project"
+ },
+ {
+  "id": "canon-pachelbel",
+  "title": "Canon en ré",
+  "composer": "Pachelbel",
+  "category": "Classique",
+  "level": 2,
+  "midi": "Midi/pachelbel-canon.mid",
+  "track": 1,
+  "license": "CC BY-SA",
+  "source": "Mutopia Project – Jim Paterson (mfiles.co.uk)"
+ },
+ {
+  "id": "martini-gavotte",
+  "title": "Gavotte",
+  "composer": "G. B. Martini",
+  "category": "Classique",
+  "level": 3,
+  "midi": "Midi/martini-gavotte.mid",
+  "track": 1,
+  "license": "CC BY-SA",
+  "source": "Mutopia Project"
+ },
+ {
+  "id": "ave-maria-gounod",
+  "title": "Ave Maria (Bach / Gounod)",
+  "composer": "Gounod",
+  "category": "Classique",
+  "level": 3,
+  "midi": "Midi/gounod-ave-maria.mid",
+  "track": 1,
+  "license": "domaine public",
+  "source": "Mutopia Project"
+ }
+]

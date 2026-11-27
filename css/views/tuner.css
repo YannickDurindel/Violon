@@ -1,0 +1,12 @@
+/* ---- tuner ---- */
+.tuner-note { font-family: var(--serif); font-size: 6rem; line-height: 1; text-align: center; min-height: 6rem; transition: color .2s; }
+.tuner-note .octave { font-size: 1.6rem; vertical-align: super; color: var(--muted); }
+.tuner-note.in-tune { color: var(--good-text); } .tuner-note.near-tune { color: var(--rule); }
+.tuner-freq { text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.4em; }
+.tuner-cents { text-align: center; font-size: 1rem; color: var(--muted); min-height: 1.4em; font-variant-numeric: tabular-nums; }
+.tuner-pegs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--rule-dim); }
+.peg { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 70px; padding: 10px 14px; border-radius: 12px; background: var(--panel-raised); color: var(--muted); border: 1px solid transparent; cursor: pointer; font: inherit; transition: background-color .15s, color .15s; }
+.peg .name { font-weight: 700; font-size: 1.05rem; } .peg .hz { font-size: .7rem; }
+.peg:hover { background: var(--panel-hi); color: var(--text); }
+.peg.active { background: var(--rule); color: #241c16; }
+.peg.playing { border-color: var(--text); }

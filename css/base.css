@@ -1,0 +1,103 @@
+/* Violon — design system. Warm "luthier" palette: spruce, maple varnish, ebony.
+   Mobile-first; the menu is a bottom bar on phones and a top bar on desktop. */
+
+:root {
+  --bg: #1a1410;
+  --bg-glow: #2a1f16;
+  --panel: #241c16;
+  --panel-raised: #2c2219;
+  --panel-hi: #382a1d;
+  --rule: #c98a3f;
+  --rule-dim: rgba(201, 138, 63, 0.35);
+  --rule-faint: rgba(201, 138, 63, 0.16);
+  --text: #f3ead9;
+  --muted: #a6927c;
+  --good: #6fae7f;
+  --good-text: #8fcba0;
+  --bad: #c15c53;
+  --bad-text: #e8978f;
+  --s-g: #d4915a; --s-d: #6aa5c8; --s-a: #a98fd0; --s-e: #d4799a;
+  --radius: 14px;
+  --nav-h: 64px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --serif: "Big Caslon", Didot, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Avenir Next", "Century Gothic", Futura, ui-sans-serif, "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse 900px 500px at 50% -10%, var(--bg-glow) 0%, transparent 60%), var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, p { margin: 0; }
+a { color: var(--rule); }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 8px; top: -60px; background: var(--rule); color: #241c16; padding: 8px 14px; border-radius: 8px; z-index: 100; font-weight: 600; }
+.skip:focus { top: 8px; }
+[hidden] { display: none !important; }
+.icon { flex: none; }
+
+/* ---- shell ---- */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 16px;
+  padding: 10px 20px;
+  background: rgba(26, 20, 16, .86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule-faint);
+}
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: var(--serif); font-size: 1.35rem; letter-spacing: .02em; }
+.brand-mark { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(145deg, #dc9c50, #a96f2c); color: #241c16; display: grid; place-items: center; font-size: 1.1rem; font-family: var(--serif); box-shadow: 0 1px 0 rgba(255,255,255,.25) inset; }
+.topbar .spacer { flex: 1; }
+
+.menu { display: flex; gap: 4px; }
+.menu a {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 14px; border-radius: 10px;
+  color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 600; letter-spacing: .03em;
+  transition: background-color .15s, color .15s;
+}
+.menu a:hover { background: var(--panel-raised); color: var(--text); }
+.menu a[aria-current="page"] { background: var(--rule); color: #241c16; }
+
+.icon-btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: transparent; color: var(--muted); border: 1px solid transparent; cursor: pointer; padding: 0; }
+.icon-btn:hover { background: var(--panel-raised); color: var(--text); }
+
+main { padding: 24px 20px 56px; max-width: 980px; margin: 0 auto; outline: none; }
+.view { max-width: 620px; margin: 0 auto; animation: fadein .25s var(--ease); }
+.view.wide { max-width: 940px; }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 720px) {
+  .topbar { padding: 8px 14px; }
+  .menu {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; gap: 0; justify-content: space-around;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(26, 20, 16, .96); backdrop-filter: blur(12px); border-top: 1px solid var(--rule-dim);
+  }
+  .menu a { flex: 1; flex-direction: column; gap: 3px; padding: 6px 2px; font-size: .66rem; letter-spacing: 0; border-radius: 8px; text-align: center; min-width: 0; }
+  .menu a[aria-current="page"] { background: transparent; color: var(--rule); }
+  .menu a[aria-current="page"] .icon { transform: translateY(-1px); }
+  main { padding: 16px 14px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom)); }
+}
+
+/* ---- cards: the "purfling" double line of a violin's edge ---- */
+.card { position: relative; background: var(--panel); padding: 3px; border-radius: var(--radius); margin: 0 0 16px; }
+.card::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--rule-dim); border-radius: 10px; pointer-events: none; }
+.card-inner { position: relative; padding: 28px 26px 24px; }
+@media (max-width: 420px) { .card-inner { padding: 24px 16px 20px; } }
+.eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--rule); text-align: center; margin-bottom: 6px; }
+.title { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; text-align: center; margin-bottom: 4px; }
+.subtitle { font-size: .86rem; color: var(--muted); text-align: center; margin-bottom: 20px; }
+.divider { height: 1px; background: var(--rule-dim); margin: 20px 0; border: 0; }
+.center { text-align: center; }
+.muted { color: var(--muted); }
+.small { font-size: .8rem; }
