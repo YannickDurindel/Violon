@@ -68,6 +68,7 @@
   "rawMax": 83,
   "lastMidi": 67,
   "movements": 1,
+  "suspectParts": false,
   "pages": 1,
   "totalPages": 1
  },

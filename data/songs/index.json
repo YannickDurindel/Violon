@@ -1,5 +1,171 @@
 [
  {
+  "pieceId": "a-star-is-born-shallow-accompagnement",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "non pris en charge : piano seul / accompagnement (pas de partie de violon)"
+  ],
+  "unsupported": true
+ },
+ {
+  "pieceId": "a-thousand-years",
+  "file": "a-thousand-years.json",
+  "confidence": "failed",
+  "notes": 210,
+  "bars": 33,
+  "bpm": 90,
+  "warnings": [
+   "métrique corrigée d'après les notes : 4 -> 6 temps par mesure",
+   "aucune métrique lue (4/4 supposé)",
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
+   "échec finalNote : dernière note pc 0, tonique 10/7 (-2 altérations)"
+  ]
+ },
+ {
+  "pieceId": "accolay-concerto-n1-en-la-mineur",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "across-the-stars",
+  "file": "across-the-stars.json",
+  "confidence": "failed",
+  "notes": 131,
+  "bars": 56,
+  "bpm": 90,
+  "warnings": [
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
+   "échec barFill : 41/56 mesures complètes (73 %, min 90 %)"
+  ]
+ },
+ {
+  "pieceId": "all-of-me",
+  "file": "all-of-me.json",
+  "confidence": "auto",
+  "notes": 195,
+  "bars": 57,
+  "bpm": 90,
+  "warnings": [
+   "tempo absent : 90 par défaut"
+  ]
+ },
+ {
+  "pieceId": "aria-bach",
+  "file": "aria-bach.json",
+  "confidence": "auto",
+  "notes": 187,
+  "bars": 22,
+  "bpm": 90,
+  "warnings": [
+   "reprises développées",
+   "tempo absent : 90 par défaut"
+  ]
+ },
+ {
+  "pieceId": "ave-maria",
+  "file": "ave-maria.json",
+  "confidence": "failed",
+  "notes": 97,
+  "bars": 27,
+  "bpm": 90,
+  "warnings": [
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures"
+  ]
+ },
+ {
+  "pieceId": "bach-air-sur-la-corde-de-sol-violon-piano",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "bach-concerto-en-la-mineur-bwv-1041-partie-soliste",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "bach-concerto-en-mi-majeur-bwv-1042",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "bach-concerto-pour-deux-violons-bwv-1043-violon-1",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "bach-concerto-pour-deux-violons-bwv-1043-violon-2",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "bach-gavotte-en-rondeau-partita-n3-violon-seul",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "bach-gavotte-en-sol-mineur",
+  "file": "bach-gavotte-en-sol-mineur.json",
+  "confidence": "failed",
+  "notes": 297,
+  "bars": 52,
+  "bpm": 90,
+  "warnings": [
+   "reprises développées",
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
+   "échec barFill : 43/52 mesures complètes (83 %, min 90 %)"
+  ]
+ },
+ {
   "pieceId": "bach-menuet-en-sol-majeur",
   "file": "bach-menuet-en-sol-majeur.json",
   "confidence": "auto",
@@ -10,6 +176,1528 @@
    "tempo illisible (9) ignoré",
    "reprises développées",
    "tempo estimé d'après « Moderato » : 100"
+  ]
+ },
+ {
+  "pieceId": "bach-menuet-en-sol-mineur",
+  "file": "bach-menuet-en-sol-mineur.json",
+  "confidence": "failed",
+  "notes": 260,
+  "bars": 64,
+  "bpm": 96,
+  "warnings": [
+   "reprises développées",
+   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
+   "échec barFill : 53/64 mesures complètes (83 %, min 90 %)",
+   "échec finalNote : dernière note pc 9, tonique 10/7 (-2 altérations)"
+  ]
+ },
+ {
+  "pieceId": "bach-musette-en-re-majeur",
+  "file": "bach-musette-en-re-majeur.json",
+  "confidence": "auto",
+  "notes": 254,
+  "bars": 56,
+  "bpm": 90,
+  "warnings": [
+   "reprises développées",
+   "tempo absent : 90 par défaut"
+  ]
+ },
+ {
+  "pieceId": "bach-partita-n2-bwv-1004-chaconne",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "beethoven-concerto-en-re-majeur-op-61",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "beethoven-menuet-du-septuor-op-20-violon-piano",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "beethoven-romance-n1-en-sol-majeur-op-40",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "beethoven-romance-n2-en-fa-majeur-op-50",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "beethoven-sonate-a-kreutzer-op-47",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "blackbird",
+  "file": "blackbird.json",
+  "confidence": "failed",
+  "notes": 89,
+  "bars": 93,
+  "bpm": 90,
+  "warnings": [
+   "métrique corrigée d'après les notes : 4 -> 1 temps par mesure",
+   "reprises développées",
+   "aucune métrique lue (4/4 supposé)",
+   "tempo absent : 90 par défaut",
+   "échec finalNote : dernière note pc 2, tonique 0/9 (0 altérations)",
+   "échec length : 93 mesures pour 1 page(s) (93.0/page, attendu 2–70)"
+  ]
+ },
+ {
+  "pieceId": "bolero-facile",
+  "file": "bolero-facile.json",
+  "confidence": "failed",
+  "notes": 99,
+  "bars": 21,
+  "bpm": 90,
+  "warnings": [
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
+   "échec barFill : 18/21 mesures complètes (86 %, min 90 %)",
+   "échec finalNote : dernière note pc 2, tonique 0/9 (0 altérations)"
+  ]
+ },
+ {
+  "pieceId": "bolero-ravel",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "braga-serenade-de-l-ange-violon-piano",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "brahms-concerto-en-re-majeur-op-77",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "brahms-danse-hongroise-n5",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "bruch-concerto-n1-en-sol-mineur",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "can-t-help-falling-in-love",
+  "file": "can-t-help-falling-in-love.json",
+  "confidence": "failed",
+  "notes": 123,
+  "bars": 46,
+  "bpm": 90,
+  "warnings": [
+   "métrique corrigée d'après les notes : 4 -> 6 temps par mesure",
+   "aucune métrique lue (4/4 supposé)",
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
+   "échec finalNote : dernière note pc 4, tonique 2/11 (2 altérations)"
+  ]
+ },
+ {
+  "pieceId": "canon-pachelbel",
+  "file": "canon-pachelbel.json",
+  "confidence": "failed",
+  "notes": 229,
+  "bars": 31,
+  "bpm": 90,
+  "warnings": [
+   "2 parties, retenue : « _2_ »",
+   "parties multiples sans nom d'instrument (étiquettes de systèmes lues par l'OCR ?) : relancer avec --no-ocr",
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures"
+  ]
+ },
+ {
+  "pieceId": "carnaval-des-animaux-violon-1",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "carnaval-des-animaux-violon-2",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "carol-of-the-bells",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "chandelier",
+  "file": "chandelier.json",
+  "confidence": "failed",
+  "notes": 216,
+  "bars": 38,
+  "bpm": 90,
+  "warnings": [
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
+   "échec barFill : 33/38 mesures complètes (87 %, min 90 %)"
+  ]
+ },
+ {
+  "pieceId": "christophe-colomb",
+  "file": "christophe-colomb.json",
+  "confidence": "auto",
+  "notes": 149,
+  "bars": 50,
+  "bpm": 90,
+  "warnings": [
+   "tempo absent : 90 par défaut"
+  ]
+ },
+ {
+  "pieceId": "clair-de-lune-violon-i-quatuor",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "comptine-d-un-autre-ete",
+  "file": "comptine-d-un-autre-ete.json",
+  "confidence": "auto",
+  "notes": 201,
+  "bars": 30,
+  "bpm": 90,
+  "warnings": [
+   "reprises développées",
+   "tempo absent : 90 par défaut"
+  ]
+ },
+ {
+  "pieceId": "corelli-la-folia",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "corpse-bride",
+  "file": "corpse-bride.json",
+  "confidence": "auto",
+  "notes": 198,
+  "bars": 60,
+  "bpm": 90,
+  "warnings": [
+   "reprises développées",
+   "métriques multiples : 6/8, 3/8",
+   "tempo absent : 90 par défaut"
+  ]
+ },
+ {
+  "pieceId": "crystallize",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "crystallize-facile",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "da-vinci-code-spiccato",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "da-vinci-code-violon-1",
+  "file": "da-vinci-code-violon-1.json",
+  "confidence": "failed",
+  "notes": 145,
+  "bars": 61,
+  "bpm": 90,
+  "warnings": [
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
+   "échec barFill : 19/61 mesures complètes (31 %, min 90 %)",
+   "échec finalNote : dernière note pc 7, tonique 5/2 (-1 altérations)"
+  ]
+ },
+ {
+  "pieceId": "da-vinci-code-violon-2",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "danse-de-la-fee-dragee-piano",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "non pris en charge : piano seul / accompagnement (pas de partie de violon)"
+  ],
+  "unsupported": true
+ },
+ {
+  "pieceId": "don-t-stop-me-now",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "douce-nuit",
+  "file": "douce-nuit.json",
+  "confidence": "failed",
+  "notes": 92,
+  "bars": 52,
+  "bpm": 90,
+  "warnings": [
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures"
+  ]
+ },
+ {
+  "pieceId": "drigo-valse-bluette-violon-piano",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "e-t",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "eccles-sonate-en-sol-mineur",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "elgar-salut-d-amour-violon-piano",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "game-of-thrones",
+  "file": "game-of-thrones.json",
+  "confidence": "auto",
+  "notes": 223,
+  "bars": 45,
+  "bpm": 90,
+  "warnings": [
+   "tempo absent : 90 par défaut"
+  ]
+ },
+ {
+  "pieceId": "gladiator",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "godfather",
+  "file": "godfather.json",
+  "confidence": "failed",
+  "notes": 102,
+  "bars": 21,
+  "bpm": 90,
+  "warnings": [
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures"
+  ]
+ },
+ {
+  "pieceId": "gossec-gavotte-violon-piano",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "haendel-largo-xerxes-violon-piano",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "hallelujah",
+  "file": "hallelujah.json",
+  "confidence": "failed",
+  "notes": 167,
+  "bars": 32,
+  "bpm": 90,
+  "warnings": [
+   "métrique corrigée d'après les notes : 4 -> 6 temps par mesure",
+   "aucune métrique lue (4/4 supposé)",
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures"
+  ]
+ },
+ {
+  "pieceId": "harry-potter-hedwig-s-theme-doigtes",
+  "file": "harry-potter-hedwig-s-theme-doigtes.json",
+  "confidence": "auto",
+  "notes": 60,
+  "bars": 33,
+  "bpm": 90,
+  "warnings": [
+   "tempo absent : 90 par défaut"
+  ]
+ },
+ {
+  "pieceId": "harry-potter-hedwig-s-theme-solo-complet",
+  "file": "harry-potter-hedwig-s-theme-solo-complet.json",
+  "confidence": "failed",
+  "notes": 141,
+  "bars": 53,
+  "bpm": 90,
+  "warnings": [
+   "métriques multiples : 3/8, 4/4",
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures"
+  ]
+ },
+ {
+  "pieceId": "haydn-serenade-violon-piano",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "he-s-a-pirate",
+  "file": "he-s-a-pirate.json",
+  "confidence": "failed",
+  "notes": 281,
+  "bars": 106,
+  "bpm": 90,
+  "warnings": [
+   "tempo absent : 90 par défaut",
+   "échec length : 106 mesures pour 1 page(s) (106.0/page, attendu 2–70)"
+  ]
+ },
+ {
+  "pieceId": "inception-loop",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "james-bond",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "je-t-emmene-au-vent",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : Audiveris n'a produit aucun MusicXML"
+  ]
+ },
+ {
+  "pieceId": "jingle-bell-rock",
+  "file": "jingle-bell-rock.json",
+  "confidence": "failed",
+  "notes": 136,
+  "bars": 32,
+  "bpm": 90,
+  "warnings": [
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures"
+  ]
+ },
+ {
+  "pieceId": "jingle-bells",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "jurassic-world",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "kreisler-caprice-viennois",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "kreisler-la-gitana",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "kreisler-liebesfreud",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "kreisler-prelude-et-allegro-a-la-maniere-de-pugnani",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "kreutzer-42-etudes-violon-seul",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "l-oiseau-sebastien",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "la-casa-de-papel",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "la-la-land",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "la-valse-d-amelie",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "la-vie-en-rose",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "la-vie-en-rose-2025",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "le-cygne-saint-saens",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "le-dernier-des-mohicans",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "le-lac-des-cygnes",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "le-seigneur-des-anneaux",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "lift-me-up",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "lift-me-up-facile",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "love-yourself",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "martini-gavotte",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "mascagni-intermezzo-cavalleria-rusticana-violon-piano",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "massenet-meditation-de-thais",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "mendelssohn-concerto-en-mi-mineur-op-64",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "minuit-chretiens",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "minuit-chretiens-facile",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "misirlou",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "mission-impossible",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "monti-csardas",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "mozart-concerto-n3-en-sol-majeur-k-216",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "mozart-concerto-n5-en-la-majeur-k-219",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "mozart-menuet-divertimento-k-334-violon-piano",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "mutter-rammstein",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "no-time-to-die",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "ode-to-joy-violon-2",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "paganini-caprice-n24",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "paganini-la-campanella",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "paganini-perpetuum-mobile-violon-seul",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "pavane",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "perfect",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "petit-papa-noel",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "pirates-des-caraibes",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "princess-mononoke",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "princess-mononoke-theme-principal",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "red-apple-rag-violon-traditionnel",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "rieding-concertino-en-style-hongrois-op-21-violon-piano",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "rieding-concerto-n2-en-si-mineur-op-35",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "romeo-et-juliette",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "russian-dance-violon-i",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "saint-saens-introduction-et-rondo-capriccioso",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "sally-s-song",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "sarasate-zigeunerweisen-op-20",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "schubert-serenade-standchen-violon-piano",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "schumann-traumerei-violon-piano",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "seitz-concerto-d-eleve-n2-en-sol-majeur",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "seitz-concerto-d-eleve-n3-en-sol-mineur",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "serenade-schubert",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "shallow",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "skyfall",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "soldier-s-joy-violon-traditionnel",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "somewhere-over-the-rainbow",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "star-wars-force-theme",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "tartini-sonate-le-trille-du-diable",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "tchaikovski-concerto-en-re-majeur",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "terminator",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "the-ecstasy-of-gold",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "the-lannisters",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "the-sound-of-silence",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "the-sound-of-silence-facile",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "thinking-out-loud",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "titanic",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "titanium",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "viva-la-vida",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "vivaldi-les-quatre-saisons-l-automne",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "vivaldi-les-quatre-saisons-l-ete",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "vivaldi-les-quatre-saisons-l-hiver",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "vivaldi-les-quatre-saisons-le-printemps",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "wake-me-up",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "waltz-no-2-chostakovitch",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "waltz-no-2-chostakovitch-version-2",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "white-christmas",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "wieniawski-legende-op-17",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
+  ]
+ },
+ {
+  "pieceId": "zombie",
+  "file": null,
+  "confidence": "failed",
+  "notes": 0,
+  "bars": 0,
+  "bpm": 0,
+  "warnings": [
+   "OMR : pas encore traité"
   ]
  }
 ]

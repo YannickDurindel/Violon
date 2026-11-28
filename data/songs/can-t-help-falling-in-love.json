@@ -1,0 +1,93 @@
+{
+ "pieceId": "can-t-help-falling-in-love",
+ "title": "Can't Help Falling in Love",
+ "composer": "",
+ "category": "Pop & films",
+ "bpm": 90,
+ "beatsPerBar": 6,
+ "totalBeats": 274,
+ "source": "OMR de Partitions/cant-help-falling-in-love-.pdf",
+ "confidence": "failed",
+ "checks": {
+  "notes": {
+   "pass": true,
+   "detail": "123 notes (min 8)"
+  },
+  "wholeBars": {
+   "pass": false,
+   "detail": "la somme des mesures n'est pas un nombre entier de mesures"
+  },
+  "barFill": {
+   "pass": true,
+   "detail": "43/46 mesures complètes (93 %, min 90 %)"
+  },
+  "range": {
+   "pass": true,
+   "detail": "0 note(s) hors tessiture violon (G3–E7) sur 123, brutes 57–85"
+  },
+  "tempo": {
+   "pass": true,
+   "detail": "90 bpm (défaut)"
+  },
+  "complete": {
+   "pass": true,
+   "detail": "toutes les pages transcrites"
+  },
+  "finalNote": {
+   "pass": false,
+   "detail": "dernière note pc 4, tonique 2/11 (2 altérations)"
+  },
+  "leaps": {
+   "pass": true,
+   "detail": "0 saut(s) > 2 octaves (max 2)"
+  },
+  "length": {
+   "pass": true,
+   "detail": "46 mesures pour 1 page(s) (46.0/page, attendu 2–70)"
+  }
+ },
+ "warnings": [
+  "métrique corrigée d'après les notes : 4 -> 6 temps par mesure",
+  "aucune métrique lue (4/4 supposé)",
+  "tempo absent : 90 par défaut"
+ ],
+ "meta": {
+  "partName": "Voice",
+  "staves": 1,
+  "tempoDefaulted": true,
+  "timeSignature": "6 temps (corrigé)",
+  "keyFifths": 2,
+  "mode": "major",
+  "bars": 46,
+  "barsOk": 43,
+  "barsChecked": 46,
+  "wholeBars": false,
+  "pickup": 4,
+  "folded": 0,
+  "rawMin": 57,
+  "rawMax": 85,
+  "lastMidi": 64,
+  "movements": 1,
+  "suspectParts": false,
+  "pages": 1,
+  "totalPages": 1
+ },
+ "notes": [
+  [62,10,3],[69,13,3],[62,16,5],[64,21,0.5],[66,21.5,0.5],[67,22,3],[66,25,3],[64,28,3],
+  [64,31,2.5],[57,33.5,0.5],[59,34,3],[61,37,3],[62,40,3],[64,43,1],[66,44,1],[67,45,1],
+  [66,46,3],[64,49,3],[74,58,3],[81,61,3],[74,64,5],[76,69,0.5],[78,69.5,0.5],[79,70,3],
+  [78,73,3],[76,76,3],[76,79,2.5],[69,81.5,0.5],[71,82,3],[73,85,3],[74,88,3],[76,91,1],
+  [78,92,1],[79,93,1],[78,94,3],[76,97,3],[61,106,1],[66,107,1],[69,108,0.5],[73,108.5,0.5],
+  [71,109,3],[61,112,1],[66,113,1],[69,114,0.5],[73,114.5,0.5],[71,115,3],[61,118,1],[66,119,1],
+  [69,120,0.5],[73,120.5,0.5],[71,121,3],[69,124,4],[66,128,1],[69,129,0.5],[66,129.5,1],[67,130.5,4],
+  [62,136,3],[69,139,3],[62,142,5],[64,147,0.5],[66,147.5,0.5],[67,148,3],[66,151,3],[64,154,3],
+  [64,157,2.5],[69,159.5,0.5],[71,160,3],[73,163,3],[74,166,3],[76,169,1],[78,170,1],[79,171,1],
+  [78,172,3],[76,175,3],[73,178,1],[78,179,1],[81,180,0.5],[85,180.5,0.5],[83,181,3],[73,184,1],
+  [78,185,1],[81,186,0.5],[85,186.5,0.5],[83,187,3],[73,190,1],[78,191,1],[81,192,0.5],[85,192.5,0.5],
+  [83,193,3],[81,196,4],[78,200,1],[81,201,0.5],[78,201.5,1],[79,202.5,2.5],[81,205,3],[62,208,3],
+  [69,211,3],[62,214,5],[64,219,0.5],[66,219.5,0.5],[67,220,3],[66,223,3],[64,226,3],[64,229,2.5],
+  [57,231.5,0.5],[59,232,3],[61,235,3],[62,238,3],[64,241,1],[66,242,1],[67,243,1],[66,244,3],
+  [64,247,3],[62,250,5.5],[57,255.5,0.5],[59,256,3],[61,259,3],[62,262,3],[67,265,1],[66,266,1],
+  [67,267,1],[66,268,3],[64,271,3]
+ ]
+}

@@ -285,7 +285,7 @@ export function convertMusicXml(docs, opts = {}) {
   let staffCount = 1, parsedDocs = 0;
   const playedMeasures = [];
   const readParts = [];
-  let timeCorrected = false;
+  let timeCorrected = false, suspectParts = false;
   let carry = {}; // attributes (time, key, divisions) persist from one movement to the next
 
   for (const xml of docs) {
@@ -298,7 +298,11 @@ export function convertMusicXml(docs, opts = {}) {
     carry = part.state;
     parsedDocs++;
     if (!partName) partName = pick.name;
-    if (pick.partCount > 1) warnings.add(`${pick.partCount} parties, retenue : « ${pick.name || "1re"} »`);
+    if (pick.partCount > 1) {
+      warnings.add(`${pick.partCount} parties, retenue : « ${pick.name || "1re"} »`);
+      const names = kids(kid(root, "part-list"), "score-part").map(sp => txt(sp, "part-name") || "");
+      if (names.every(nm => !VIOLIN_NAME.test(nm) && !ACC_NAME.test(nm))) { suspectParts = true; warnings.add("parties multiples sans nom d'instrument (étiquettes de systèmes lues par l'OCR ?) : relancer avec --no-ocr"); }
+    }
     if (!tempoWord && part.tempoWord) tempoWord = part.tempoWord;
     if (tempo === undefined && part.tempo > 0) { tempo = part.tempo; tempoFromSound = part.tempoFromSound; }
     part.warnings.forEach(w => warnings.add(w));
@@ -422,7 +426,7 @@ export function convertMusicXml(docs, opts = {}) {
       partName, staves: staffCount, tempoDefaulted, timeSignature: timeCorrected ? `${beatsPerBar} temps (corrigé)` : `${timeM.beats}/${timeM.beatType}`,
       keyFifths: fifths ?? 0, mode, bars, barsOk, barsChecked, wholeBars, pickup: r(pickup),
       folded: fold.folded, rawMin, rawMax, lastMidi: lastNote ? lastNote[0] : null,
-      movements: parsedDocs,
+      movements: parsedDocs, suspectParts,
     },
     warnings: [...warnings],
   };

@@ -1,0 +1,83 @@
+{
+ "pieceId": "harry-potter-hedwig-s-theme-doigtes",
+ "title": "Harry Potter – Hedwig's Theme (doigtés)",
+ "composer": "",
+ "category": "Pop & films",
+ "bpm": 90,
+ "beatsPerBar": 3,
+ "totalBeats": 97,
+ "source": "OMR de Partitions/Harry-Potter-Hedwigs-Theme.mus_.pdf",
+ "confidence": "auto",
+ "checks": {
+  "notes": {
+   "pass": true,
+   "detail": "60 notes (min 8)"
+  },
+  "wholeBars": {
+   "pass": true,
+   "detail": "nombre de mesures entier (anacrouse admise)"
+  },
+  "barFill": {
+   "pass": true,
+   "detail": "33/33 mesures complètes (100 %, min 90 %)"
+  },
+  "range": {
+   "pass": true,
+   "detail": "0 note(s) hors tessiture violon (G3–E7) sur 60, brutes 59–74"
+  },
+  "tempo": {
+   "pass": true,
+   "detail": "90 bpm (défaut)"
+  },
+  "complete": {
+   "pass": true,
+   "detail": "toutes les pages transcrites"
+  },
+  "finalNote": {
+   "pass": true,
+   "detail": "dernière note pc 4, tonique 7/4 (1 altérations)"
+  },
+  "leaps": {
+   "pass": true,
+   "detail": "0 saut(s) > 2 octaves (max 2)"
+  },
+  "length": {
+   "pass": true,
+   "detail": "33 mesures pour 1 page(s) (33.0/page, attendu 2–70)"
+  }
+ },
+ "warnings": [
+  "tempo absent : 90 par défaut"
+ ],
+ "meta": {
+  "partName": "Voice",
+  "staves": 1,
+  "tempoDefaulted": true,
+  "timeSignature": "3/4",
+  "keyFifths": 1,
+  "mode": "major",
+  "bars": 33,
+  "barsOk": 33,
+  "barsChecked": 33,
+  "wholeBars": true,
+  "pickup": 1,
+  "folded": 0,
+  "rawMin": 59,
+  "rawMax": 74,
+  "lastMidi": 64,
+  "movements": 1,
+  "suspectParts": false,
+  "pages": 1,
+  "totalPages": 1
+ },
+ "notes": [
+  [59,0,1],[64,1,1.5],[67,2.5,0.5],[66,3,1],[64,4,2],[71,6,1],[69,7,3],[66,10,3],
+  [64,13,1.5],[67,14.5,0.5],[66,15,1],[62,16,2],[65,18,1],[59,19,5],[59,24,1],[64,25,1.5],
+  [67,26.5,0.5],[66,27,1],[64,28,2],[71,30,1],[74,31,2],[73,33,1],[72,34,2],[68,36,1],
+  [72,37,1.5],[71,38.5,0.5],[70,39,1],[59,40,2],[67,42,1],[64,43,5],[67,48,1],[71,49,2],
+  [67,51,1],[71,52,2],[67,54,1],[72,55,2],[71,57,1],[70,58,2],[66,60,1],[67,61,1.5],
+  [71,62.5,0.5],[70,63,1],[59,64,2],[59,66,1],[71,67,5],[67,72,1],[71,73,2],[67,75,1],
+  [71,76,2],[67,78,1],[74,79,2],[73,81,1],[72,82,2],[68,84,1],[72,85,1.5],[71,86.5,0.5],
+  [70,87,1],[59,88,2],[67,90,1],[64,91,6]
+ ]
+}

@@ -5,7 +5,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 VER="${AUDIVERIS_VERSION:-5.11.0}"
 DEB="Audiveris-${VER}-ubuntu24.04-x86_64.deb"
 V="$HERE/vendor"
-mkdir -p "$V/dl" "$V/root" "$V/tessdata"
+mkdir -p "$V/dl" "$V/root" "$V/tessdata" "$V/tessdata-none"  # tessdata-none: empty dir = OCR disabled (run-omr --no-ocr)
 if [ ! -x "$V/root/opt/audiveris/bin/Audiveris" ]; then
   [ -f "$V/dl/$DEB" ] || curl -fL -o "$V/dl/$DEB" "https://github.com/Audiveris/audiveris/releases/download/${VER}/${DEB}"
   dpkg-deb -x "$V/dl/$DEB" "$V/root"
