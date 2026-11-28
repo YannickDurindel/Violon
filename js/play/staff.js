@@ -135,7 +135,7 @@ export class StaffRenderer {
     const topExt = topS / 2 + 3.3;                         // + fingers row + bar numbers
     const botExt = -botS / 2 + 2.3;                        // + note names row
     const total = topExt + botExt;
-    const space = clamp(Math.min((H - 10) / total, W / 31), 5.5, 13);
+    const space = clamp(Math.min((H - 10) / total, W / 31), 5.5, 10);   // small staff: more music per screen
     const padTop = (H - total * space) / 2;
     const yBottom = padTop + topExt * space;
     const ks = m.key.signature.length;
@@ -146,7 +146,7 @@ export class StaffRenderer {
     const keyX = clefX + 2.7 * space + 0.5 * space;
     const tsX = keyX + (ks ? ks * 1.15 + 0.5 : 0) * space;
     const header = tsX + (tsW + 0.9) * space;
-    const ppb = clamp((W - header) / 11, (W < 520 ? 2.5 : 3.2) * space, 6.5 * space);   // ~11 beats on screen: slower scrolling, easier to read
+    const ppb = clamp((W - header) / 16, (W < 520 ? 2.2 : 2.8) * space, 6.5 * space);   // ~16 beats on screen: much slower scrolling
     const nowX = header + Math.min(1.0 * ppb, (W - header) * 0.22);
     this.lay = { space, yBottom, header, ppb, nowX, clefX, keyX, tsX, tsW, topS, botS, topExt, botExt, barOff: 0.55 * space };
     // cached header fade

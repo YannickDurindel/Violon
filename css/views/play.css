@@ -46,7 +46,7 @@
 .mic-meter .bar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .08s linear; }
 
 /* "Partition" view: black notes on white paper, lower and wider than the bar view */
-.stage-box.paper { background: #fbf8f0; border-color: rgba(21, 17, 13, 0.35); }
-.stage-box.paper canvas { height: clamp(150px, 24vh, 210px); }
+.stage-box.paper { background: #fbf8f0; border-color: rgba(21, 17, 13, 0.35); margin-left: -22px; margin-right: -22px; }   /* breaks out of the card padding: the music uses the full width */
+.stage-box.paper canvas { height: clamp(130px, 20vh, 170px); }
 .stage-box.paper .stage-overlay .big { color: #15110d; text-shadow: 0 2px 14px rgba(251, 248, 240, 0.9); }
-@media (max-width: 560px) { .stage-box.paper canvas { height: clamp(140px, 22vh, 190px); } }
+@media (max-width: 560px) { .stage-box.paper { margin-left: -14px; margin-right: -14px; } .stage-box.paper canvas { height: clamp(120px, 19vh, 160px); } }
