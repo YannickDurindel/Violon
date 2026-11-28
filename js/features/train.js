@@ -19,7 +19,8 @@ class Trainer {
     this.ctx = ctx; this.kind = kind; this.owner = "train-" + kind;
     this.scalesMode = kind === "scales";
     this.sharps = 0; this.mode = "step"; this.roundTrip = false; this.loop = false;
-    this.running = false; this.off = null;
+    this.running = false; this.off = null; this.offStatus = null;
+    this.token = 0;   // bumped on every stop: a start() finishing late sees it changed and backs out
     this.entries = []; this.allEntries = []; this.lapCount = 0; this.idx = 0; this.startedAt = 0;
     this.capture = null;
     this.detector = new StableNoteDetector();
@@ -54,7 +55,7 @@ class Trainer {
     this.meter = centsMeter();
     this.startBtn = h("button", { class: "btn big", type: "button", onclick: () => this.onStartStop() }, icon("mic", 20), "Démarrer");
     this.captureBtn = h("button", { class: "btn secondary", type: "button", hidden: true, onclick: () => this.beginCapture() }, "Capturer la note");
-    this.status = h("div", { class: "status", role: "status" }, "Choisissez un programme et un mode, puis démarrez.");
+    this.status = h("div", { class: "status", role: "status", "aria-live": "polite" }, "Choisissez un programme et un mode, puis démarrez.");
     this.results = h("div", { class: "results", hidden: true });
 
     this.el = h("div", { class: "card" }, h("div", { class: "card-inner" },
@@ -99,12 +100,13 @@ class Trainer {
     if (this.idx == null || this.idx >= this.seq.midi.length) return;
     const { name, octave } = midiToName(this.seq.midi[this.idx]);
     const where = `corde de ${this.seq.string[this.idx]} · ${fingerLabel(this.seq.finger[this.idx])}`;
+    const spoken = name.replace("#", "♯");
     if (this.scalesMode) {
-      this.noteEl.replaceChildren(name.replace("#", "♯"), h("span", { class: "octave" }, String(octave)));
-      this.caption.textContent = `Note ${this.idx + 1} / ${this.seq.midi.length} · ${where}`;
+      this.noteEl.replaceChildren(spoken, h("span", { class: "octave" }, String(octave)));
+      this.caption.textContent = `À jouer : ${spoken}${octave} · note ${this.idx + 1} sur ${this.seq.midi.length} · ${where}`;
     } else {
-      this.noteEl.textContent = name.replace("#", "♯");
-      this.caption.textContent = `Note n°${this.entries.length + 1} · ${where}`;
+      this.noteEl.textContent = spoken;
+      this.caption.textContent = `À jouer : ${spoken} · note n°${this.entries.length + 1} · ${where}`;
       this.renderGrid();
     }
     this.noteEl.className = "note-display";
@@ -130,10 +132,13 @@ class Trainer {
   }
 
   async start() {
+    if (this.running || this.startBtn.disabled) return;
+    const my = ++this.token;
     this.startBtn.disabled = true;
     const ok = await this.ctx.mic.acquire(this.owner);
+    if (my !== this.token) { if (ok) this.ctx.mic.release(this.owner); return; }   // screen left / tab switched while the prompt was open
     this.startBtn.disabled = false;
-    if (!ok) { this.status.textContent = this.ctx.mic.error; this.status.classList.add("error"); return; }
+    if (!ok) { this.status.textContent = this.ctx.mic.error || "Impossible d'accéder au micro."; this.status.classList.add("error"); return; }
     this.status.classList.remove("error");
     this.running = true; this.startedAt = performance.now();
     this.resetView();
@@ -152,6 +157,9 @@ class Trainer {
         : "Écoute en cours… jouez la note affichée, à votre rythme.";
     }
     this.off = this.ctx.mic.subscribe(f => this.onFrame(f));
+    this.offStatus = this.ctx.mic.onStatus?.((st, err) => {
+      if (this.running && st === "error") this.finish(err || "Le micro a été déconnecté.", true);
+    }) ?? null;
   }
 
   pickNextRandom() {
@@ -161,10 +169,12 @@ class Trainer {
     this.idx = next;
   }
 
-  finish(message) {
+  finish(message, isError = false) {
     if (!this.running) return;
+    this.token++;
     this.running = false; this.capture = null;
     this.off?.(); this.off = null;
+    this.offStatus?.(); this.offStatus = null;
     this.ctx.mic.release(this.owner);
     this.startBtn.replaceChildren(icon("mic", 20), "Démarrer"); this.startBtn.classList.remove("stop");
     this.captureBtn.hidden = true;
@@ -192,7 +202,11 @@ class Trainer {
     if (stats.total > 0) this.ctx.store.recordSession({ kind: this.kind, durationSec: (performance.now() - this.startedAt) / 1000, accuracy: stats.pct, notes: stats.total });
   }
 
-  stopSilently() { if (this.running) this.finish("Arrêté."); }
+  stopSilently() {
+    this.token++;                                   // also cancels a pending start()
+    if (this.running) this.finish("Arrêté.");
+    else this.startBtn.disabled = false;
+  }
 
   resultsTable(list) {
     return h("div", { class: "table-wrap" }, h("table", {},
@@ -291,12 +305,24 @@ export function create(ctx) {
     if (userAction && location.hash !== "#entrainement/" + v) history.replaceState(null, "", "#entrainement/" + v);
   }
 
-  const root = h("div", {}, h("div", { style: { marginBottom: "14px" } }, seg.el), holder);
+  // Arrow keys move between the two tabs (radiogroup behaviour).
+  seg.el.addEventListener("keydown", e => {
+    const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    const order = ["gammes", "exercices"];
+    const next = order[(order.indexOf(tab) + dir + order.length) % order.length];
+    select(next, true);
+    seg.el.querySelector(`[data-value="${next}"]`)?.focus();
+  });
+
+  const root = h("div", {}, h("div", { class: "train-tabs" }, seg.el), holder);
 
   return {
     mount(el, route) {
       if (!el.firstChild) el.append(root);
-      select(route?.arg === "exercices" ? "exercices" : "gammes", false);
+      const arg = route?.arg;
+      select(arg === "exercices" || arg === "gammes" ? arg : tab, false);   // no argument: keep the tab we were on
     },
     unmount() { Object.values(trainers).forEach(t => t.stopSilently()); },
   };

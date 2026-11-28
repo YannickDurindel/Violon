@@ -10,3 +10,11 @@
 .peg:hover { background: var(--panel-hi); color: var(--text); }
 .peg.active { background: var(--rule); color: #241c16; }
 .peg.playing { border-color: var(--text); }
+.peg { min-height: 44px; }
+.peg:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .tuner-note { font-size: 4.6rem; min-height: 4.6rem; }
+  .tuner-pegs { gap: 8px; }
+  .peg { flex: 1 1 70px; min-width: 64px; padding: 10px 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .tuner-note, .peg { transition: none; } }

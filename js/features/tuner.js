@@ -8,13 +8,15 @@ const HOLD_MS = 450; // keep the last reading briefly after the sound stops, to 
 
 export function create(ctx) {
   const { mic, store, synth } = ctx;
-  let running = false, off = null, lastVoiced = 0, refTimer = null, refPlaying = false;
+  let running = false, off = null, offStatus = null, offStore = null, lastVoiced = 0, refTimer = null, refPlaying = false;
+  let run = 0;            // bumped on every stop/unmount: a start() that finishes late sees it changed and backs out
+  let lastAnnounce = 0, lastAnnounceText = "";
 
   const noteEl = h("div", { class: "tuner-note", "aria-hidden": "true" }, "–");
   const freqEl = h("div", { class: "tuner-freq", "aria-hidden": "true" }, " ");
   const centsEl = h("div", { class: "tuner-cents", "aria-hidden": "true" }, " ");
   const hint = h("div", { class: "status", style: { minHeight: "1.5em", marginTop: "6px" } }, " ");
-  const sr = h("div", { class: "sr-only", role: "status" });
+  const sr = h("div", { class: "sr-only", role: "status", "aria-live": "polite" });
   const meter = centsMeter();
   const status = h("div", { class: "status" }, "Appuyez sur « Démarrer » puis jouez une corde à vide.");
   const btn = h("button", { class: "btn big", type: "button", onclick: () => (running ? stop() : start()) }, icon("mic", 20), "Démarrer");
@@ -37,24 +39,46 @@ export function create(ctx) {
       pegRow,
       h("p", { class: "small muted center", style: { marginTop: "10px" } }, "Touchez une corde pour entendre la note de référence (le micro se met en pause pendant ce temps)."))));
 
+  /** Calm screen-reader announcement: only on change, and at most every ~1.5 s. */
+  function announce(text, force = false) {
+    const now = performance.now();
+    if (!text || text === lastAnnounceText) return;
+    if (!force && now - lastAnnounce < 1500) return;
+    lastAnnounce = now; lastAnnounceText = text;
+    sr.textContent = text;
+  }
+
   async function start() {
+    if (running || btn.disabled) return;
+    const my = ++run;
     btn.disabled = true;
     const ok = await mic.acquire("tuner");
+    if (my !== run) { if (ok) mic.release("tuner"); return; }   // left the screen (or stopped) while the permission prompt was open
     btn.disabled = false;
-    if (!ok) { status.textContent = mic.error; status.classList.add("error"); return; }
+    if (!ok) { status.textContent = mic.error || "Impossible d'accéder au micro."; status.classList.add("error"); return; }
     status.classList.remove("error");
     running = true;
     btn.replaceChildren(icon("stop", 20), "Arrêter"); btn.classList.add("stop");
     status.textContent = "Écoute en cours… jouez une corde.";
     off = mic.subscribe(onFrame);
+    offStatus?.();
+    offStatus = mic.onStatus?.((st, err) => {
+      if (running && st === "error") stop(err || "Le micro a été déconnecté.", true);
+    }) ?? null;
   }
 
-  function stop() {
+  function stop(message = "Accordeur arrêté.", isError = false) {
+    run++;
+    const was = running;
     running = false;
     off?.(); off = null;
+    offStatus?.(); offStatus = null;
     mic.release("tuner");
+    btn.disabled = false;
     btn.replaceChildren(icon("mic", 20), "Démarrer"); btn.classList.remove("stop");
-    status.textContent = "Accordeur arrêté.";
+    status.textContent = message;
+    status.classList.toggle("error", isError);
+    if (was) announce(message, true);
     clearDisplay();
   }
 
@@ -98,6 +122,11 @@ export function create(ctx) {
     } else hint.textContent = " ";
   }
 
+  function refreshPegs() {
+    const a4 = store.settings.a4;
+    pegs.forEach((p, i) => (p.querySelector(".hz").textContent = Math.round(midiToFreq(OPEN_STRINGS[i].midi, a4)) + " Hz"));
+  }
+
   function playReference(s, btnEl) {
     synth.stopAll();
     clearTimeout(refTimer);
@@ -106,15 +135,22 @@ export function create(ctx) {
     btnEl.classList.add("playing");
     synth.reference(s.midi, store.settings.a4, 2.2);
     clearDisplay();
+    announce(`Note de référence : corde de ${s.name}`, true);
     refTimer = setTimeout(() => { refPlaying = false; btnEl.classList.remove("playing"); }, 2500);
   }
 
   return {
     mount(el) {
       if (!el.firstChild) el.append(root);
-      const a4 = store.settings.a4;
-      pegs.forEach((p, i) => (p.querySelector(".hz").textContent = Math.round(midiToFreq(OPEN_STRINGS[i].midi, a4)) + " Hz"));
+      refreshPegs();
+      offStore?.(); offStore = store.subscribe?.(refreshPegs) ?? null;
     },
-    unmount() { if (running) stop(); synth.stopAll(); refPlaying = false; clearTimeout(refTimer); },
+    unmount() {
+      run++;                                   // cancels a pending start()
+      if (running) stop(); else btn.disabled = false;
+      offStore?.(); offStore = null;
+      synth.stopAll(); refPlaying = false; clearTimeout(refTimer);
+      pegs.forEach(p => p.classList.remove("playing"));
+    },
   };
 }
