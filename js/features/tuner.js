@@ -22,7 +22,7 @@ export function create(ctx) {
   const btn = h("button", { class: "btn big", type: "button", onclick: () => (running ? stop() : start()) }, icon("mic", 20), "Démarrer");
 
   const pegs = OPEN_STRINGS.map(s => {
-    const b = h("button", { class: "peg", type: "button", "aria-label": `Écouter la corde de ${s.name}`, dataset: { midi: s.midi },
+    const b = h("button", { class: "peg", type: "button", "aria-label": `${s.name} ${Math.round(midiToFreq(s.midi, store.settings.a4))} Hz, écouter la corde`, dataset: { midi: s.midi },
       onclick: () => playReference(s, b) },
       h("span", { class: "name" }, s.name), h("span", { class: "hz" }, Math.round(midiToFreq(s.midi, store.settings.a4)) + " Hz"));
     return b;
@@ -124,7 +124,11 @@ export function create(ctx) {
 
   function refreshPegs() {
     const a4 = store.settings.a4;
-    pegs.forEach((p, i) => (p.querySelector(".hz").textContent = Math.round(midiToFreq(OPEN_STRINGS[i].midi, a4)) + " Hz"));
+    pegs.forEach((p, i) => {
+      const hz = Math.round(midiToFreq(OPEN_STRINGS[i].midi, a4)) + " Hz";
+      p.querySelector(".hz").textContent = hz;
+      p.setAttribute("aria-label", `${OPEN_STRINGS[i].name} ${hz}, écouter la corde`);
+    });
   }
 
   function playReference(s, btnEl) {
