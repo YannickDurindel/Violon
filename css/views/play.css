@@ -24,6 +24,19 @@
 .progress > i { display: block; height: 100%; width: 0; background: var(--rule); transition: width .2s linear; }
 .controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
 @media (max-width: 560px) { .controls-grid { grid-template-columns: 1fr; } .hud .now { font-size: 2rem; } }
+.live-cents { font-size: .9rem; font-variant-numeric: tabular-nums; min-height: 1.3em; }
+.options-summary { cursor: pointer; margin-bottom: 10px; padding: 6px 0; font-size: .85rem; color: var(--muted); }
+.options { border-top: 1px solid var(--rule-faint); border-bottom: 1px solid var(--rule-faint); padding: 4px 0; }
+.options > summary { list-style-position: inside; }
+.options:not([open]) { margin-bottom: 10px; }
+.status.error { color: var(--bad, #c15c53); }
+.play-controls .btn { min-width: 130px; }
+@media (max-width: 560px) {
+  .hud { gap: 6px; }
+  .live-cents { font-size: .8rem; }
+  .play-controls .btn { flex: 1 1 140px; min-width: 0; }
+  .stage-box canvas { height: clamp(220px, 40vh, 360px); }
+}
 .legend { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; font-size: .72rem; color: var(--muted); margin: 6px 0 0; }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
 .recap-stars { display: flex; justify-content: center; margin: 4px 0 8px; font-size: 1.4rem; }
