@@ -5,6 +5,11 @@ Document de reprise : lisez-le en entier avant de continuer. Il dit où en est l
 ## 1. En deux phrases
 Le site en ligne (https://yannickdurindel.github.io/Violon/) sert encore l'**ancienne version** (branche `main`, un seul `index.html`). Toute la **refonte** est sur la branche **`rebuild`** (11 PR fusionnées dedans) ; elle n'a **pas** été envoyée sur `main`, et l'utilisateur doit l'approuver avant que cela arrive.
 
+## 1 bis. Incident du 28 novembre, 15 h 24 (à lire)
+Le propriétaire du dépôt a ouvert et fusionné lui-même la PR #12 (`omr-pipeline`) **dans `main`** (+ ouvert #13 `strips-scroll` et #14 `rebuild`, vers `main`). Or `omr-pipeline` était parti de la **première version de la refonte** (commit `4faca05`, avant la fusion des 11 unités) : le site en ligne est donc devenu « refonte ancienne + OMR », avec la vue **Barres** (blocs), sans `staff.js`, ni la vue Partition noir sur blanc (version 1.0.0). C'est la cause des « blocs » vus en ligne.
+Correction : `main` a été fusionné dans `rebuild` (seul conflit : `.gitignore`), le test d'intégrité exclut `data/songs/` et `data/strips/` du préchargement hors-ligne, 210 tests passent. **La PR #14 (`rebuild` → `main`) est fusionnable** ; la fusionner remet la bonne version en ligne (portée noir sur blanc, Canon corrigé, 1.1.0). Attendre que la CI de #14 soit verte. **Ne pas fusionner #13** tant que les images ne sont pas compressées et l'intégration terminée.
+Titres des 14 PR renommés (le `gh pr edit` échoue à cause de l'API Projects classic ; utiliser `gh api -X PATCH repos/…/pulls/N -f title=…`).
+
 ## 2. Préférences de l'utilisateur (à respecter)
 - Parle **français** ; l'interface de l'application est en français.
 - **Il ne vend pas l'application** : on peut utiliser les partitions protégées (arrangements pop/film). `showRestrictedScores` reste à `true` dans `js/config.js` ; l'audit de licences (`docs/LICENSES.md`) est de l'information, pas une obligation.
