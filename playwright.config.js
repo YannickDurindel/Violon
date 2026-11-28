@@ -20,11 +20,12 @@ export default defineConfig({
     permissions: ["microphone"],
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } } },
+    // desktop runs everything except the phone-only variants; mobile runs only @mobile tests
+    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } }, grepInvert: /@mobile/ },
     { name: "mobile", use: { ...devices["Pixel 7"] }, grep: /@mobile/ },
   ],
   webServer: {
-    command: `python3 -m http.server ${port} --bind 127.0.0.1`,
+    command: `exec python3 -m http.server ${port} --bind 127.0.0.1`,
     url: `http://127.0.0.1:${port}/index.html`,
     reuseExistingServer: !process.env.CI,
     stdout: "ignore",
