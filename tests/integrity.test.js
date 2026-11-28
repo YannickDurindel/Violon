@@ -43,7 +43,7 @@ test("everything the app needs offline is in the service worker SHELL list", asy
   const shell = new Set(listOf(await read("sw.js"), "SHELL"));
   const needed = [
     ...(await walk("js", [".js"])), ...(await walk("css", [".css"])),
-    ...(await walk("data", [".json"])), ...(await walk("Midi", [".mid"])),
+    ...(await walk("data", [".json"])).filter(f => !/^data\/strips\/(?!index\.json)/.test(f)), ...(await walk("Midi", [".mid"])),
     "index.html", "404.html", "accordeur.html", "gammes.html", "manifest.webmanifest",
     "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   ];

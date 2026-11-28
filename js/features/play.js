@@ -6,7 +6,8 @@
 import { h, icon, pills, toggle, stars, toast, announce, clear, fmtCents } from "../core/ui.js";
 import { PlaySession } from "../play/session.js";
 import { RollRenderer } from "../play/renderer.js";
-import { loadCatalog, loadSong, songFromMidiFile, CATEGORIES } from "../play/library.js";
+import { loadFullCatalog, loadSong, songFromMidiFile, CATEGORIES } from "../play/library.js";
+import { StripPlayer, validateManifest, guessTimeSig } from "../play/stripplayer.js";
 import { TOLERANCES } from "../play/judge.js";
 import { createVirtualPlayer } from "../play/virtual.js";
 import { barCount, unplayableNotes, suggestOctaveShift, transposeSong } from "../play/song.js";
@@ -41,7 +42,7 @@ export function create(ctx) {
   let catalog = [], catalogReady = false, catFilter = "Tout", query = "";
   let entry = null, song = null, opts = null;
   let session = null, raf = 0, offMic = null, offMicStatus = null, vp = null, ro = null;
-  let renderer = null, rendererKind = null;
+  let renderer = null, rendererKind = null, strips = null, stripsToken = 0;
   let trail = [], startedAt = 0, running = false, previewing = null;
   let runToken = 0, openToken = 0, attached = false, quietSince = null, quietShown = false;
   const hudCache = { bar: "", prog: "", target: "", live: "" };
@@ -76,10 +77,11 @@ export function create(ctx) {
     const prog = store.progress.songs;
     for (const e of items) {
       const best = prog[e.id];
-      songList.append(h("a", { class: "song-card", href: "#jouer/" + e.id },
-        h("span", { class: "meta" }, h("b", {}, e.title), h("small", {}, [e.composer, e.category].filter(Boolean).join(" · "))),
-        levelDots(e.level),
-        best?.stars ? stars(best.stars) : null));
+      const body = [h("span", { class: "meta" }, h("b", {}, e.title), h("small", {}, [e.composer, e.category, e.unavailable ? e.unavailable : null].filter(Boolean).join(" · "))),
+        e.stripsOnly ? h("span", { class: "chip src-chip", title: "Défile à partir de votre partition PDF" }, "PDF") : e.hasStrips ? h("span", { class: "chip src-chip", title: "Partition PDF disponible aussi" }, "+ PDF") : null,
+        e.stripsOnly ? null : levelDots(e.level),
+        best?.stars ? stars(best.stars) : null];
+      songList.append(e.unavailable ? h("div", { class: "song-card disabled", "aria-disabled": "true" }, ...body) : h("a", { class: "song-card", href: "#jouer/" + e.id }, ...body));
     }
   }
 
@@ -156,14 +158,27 @@ export function create(ctx) {
     h("span", {}, h("i", { style: { background: "#6fae7f" } }), "juste"), h("span", {}, h("i", { style: { background: "#c98a3f" } }), "approximatif"), h("span", {}, h("i", { style: { background: "#c15c53" } }), "manqué"));
   const recapBox = h("div", { hidden: true });
 
+  // ---- PDF strips view (js/play/stripplayer.js)
+  const srcOptions = [{ value: "pdf", label: "Partition originale (PDF)" }, { value: "notes", label: "Notes (jugées)" }];
+  const stripSwitch = pills({ label: "Source", value: "pdf", options: srcOptions, onChange: v => goSource(v) });
+  const noteSwitch = pills({ label: "Source", value: "notes", options: srcOptions, onChange: v => goSource(v) });
+  const noteSwitchBox = h("div", { hidden: true, style: { marginBottom: "10px" } }, noteSwitch.el);
+  const stripSwitchBox = h("div", { hidden: true, style: { marginBottom: "10px" } }, stripSwitch.el);
   const playerCard = h("div", { class: "card", hidden: true }, h("div", { class: "card-inner" },
     h("div", { style: { marginBottom: "8px" } }, backLink),
-    titleEl, metaEl, noticeBox, options, hud, stage, progress,
+    titleEl, metaEl, noteSwitchBox, noticeBox, options, hud, stage, progress,
     h("div", { class: "btn-row play-controls" }, startBtn, stopBtn, skipBtn, listenBtn),
     h("div", { class: "center", style: { marginTop: "10px" } }, micMeter),
     statusEl, legend, recapBox));
 
-  const root = h("div", {}, libraryCard, playerCard);
+  const stripsTitle = h("h1", { class: "title", style: { marginBottom: "2px" } });
+  const stripsMeta = h("p", { class: "subtitle", style: { marginBottom: "10px" } });
+  const stripsHost = h("div");
+  const stripsCard = h("div", { class: "card", hidden: true }, h("div", { class: "card-inner" },
+    h("div", { style: { marginBottom: "8px" } }, h("a", { class: "btn ghost small", href: "#jouer" }, icon("back", 16), "Morceaux")),
+    stripsTitle, stripsMeta, stripSwitchBox, stripsHost));
+
+  const root = h("div", {}, libraryCard, playerCard, stripsCard);
 
   // ============================================================ renderer (pluggable)
   /** Create the renderer for a view kind ("partition" | "barres"). Falls back to the bars. */
@@ -197,22 +212,60 @@ export function create(ctx) {
   }
 
   // ============================================================== song handling
-  async function selectById(id, demo) {
+  async function selectById(id, demo, wantPdf = false) {
     if (!catalogReady) await loadLibrary();
-    const e = catalog.find(x => x.id === id);
+    const e = catalog.find(x => x.id === id) ?? catalog.find(x => x.pieceId === id);
     if (!e) {
       const imported = id.startsWith("import-");
       toast(imported ? "Ce fichier importé n'est plus disponible. Importez-le à nouveau depuis la liste des morceaux."
         : catalog.length ? "Morceau introuvable." : "Le catalogue n'a pas pu être chargé. Vérifiez votre connexion.", { kind: "error", ms: 6000 });
       ctx.navigate("jouer"); return;
     }
-    try { await openSong(e, null, demo); } catch (err) { console.error(err); toast("Impossible de charger ce morceau.", { kind: "error" }); ctx.navigate("jouer"); }
+    try { if (e.stripsOnly || (wantPdf && e.hasStrips)) await openStrips(e); else await openSong(e, null, demo); } catch (err) { console.error(err); toast("Impossible de charger ce morceau.", { kind: "error" }); ctx.navigate("jouer"); }
+  }
+
+  /** Switch between the original PDF and the judged notes for the open piece. */
+  function goSource(v) {
+    if (!entry) return;
+    history.replaceState(null, "", "#jouer/" + entry.id + (v === "pdf" ? "?pdf" : ""));
+    if (v === "pdf") openStrips(entry).catch(failStrips);
+    else openSong(entry).catch(err => { console.error(err); toast("Impossible de charger ce morceau.", { kind: "error" }); });
+  }
+
+  const failStrips = err => { console.error(err); toast(err?.message || "Impossible de charger la partition.", { kind: "error" }); ctx.navigate("jouer"); };
+
+  function haltStrips() {
+    stripsToken++;
+    strips?.destroy(); strips = null;
+    stripsCard.hidden = true;
+  }
+
+  async function openStrips(e) {
+    haltAll(); haltStrips();
+    const token = ++stripsToken;
+    openToken++;
+    const manifest = await fetchJson(`data/strips/${e.pieceId ?? e.id}.json`).catch(() => null);
+    if (token !== stripsToken) return;
+    const v = validateManifest(manifest);
+    if (!v.ok) throw new Error(`Partition PDF indisponible (${v.errors[0]}).`);
+    entry = e; song = null;
+    const both = !e.stripsOnly;
+    stripSwitchBox.hidden = !both; stripSwitch.set("pdf");
+    stripsTitle.textContent = e.title;
+    stripsMeta.textContent = [e.composer, e.category, "défilement de votre partition PDF"].filter(Boolean).join(" · ");
+    stripsHost.replaceChildren();
+    strips = new StripPlayer({ synth, mic });
+    strips.mount(stripsHost);
+    libraryCard.hidden = true; playerCard.hidden = true; stripsCard.hidden = false;
+    window.scrollTo(0, 0);
+    await strips.load(manifest, { title: e.title, timeSig: e.timeSig ?? guessTimeSig(e.title) });
+    if (manifest.warnings?.length && manifest.status !== "ok") toast("Partition à vérifier : " + manifest.warnings[0], { ms: 5000 });
   }
 
   async function openSong(e, preloaded, demo = false) {
-    haltAll();
+    haltAll(); haltStrips();
     const token = ++openToken;
-    const s = preloaded ?? await loadSong(e, { fetchBytes });
+    const s = preloaded ?? await loadSong(e, { fetchBytes, fetchJson });
     if (token !== openToken) return;                   // superseded (user navigated away meanwhile)
     entry = e; song = s;
     const bars = barCount(song);
@@ -224,7 +277,8 @@ export function create(ctx) {
     metaEl.replaceChildren(...[song.composer, song.category, song.license && song.license !== "—" ? song.license : null].filter(Boolean).flatMap((t, i) => [i ? " · " : "", t]),
       " ", levelDots(entry.level ?? 3));
     renderNotices();
-    libraryCard.hidden = true; playerCard.hidden = false;
+    libraryCard.hidden = true; playerCard.hidden = false; stripsCard.hidden = true;
+    noteSwitchBox.hidden = !e.hasStrips; noteSwitch.set("notes");
     recapBox.hidden = true;
     options.open = isWide();
     session = null;
@@ -659,7 +713,7 @@ export function create(ctx) {
 
   // ================================================================ lifecycle
   async function loadLibrary() {
-    try { catalog = await loadCatalog({ fetchJson }); catalogReady = true; }
+    try { catalog = await loadFullCatalog({ fetchJson }); catalogReady = true; }
     catch {
       catalog = [];
       songList.replaceChildren(h("p", { class: "empty" }, "Impossible de charger les morceaux. Vérifiez votre connexion."),
@@ -705,14 +759,15 @@ export function create(ctx) {
       const id = route?.arg;
       if (id) {
         const demo = route.query?.has("demo");
-        if (entry?.id === id && song && !demo) {
+        const pdf = route.query?.has("pdf");
+        if (entry?.id === id && song && !demo && !pdf && !strips) {
           haltAll();
           libraryCard.hidden = true; playerCard.hidden = false;
           recapBox.hidden = true; setIdleUI();
           applyView().then(() => prepare());
-        } else selectById(id, demo);
-      } else { haltAll(); openToken++; libraryCard.hidden = false; playerCard.hidden = true; renderLibrary(); }
+        } else selectById(id, demo, pdf);
+      } else { haltAll(); haltStrips(); openToken++; libraryCard.hidden = false; playerCard.hidden = true; renderLibrary(); }
     },
-    unmount() { if (running) stop(false); haltAll(); openToken++; detach(); },
+    unmount() { if (running) stop(false); haltAll(); haltStrips(); openToken++; detach(); },
   };
 }

@@ -7,7 +7,10 @@ import { parseMelody, normalizeSong, songFromScale, foldIntoRange } from "./song
 import { parseMidi, midiToSong } from "./midi.js";
 import { SCALE_PROGRAMS } from "../core/music.js";
 
-export const CATEGORIES = ["Gammes", "Débutant", "Folk", "Classique", "Mes fichiers"];
+export const CATEGORIES = ["Gammes", "Débutant", "Folk", "Classique", "Pop & films", "Noël", "Mes fichiers"];
+
+/** Songs whose note data does not match the user's own PDF: the piece opens the PDF strips instead. */
+export const DISABLED_SONGS = new Set(["canon-pachelbel"]);
 
 /** Catalogue entries for the generated scales (no network needed). */
 export function scaleEntries() {
@@ -23,13 +26,81 @@ export async function loadCatalog({ fetchJson }) {
   return [...scaleEntries(), ...list];
 }
 
+// ---------------------------------------------------------------------------
+// Full catalogue = generated scales + verified note songs + every piece of the repertoire.
+// A piece that has verified notes (data/songs.json, or the optional OCR index data/songs/index.json:
+// an array -- or object keyed by pieceId -- of { pieceId, confidence: "auto"|"verified", notation | midi | file })
+// opens in the notes view by default and offers "Partition originale (PDF)"; any other piece opens
+// the PDF strips (data/strips/<id>.json, built by tools/strips).
+
+const OMR_OK = new Set(["auto", "verified"]);
+
+/** Normalise the optional OCR index into Map(pieceId -> song entry). Unknown shapes give an empty map. */
+export function omrSongsFromIndex(index) {
+  const out = new Map();
+  const rows = Array.isArray(index) ? index : Array.isArray(index?.songs) ? index.songs
+    : index && typeof index === "object" ? Object.entries(index).map(([pieceId, v]) => ({ pieceId, ...(typeof v === "object" ? v : { file: v }) })) : [];
+  for (const r of rows) {
+    const pieceId = r?.pieceId ?? r?.piece;
+    if (!pieceId || (r.confidence && !OMR_OK.has(r.confidence))) continue;
+    if (!(r.notation || r.midi || r.file)) continue;
+    out.set(pieceId, r);
+  }
+  return out;
+}
+
+/** Pure merge (unit-tested): base catalogue + pieces + strips index + OCR songs -> library entries. */
+export function mergeCatalog({ base, pieces = [], strips = [], omr = new Map() }) {
+  const status = new Map(strips.map(s => [s.id, s]));
+  const hasStrips = st => st?.status === "ok" || st?.status === "needs-review";
+  const byPieceSong = new Map(pieces.filter(p => p.song && !DISABLED_SONGS.has(p.song)).map(p => [p.song, p]));
+  const out = [];
+  const linked = new Set();
+  for (const e of base) {
+    if (DISABLED_SONGS.has(e.id)) continue;
+    const p = byPieceSong.get(e.id);
+    if (p) { linked.add(p.id); const st = status.get(p.id); out.push({ ...e, pieceId: p.id, hasStrips: hasStrips(st) }); }
+    else out.push(e);
+  }
+  const ids = new Set(out.map(e => e.id));
+  for (const p of pieces) {
+    if (linked.has(p.id)) continue;
+    const st = status.get(p.id);
+    const common = { pieceId: p.id, title: p.title, composer: p.composer, category: p.category, level: p.level ?? 3,
+      license: p.license === "public" ? "domaine public" : p.license === "cc" ? "CC" : "droits réservés", source: p.source ?? "Mes partitions",
+      hasStrips: hasStrips(st) };
+    const o = omr.get(p.id);
+    const e = o ? { ...o, ...common, id: p.id, omr: true }
+      : { ...common, id: p.id, stripsOnly: true, unavailable: hasStrips(st) ? null : (st?.warnings?.[0] || "Partition non disponible en défilement.") };
+    if (ids.has(e.id)) continue;
+    ids.add(e.id);
+    out.push(e);
+  }
+  return out;
+}
+
+/** Catalogue used by the Jouer screen. Missing optional files (strips index, OCR index) are tolerated. */
+export async function loadFullCatalog({ fetchJson }) {
+  const base = await loadCatalog({ fetchJson });
+  const [pieces, strips, omrIdx] = await Promise.all([
+    fetchJson("data/pieces.json").catch(() => []),
+    fetchJson("data/strips/index.json").catch(() => []),
+    fetchJson("data/songs/index.json").catch(() => null),
+  ]);
+  return mergeCatalog({ base, pieces, strips, omr: omrSongsFromIndex(omrIdx) });
+}
+
 const cache = new Map();
 
 /** Resolve a catalogue entry into a normalised, playable Song. */
-export async function loadSong(entry, { fetchBytes } = {}) {
+export async function loadSong(entry, { fetchBytes, fetchJson } = {}) {
   if (cache.has(entry.id)) return cache.get(entry.id);
   let song;
-  if (entry.generated) {
+  if (entry.file && !entry.notation && !entry.midi && !entry.generated) {   // OCR song stored as JSON
+    const data = await fetchJson(entry.file);
+    const parsed = data.notation ? parseMelody(data.notation) : data;
+    song = normalizeSong({ ...data, ...entry, notes: parsed.notes, totalBeats: parsed.totalBeats ?? data.totalBeats });
+  } else if (entry.generated) {
     song = songFromScale(entry.generated.sharps, { roundTrip: true, bpm: 72 });
     song = { ...song, id: entry.id, title: entry.title };
   } else if (entry.notation) {

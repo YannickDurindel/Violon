@@ -19,10 +19,12 @@
 // To add a file to the offline shell, add ONE line to SHELL (or OPTIONAL when it is allowed to be
 // missing). Files that are not listed still get cached after their first successful online load.
 
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const SHELL_CACHE = `violon-shell-${VERSION}`;
 const PDF_CACHE = "violon-pdf-v1";
 const PDF_MAX_ENTRIES = 60;
+const STRIPS_CACHE = "violon-strips-v1";
+const STRIPS_MAX_ENTRIES = 700;
 const NETWORK_TIMEOUT_MS = 4000;
 
 // Required: if one of these cannot be fetched the install fails (and is retried later).
@@ -63,6 +65,7 @@ const SHELL = [
   "js/play/renderer.js",
   "js/play/engrave.js",
   "js/play/staff.js",
+  "js/play/stripplayer.js",
   "assets/fonts/Bravura-OFL.txt",
   "assets/fonts/Bravura-subset.woff2",
   "js/play/library.js",
@@ -75,6 +78,7 @@ const SHELL = [
   "js/features/settings.js",
   "data/songs.json",
   "data/pieces.json",
+  "data/strips/index.json",
   "Midi/soldiers-joy.mid",
   "Midi/red-apple-rag.mid",
   "Midi/gounod-ave-maria.mid",
@@ -139,6 +143,7 @@ self.addEventListener("fetch", e => {
   if (url.origin !== location.origin) return;
 
   if (url.pathname.includes("/Partitions/")) { e.respondWith(pdf(req)); return; }
+  if (/\/strips\//.test(url.pathname) && !SHELL_URLS.has(new URL(url.pathname, url.origin).href)) { e.respondWith(strips(req)); return; }
   e.respondWith(shell(req));
 });
 
@@ -190,9 +195,21 @@ async function pdf(req) {
   return res;
 }
 
-async function evict(cache) {
+/** PDF strips (strips/<id>/<n>.webp and data/strips/<id>.json): cached on first use, bounded LRU. */
+async function strips(req) {
+  const cache = await caches.open(STRIPS_CACHE);
+  const hit = await cache.match(req.url);
+  if (hit) { cache.put(req.url, hit.clone()).catch(() => {}); return hit; }
+  const res = await fetch(req);
+  if (res.ok && res.status === 200) {
+    try { await cache.put(req.url, res.clone()); await evict(cache, STRIPS_MAX_ENTRIES); } catch { /* quota: still serve it */ }
+  }
+  return res;
+}
+
+async function evict(cache, max = PDF_MAX_ENTRIES) {
   const keys = await cache.keys();
-  for (const k of keys.slice(0, Math.max(0, keys.length - PDF_MAX_ENTRIES))) await cache.delete(k);
+  for (const k of keys.slice(0, Math.max(0, keys.length - max))) await cache.delete(k);
 }
 
 async function sliceResponse(res, rangeHeader) {

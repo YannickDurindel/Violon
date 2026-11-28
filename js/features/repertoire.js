@@ -119,7 +119,7 @@ export function create(ctx) {
       list.append(h("li", {},
         h("a", { class: "rep-item", href: "Partitions/" + encodeURIComponent(p.file), target: "_blank", rel: "noopener" },
           p.title, h("small", {}, p.category, " · ", lic.label)),
-        p.song ? h("a", { class: "btn secondary small", href: "#jouer/" + p.song, "aria-label": `Jouer ${p.title}` }, icon("play", 16), "Jouer") : null,
+        h("a", { class: "btn secondary small", href: "#jouer/" + (p.song ?? p.id), "aria-label": `Jouer ${p.title}` }, icon("play", 16), "Jouer"),
         favButton(p)));
     }
   }

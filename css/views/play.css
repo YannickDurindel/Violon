@@ -44,3 +44,24 @@
 .mic-meter { display: inline-flex; align-items: center; gap: 8px; font-size: .74rem; color: var(--muted); }
 .mic-meter .bar { width: 70px; height: 6px; background: var(--rule-faint); border-radius: 999px; overflow: hidden; }
 .mic-meter .bar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .08s linear; }
+
+/* ---- PDF strips (js/play/stripplayer.js) ---- */
+.song-card.disabled { opacity: .55; cursor: default; }
+.song-card.disabled:hover { border-color: transparent; background: var(--panel-raised); }
+.src-chip { font-size: .68rem; padding: 2px 7px; white-space: nowrap; }
+.sp-viewport { position: relative; overflow: hidden; background: #fff; border: 1px solid var(--rule-dim); border-radius: 12px; margin: 0 0 12px; cursor: pointer; touch-action: pan-y; min-height: 90px; user-select: none; }
+.sp-viewport:focus-visible { outline: 3px solid var(--rule); outline-offset: 2px; }
+.sp-track { position: absolute; left: 0; top: 4px; display: flex; align-items: flex-start; will-change: transform; }
+.sp-strip { display: block; flex: none; max-width: none; background: #fff; pointer-events: none; }
+.sp-strip.broken { outline: 2px dashed #c15c53; }
+.sp-veil { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(255,255,255,.6); pointer-events: none; }
+.sp-line { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #c1572b; box-shadow: 0 0 0 1px rgba(255,255,255,.6); pointer-events: none; }
+.sp-count { position: absolute; top: 6px; width: 0; pointer-events: none; font: 700 3rem/1 var(--serif); color: #c1572b; transform: translateX(14px); white-space: nowrap; text-shadow: 0 1px 0 #fff; }
+.sp-pitch { position: absolute; bottom: 4px; transform: translateX(8px); background: rgba(26,20,16,.85); color: #fff; font-size: .82rem; font-variant-numeric: tabular-nums; border-radius: 8px; padding: 2px 8px; pointer-events: none; }
+.sp-pitch:empty { display: none; }
+.sp-check { display: flex; gap: 8px; align-items: center; margin: 4px 0 10px; font-size: .9rem; }
+.sp-lines { justify-content: center; margin-top: 4px; }
+.sp-hud { grid-template-columns: auto 1fr auto; }
+.sp-bar { font-variant-numeric: tabular-nums; }
+.sp-progress { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .sp-track { transition: none; } }
