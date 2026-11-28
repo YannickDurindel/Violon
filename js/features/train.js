@@ -306,16 +306,7 @@ export function create(ctx) {
     if (userAction && location.hash !== "#entrainement/" + v) history.replaceState(null, "", "#entrainement/" + v);
   }
 
-  // Arrow keys move between the two tabs (radiogroup behaviour).
-  seg.el.addEventListener("keydown", e => {
-    const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (!dir) return;
-    e.preventDefault();
-    const order = ["gammes", "exercices"];
-    const next = order[(order.indexOf(tab) + dir + order.length) % order.length];
-    select(next, true);
-    seg.el.querySelector(`[data-value="${next}"]`)?.focus();
-  });
+  // Arrow keys: handled by the shared pills() radio group (js/core/ui.js).
 
   const root = h("div", {}, h("div", { class: "train-tabs" }, seg.el), holder);
 

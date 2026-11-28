@@ -35,20 +35,6 @@ async function loadStaff() {
   return staffModule;
 }
 
-/** Arrow-key navigation for a radio group built by pills() (roving selection). */
-function radioKeys(el) {
-  el.addEventListener("keydown", e => {
-    const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (!dir) return;
-    const btns = [...el.querySelectorAll("button:not(:disabled)")];
-    const i = btns.indexOf(document.activeElement);
-    if (i < 0 || btns.length < 2) return;
-    e.preventDefault();
-    const next = btns[(i + dir + btns.length) % btns.length];
-    next.focus(); next.click();
-  });
-}
-
 export function create(ctx) {
   const { store, mic, synth } = ctx;
 
@@ -139,7 +125,6 @@ export function create(ctx) {
   const demoT = toggle({ label: "Violoniste virtuel", hint: "voir le résultat sans jouer (démo)", onChange: v => { opts.demo = v; prepare(); } });
   const tolPills = pills({ label: "Exigence", value: settings().tolerance, onChange: v => { store.updateSettings({ tolerance: v }); prepare(); },
     options: Object.values(TOLERANCES).map(t => ({ value: t.id, label: t.label, detail: `±${t.pass}¢` })) });
-  [modePills, viewPills, tolPills].forEach(p => radioKeys(p.el));
 
   const optionsSummary = h("summary", { class: "options-summary" }, "Réglages de la séance");
   const options = h("details", { class: "options", open: isWide(), style: { marginBottom: "14px" } },
