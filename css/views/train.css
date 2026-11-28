@@ -1,0 +1,43 @@
+/* Training screen (+ shared readouts used by Jouer recap). */
+/* ---- big note readouts, meters, status ---- */
+.note-display { font-family: var(--serif); font-size: 5rem; font-weight: 500; line-height: 1; text-align: center; min-height: 5rem; transition: color .2s; }
+.note-display .octave { font-size: 1.5rem; vertical-align: super; color: var(--muted); font-weight: 400; }
+.note-display.in-tune { color: var(--good-text); }
+.note-display.near-tune { color: var(--rule); }
+.target-caption { text-align: center; font-size: .85rem; color: var(--muted); min-height: 1.3em; margin-bottom: 6px; }
+.live-readout { text-align: center; font-size: .9rem; color: var(--muted); min-height: 1.4em; font-variant-numeric: tabular-nums; margin: 6px 0 12px; }
+.cents.good { color: var(--good-text); } .cents.near { color: var(--rule); } .cents.bad { color: var(--bad-text); }
+.status { text-align: center; font-size: .86rem; color: var(--muted); min-height: 1.3em; margin-top: 14px; }
+.status.error { color: var(--bad-text); }
+
+.cents-meter { padding: 0 6px; margin: 8px 0; }
+.meter-line { position: relative; height: 2px; background: var(--rule-dim); border-radius: 2px; margin: 18px 0; }
+.meter-line .tick { position: absolute; top: -5px; width: 1px; height: 12px; background: var(--rule-dim); }
+.meter-line .tick.mid { height: 16px; top: -7px; background: var(--muted); }
+.tick.lo { left: 0; } .tick.mid { left: 50%; } .tick.hi { left: 100%; }
+.meter-bead { position: absolute; top: 50%; left: 50%; width: 15px; height: 15px; border-radius: 50%; background: var(--muted); border: 2px solid var(--bg); transform: translate(-50%, -50%); transition: left .08s linear, background-color .15s; }
+.meter-bead.good { background: var(--good); } .meter-bead.near { background: var(--rule); } .meter-bead.bad { background: var(--bad); }
+
+.dot-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 0 12px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--rule-dim); }
+.dot.pass { background: var(--good); border-color: var(--good); } .dot.fail { background: var(--bad); border-color: var(--bad); }
+.dot.current { background: var(--rule); border-color: var(--rule); box-shadow: 0 0 0 3px var(--rule-faint); }
+
+table { width: 100%; border-collapse: collapse; font-size: .84rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--rule-faint); }
+th { color: var(--muted); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+tr.fail td { color: var(--bad-text); }
+.table-wrap { max-height: 300px; overflow: auto; margin: 10px 0; color-scheme: dark; }
+.chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .72rem; font-weight: 600; }
+.chip.pass { background: rgba(111,174,127,.18); color: var(--good-text); }
+.chip.fail { background: rgba(193,92,83,.18); color: var(--bad-text); }
+.chip.near { background: rgba(201,138,63,.2); color: var(--rule); }
+.chip.tag { background: var(--panel-raised); color: var(--muted); }
+
+table.fingerboard th, table.fingerboard td { text-align: center; border: 1px solid var(--rule-dim); padding: 7px 4px; }
+table.fingerboard td.target { background: var(--rule); color: #241c16; font-weight: 700; }
+table.fingerboard td.na { color: var(--muted); opacity: .5; }
+
+.score-line { font-family: var(--serif); font-size: 1.8rem; text-align: center; }
+.score-sub { text-align: center; font-size: .84rem; color: var(--muted); margin-top: 4px; }
+.results { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--rule-dim); }

@@ -1,0 +1,98 @@
+{
+ "pieceId": "mascagni-intermezzo-cavalleria-rusticana-violon-piano",
+ "title": "Mascagni – Intermezzo (Cavalleria rusticana) (violon + piano)",
+ "composer": "",
+ "category": "Classique",
+ "bpm": 78,
+ "beatsPerBar": 3,
+ "totalBeats": 146,
+ "source": "OMR de Partitions/vsm-mascagni-intermezzo-score.pdf",
+ "confidence": "failed",
+ "checks": {
+  "notes": {
+   "pass": true,
+   "detail": "117 notes (min 8)"
+  },
+  "wholeBars": {
+   "pass": true,
+   "detail": "se termine sur une mesure complète (anacrouse admise)"
+  },
+  "barFill": {
+   "pass": false,
+   "detail": "34/47 mesures complètes (72 %, min 90 %)"
+  },
+  "range": {
+   "pass": true,
+   "detail": "0 note(s) hors tessiture violon (G3–E7) sur 117, brutes 62–84"
+  },
+  "tempo": {
+   "pass": true,
+   "detail": "78 bpm"
+  },
+  "complete": {
+   "pass": true,
+   "detail": "toutes les pages transcrites"
+  },
+  "finalNote": {
+   "pass": false,
+   "detail": "dernière note pc 4, tonique 5/2 (-1 altérations)"
+  },
+  "leaps": {
+   "pass": true,
+   "detail": "0 saut(s) > 2 octaves (max 2)"
+  },
+  "length": {
+   "pass": true,
+   "detail": "47 mesures pour 2 page(s) (23.5/page, attendu 2–70)"
+  },
+  "parts": {
+   "pass": true,
+   "detail": "partie violon identifiée"
+  }
+ },
+ "warnings": [
+  "2 parties, retenue : « VIOLIN. »",
+  "tempo estimé d'après « Andante sostenuto. » : 78"
+ ],
+ "meta": {
+  "partName": "VIOLIN.",
+  "staves": 1,
+  "tempoDefaulted": false,
+  "timeSignature": "3/4",
+  "keyFifths": -1,
+  "mode": "major",
+  "bars": 47,
+  "rawBars": 47,
+  "barsOk": 34,
+  "barsChecked": 47,
+  "wholeBars": true,
+  "pickup": 0,
+  "folded": 0,
+  "rawMin": 62,
+  "rawMax": 84,
+  "lastMidi": 76,
+  "movements": 1,
+  "suspectParts": false,
+  "pages": 2,
+  "totalPages": 2,
+  "barMax": 0,
+  "ocr": true
+ },
+ "notes": [
+  [65,0,1],[69,1,1],[72,2,1],[72,3,1.5],[70,4.5,0.5],[69,5,1],[74,6,1],[65,7,1],
+  [69,8,2],[67,10,1],[69,11,3],[65,14,1],[64,15,1],[72,16,2],[70,18,1.5],[69,19.5,1],
+  [67,20.5,1],[70,21.5,1],[69,22.5,1.5],[67,24,0.5],[65,24.5,1],[74,25.5,1],[72,26.5,1],[71,27.5,1],
+  [77,28.5,1],[76,29.5,1],[79,30.5,1],[72,31.5,2.5],[74,34.5,1],[76,35.5,1],[77,36.5,1],[76,37.5,2],
+  [74,40.5,1],[76,41.5,1],[77,42.5,1],[76,43.5,3],[76,46.5,1],[84,47.5,1],[76,48.5,1],[76,49.5,1],
+  [74,50.5,1],[83,51.5,1],[77,52.5,1],[69,53.5,1],[76,54.5,1.5],[72,56,2.5],[69,59,2],[72,61,1],
+  [65,62,2],[69,64,1],[62,65,1],[74,66,1],[72,67,1],[69,68,2],[67,70,1],[70,71,2],
+  [62,73,1],[69,74,1],[72,75,1],[65,76,1],[69,77,2],[67,79,1],[65,80,3],[74,83,1],
+  [74,84,1],[72,85,0.5],[82,85.5,1],[67,86.5,1],[70,89.5,1],[70,90.5,1],[69,91.5,1],[65,92.5,2],
+  [64,94.5,1],[77,95.5,1],[77,96.5,0.5],[76,97,1],[74,98,1],[69,99,1],[72,100,1],[64,101,1],
+  [65,102,1.5],[77,103.5,0.5],[77,104,1],[77,105,1.5],[77,106.5,2],[77,108.5,1.5],[77,110,0.5],[76,110.5,1],
+  [69,111.5,1],[72,112.5,1],[64,113.5,1],[65,114.5,1.5],[77,116,0.5],[77,116.5,1],[77,117.5,1.5],[77,119,0.5],
+  [77,119.5,2],[77,121.5,1.5],[77,123,0.5],[76,123.5,1],[69,124.5,1],[72,125.5,1],[64,126.5,1],[65,127.5,1],
+  [64,128.5,0.5],[65,129,1],[77,130,1],[69,131,1.5],[65,132.5,0.5],[69,133,1],[74,134,1.5],[70,135.5,0.5],
+  [74,136,1],[81,137,2],[81,140,2],[81,143,0.5],[76,145,1]
+ ]
+}

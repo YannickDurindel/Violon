@@ -1,0 +1,14 @@
+/* ---- repertoire ---- */
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
+.chip-btn { background: var(--panel-raised); color: var(--muted); border: 1px solid transparent; border-radius: 999px; padding: 6px 13px; font: inherit; font-size: .8rem; cursor: pointer; }
+.chip-btn:hover { color: var(--text); } .chip-btn.active { background: var(--rule); color: #241c16; font-weight: 600; }
+.rep-list { list-style: none; margin: 0; padding: 0; max-height: 62vh; overflow-y: auto; color-scheme: dark; scrollbar-color: var(--rule-dim) transparent; }
+.rep-list li { display: flex; align-items: center; gap: 4px; border-top: 1px solid var(--rule-faint); }
+.rep-list li:first-child { border-top: 0; }
+.rep-item { flex: 1; min-width: 0; display: block; padding: 11px 6px; color: var(--text); text-decoration: none; font-size: .92rem; border-radius: 8px; }
+.rep-item:hover { background: var(--panel-raised); }
+.rep-item small { display: block; color: var(--muted); font-size: .72rem; }
+.fav { color: var(--muted); } .fav[aria-pressed="true"] { color: var(--bad-text); }
+.fav[aria-pressed="true"] svg { fill: currentColor; }
+.empty { padding: 26px 10px; text-align: center; color: var(--muted); font-size: .9rem; }
+.sources { font-size: .76rem; color: var(--muted); margin-top: 14px; line-height: 1.5; }

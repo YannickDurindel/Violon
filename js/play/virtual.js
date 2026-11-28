@@ -1,0 +1,59 @@
+// A "virtual violinist": produces pitch frames as if someone were playing a song,
+// with controllable imperfections. Used for the demo mode (so people can try the
+// feature without a violin) and by the automated tests. Fully deterministic.
+
+import { midiToFreq } from "../core/music.js";
+
+function prng(seed) {
+  let s = seed >>> 0;
+  return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+}
+function gauss(rnd) { // Box–Muller
+  const u = Math.max(rnd(), 1e-9), v = rnd();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+
+/**
+ * @param {object} song
+ * @param {{seed?:number, centsSigma?:number, timingSigma?:number, missRate?:number,
+ *          wrongRate?:number, vibrato?:number, gap?:number}} [o]
+ *   centsSigma  std-dev of each note's tuning error (¢)
+ *   timingSigma std-dev of each note's entrance error (seconds)
+ *   missRate    probability a note is simply not played
+ *   wrongRate   probability a note is played a semitone or tone off
+ *   vibrato     vibrato depth in cents (0 = none)
+ *   gap         seconds of silence at the end of each note (bow change)
+ */
+export function createVirtualPlayer(song, o = {}) {
+  const { seed = 1, centsSigma = 6, timingSigma = 0.03, missRate = 0, wrongRate = 0, vibrato = 10, gap = 0.045 } = o;
+  const rnd = prng(seed);
+  const plan = song.notes.map(n => {
+    const detune = gauss(rnd) * centsSigma;
+    const delay = Math.max(-0.1, Math.min(0.12, gauss(rnd) * timingSigma));
+    const miss = rnd() < missRate;
+    const wrong = !miss && rnd() < wrongRate ? (rnd() < 0.5 ? 1 : 2) * (rnd() < 0.5 ? -1 : 1) : 0;
+    return { n, detune, delay, miss, wrong };
+  });
+
+  return {
+    /**
+     * Frame for the song at beat position `beat`.
+     * @param {number} beat
+     * @param {number} spb   seconds per beat at the current speed
+     */
+    frameAt(beat, spb) {
+      for (const p of plan) {
+        const start = p.n.start + p.delay / spb;
+        const end = p.n.start + p.n.dur - gap / spb;
+        if (beat < start) break;
+        if (beat >= end) continue;
+        if (p.miss) return { freq: null, voiced: false };
+        const secIn = (beat - start) * spb;
+        const vib = secIn > 0.25 ? vibrato * Math.sin(2 * Math.PI * 5.5 * secIn) : 0;
+        const freq = midiToFreq(p.n.midi + p.wrong) * Math.pow(2, (p.detune + vib) / 1200);
+        return { freq, voiced: true };
+      }
+      return { freq: null, voiced: false };
+    },
+  };
+}

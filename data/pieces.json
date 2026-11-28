@@ -1,0 +1,1062 @@
+[
+{
+"id": "a-star-is-born-shallow-accompagnement",
+"title": "A Star Is Born – Shallow (accompagnement)",
+"file": "a-star-is-born-Shallow-guitar-acc.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "a-thousand-years",
+"title": "A Thousand Years",
+"file": "A-thousand-years.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "accolay-concerto-n1-en-la-mineur",
+"title": "Accolay – Concerto n°1 en la mineur",
+"file": "vsm-accolay-violin-concerto-1-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "across-the-stars",
+"title": "Across the Stars",
+"file": "Across-the-stars-.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "all-of-me",
+"title": "All of Me",
+"file": "All-of-me.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "aria-bach",
+"title": "Aria (Bach)",
+"file": "Aria-de-Bach-.pdf",
+"category": "Classique",
+"license": "restricted"
+},
+{
+"id": "ave-maria",
+"title": "Ave Maria",
+"file": "Ave-Maria.pdf",
+"category": "Classique",
+"license": "restricted"
+},
+{
+"id": "bach-air-sur-la-corde-de-sol-violon-piano",
+"title": "Bach – Air sur la corde de sol (violon + piano)",
+"file": "vsm-bach-air-for-the-g-string-score.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "bach-concerto-en-la-mineur-bwv-1041-partie-soliste",
+"title": "Bach – Concerto en la mineur BWV 1041 (partie soliste)",
+"file": "Bach-Concerto-A-minor-BWV1041.pdf",
+"category": "Classique",
+"license": "cc"
+},
+{
+"id": "bach-concerto-en-mi-majeur-bwv-1042",
+"title": "Bach – Concerto en mi majeur BWV 1042",
+"file": "vsm-bach-violin-concerto-bwv-1042-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "bach-concerto-pour-deux-violons-bwv-1043-violon-1",
+"title": "Bach – Concerto pour deux violons BWV 1043 (violon 1)",
+"file": "vsm-bach-double-concerto-violin-1.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "bach-concerto-pour-deux-violons-bwv-1043-violon-2",
+"title": "Bach – Concerto pour deux violons BWV 1043 (violon 2)",
+"file": "vsm-bach-double-concerto-violin-2.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "bach-gavotte-en-rondeau-partita-n3-violon-seul",
+"title": "Bach – Gavotte en rondeau (Partita n°3, violon seul)",
+"file": "vsm-bach-gavotte-en-rondeau.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "bach-gavotte-en-sol-mineur",
+"title": "Bach – Gavotte en sol mineur",
+"file": "vsm-bach-gavotte-in-g-minor-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "bach-menuet-en-sol-majeur",
+"title": "Bach – Menuet en sol majeur",
+"file": "vsm-bach-menuet-in-g-major-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "bach-menuet-en-sol-mineur",
+"title": "Bach – Menuet en sol mineur",
+"file": "vsm-bach-menuet-in-g-minor-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "bach-musette-en-re-majeur",
+"title": "Bach – Musette en ré majeur",
+"file": "vsm-bach-musette-in-d-major-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "bach-partita-n2-bwv-1004-chaconne",
+"title": "Bach – Partita n°2 BWV 1004 (Chaconne)",
+"file": "Bach-Partita-2-BWV1004.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "beethoven-concerto-en-re-majeur-op-61",
+"title": "Beethoven – Concerto en ré majeur op. 61",
+"file": "vsm-beethoven-violin-concerto-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "beethoven-menuet-du-septuor-op-20-violon-piano",
+"title": "Beethoven – Menuet du Septuor op. 20 (violon + piano)",
+"file": "vsm-beethoven-minuet-score.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "beethoven-romance-n1-en-sol-majeur-op-40",
+"title": "Beethoven – Romance n°1 en sol majeur op. 40",
+"file": "vsm-beethoven-romance-1-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "beethoven-romance-n2-en-fa-majeur-op-50",
+"title": "Beethoven – Romance n°2 en fa majeur op. 50",
+"file": "vsm-beethoven-romance-2-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "beethoven-sonate-a-kreutzer-op-47",
+"title": "Beethoven – Sonate à Kreutzer op. 47",
+"file": "vsm-beethoven-violin-sonata-9-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "blackbird",
+"title": "Blackbird",
+"file": "Blackbird-jouerduviolon.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "bolero-facile",
+"title": "Boléro (facile)",
+"file": "Bolero Facile.pdf",
+"category": "Classique",
+"license": "restricted",
+"easy": true
+},
+{
+"id": "bolero-ravel",
+"title": "Boléro (Ravel)",
+"file": "Ravel - Bolero.pdf",
+"category": "Classique",
+"license": "restricted"
+},
+{
+"id": "braga-serenade-de-l-ange-violon-piano",
+"title": "Braga – Sérénade de l'ange (violon + piano)",
+"file": "vsm-braga-angels-serenade-score.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "brahms-concerto-en-re-majeur-op-77",
+"title": "Brahms – Concerto en ré majeur op. 77",
+"file": "vsm-brahms-violin-concerto-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "brahms-danse-hongroise-n5",
+"title": "Brahms – Danse hongroise n°5",
+"file": "brahms-hungarian-dance-5-2-violin.pdf",
+"category": "Classique",
+"license": "restricted"
+},
+{
+"id": "bruch-concerto-n1-en-sol-mineur",
+"title": "Bruch – Concerto n°1 en sol mineur",
+"file": "vsm-bruch-violin-concerto-1-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "can-t-help-falling-in-love",
+"title": "Can't Help Falling in Love",
+"file": "cant-help-falling-in-love-.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "canon-pachelbel",
+"title": "Canon (Pachelbel)",
+"file": "Canon.pachelbel.pdf",
+"category": "Classique",
+"license": "restricted",
+"song": "canon-pachelbel"
+},
+{
+"id": "carnaval-des-animaux-violon-1",
+"title": "Carnaval des animaux – Violon 1",
+"file": "CarnavalAnimaux.Violin1.pdf",
+"category": "Classique",
+"license": "restricted"
+},
+{
+"id": "carnaval-des-animaux-violon-2",
+"title": "Carnaval des animaux – Violon 2",
+"file": "CarnavalAnimaux.Violin2.pdf",
+"category": "Classique",
+"license": "restricted"
+},
+{
+"id": "carol-of-the-bells",
+"title": "Carol of the Bells",
+"file": "Carol-of-the-bells.pdf",
+"category": "Noël",
+"license": "restricted"
+},
+{
+"id": "chandelier",
+"title": "Chandelier",
+"file": "Chandelier.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "christophe-colomb",
+"title": "Christophe Colomb",
+"file": "Christophe-Colom.pdf",
+"category": "Folk",
+"license": "restricted"
+},
+{
+"id": "clair-de-lune-violon-i-quatuor",
+"title": "Clair de lune – Violon I (quatuor)",
+"file": "IMSLP965645-PMLP2397-Clair_de_lune_string_quartet-Violin_I.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "comptine-d-un-autre-ete",
+"title": "Comptine d'un autre été",
+"file": "comptine-dun-autre-ete-originale.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "corelli-la-folia",
+"title": "Corelli – La Folia",
+"file": "vsm-corelli-la-folia-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "corpse-bride",
+"title": "Corpse Bride",
+"file": "corpsebride.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "crystallize",
+"title": "Crystallize",
+"file": "crystallize.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "crystallize-facile",
+"title": "Crystallize (facile)",
+"file": "crystallize-easy.pdf",
+"category": "Pop & films",
+"license": "restricted",
+"easy": true
+},
+{
+"id": "da-vinci-code-spiccato",
+"title": "Da Vinci Code – spiccato",
+"file": "Davincicode-spiccato.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "da-vinci-code-violon-1",
+"title": "Da Vinci Code – Violon 1",
+"file": "Dacinvicodeviolin1.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "da-vinci-code-violon-2",
+"title": "Da Vinci Code – Violon 2",
+"file": "Davincicodeviolin2.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "danse-de-la-fee-dragee-piano",
+"title": "Danse de la Fée Dragée (piano)",
+"file": "Dance_of_the_Sugar_Plum_Fairy_Piano.pdf",
+"category": "Classique",
+"license": "restricted"
+},
+{
+"id": "don-t-stop-me-now",
+"title": "Don't Stop Me Now",
+"file": "Dont-stop-me-now.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "douce-nuit",
+"title": "Douce nuit",
+"file": "douce-nuit-2.pdf",
+"category": "Noël",
+"license": "restricted"
+},
+{
+"id": "drigo-valse-bluette-violon-piano",
+"title": "Drigo – Valse Bluette (violon + piano)",
+"file": "vsm-drigo-valse-bluette-score.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "e-t",
+"title": "E.T.",
+"file": "E.T.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "eccles-sonate-en-sol-mineur",
+"title": "Eccles – Sonate en sol mineur",
+"file": "Eccles-Sonata-g-minor.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "elgar-salut-d-amour-violon-piano",
+"title": "Elgar – Salut d'amour (violon + piano)",
+"file": "vsm-elgar-salut-damour-score.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "game-of-thrones",
+"title": "Game of Thrones",
+"file": "Game-of-thrones-Violon.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "gladiator",
+"title": "Gladiator",
+"file": "Gladiator.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "godfather",
+"title": "Godfather",
+"file": "Godfather.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "gossec-gavotte-violon-piano",
+"title": "Gossec – Gavotte (violon + piano)",
+"file": "vsm-gossec-gavotte-score.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "haendel-largo-xerxes-violon-piano",
+"title": "Haendel – Largo (Xerxès) (violon + piano)",
+"file": "vsm-handel-largo-score.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "hallelujah",
+"title": "Hallelujah",
+"file": "Hallelujah.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "harry-potter-hedwig-s-theme-doigtes",
+"title": "Harry Potter – Hedwig's Theme (doigtés)",
+"file": "Harry-Potter-Hedwigs-Theme.mus_.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "harry-potter-hedwig-s-theme-solo-complet",
+"title": "Harry Potter – Hedwig's Theme (solo complet)",
+"file": "Harry Potter Hedwig_s Theme (solo)all parts.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "haydn-serenade-violon-piano",
+"title": "Haydn – Sérénade (violon + piano)",
+"file": "vsm-haydn-serenade-score.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "he-s-a-pirate",
+"title": "He's a Pirate",
+"file": "Hes-a-Pirate-Violin-1.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "inception-loop",
+"title": "Inception (loop)",
+"file": "Inception-loop-pdf.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "james-bond",
+"title": "James Bond",
+"file": "James-Bond-originale.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "je-t-emmene-au-vent",
+"title": "Je t'emmène au vent",
+"file": "Jtemmene-au-vent.pdf",
+"category": "Folk",
+"license": "restricted"
+},
+{
+"id": "jingle-bell-rock",
+"title": "Jingle Bell Rock",
+"file": "Jinglebellrock.pdf",
+"category": "Noël",
+"license": "restricted"
+},
+{
+"id": "jingle-bells",
+"title": "Jingle Bells",
+"file": "Jinglebells-2.pdf",
+"category": "Noël",
+"license": "restricted"
+},
+{
+"id": "jurassic-world",
+"title": "Jurassic World",
+"file": "Jurrasic_world.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "kreisler-caprice-viennois",
+"title": "Kreisler – Caprice viennois",
+"file": "vsm-kreisler-caprice-viennois-op-2-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "kreisler-la-gitana",
+"title": "Kreisler – La Gitana",
+"file": "vsm-kreisler-la-gitana-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "kreisler-liebesfreud",
+"title": "Kreisler – Liebesfreud",
+"file": "vsm-kreisler-liebesfreud-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "kreisler-prelude-et-allegro-a-la-maniere-de-pugnani",
+"title": "Kreisler – Prélude et Allegro (à la manière de Pugnani)",
+"file": "vsm-kreisler-praeludium-and-allegro-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "kreutzer-42-etudes-violon-seul",
+"title": "Kreutzer – 42 Études (violon seul)",
+"file": "vsm-kreutzer-42-studies-or-caprices.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "l-oiseau-sebastien",
+"title": "L'oiseau (Sébastien)",
+"file": "oiseausebastien.pdf",
+"category": "Folk",
+"license": "restricted"
+},
+{
+"id": "la-casa-de-papel",
+"title": "La Casa de Papel",
+"file": "La-casa-de-Papel-jouer-du-violon.com_.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "la-la-land",
+"title": "La La Land",
+"file": "La-La-Land-jouer-du-violon.com_.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "la-valse-d-amelie",
+"title": "La valse d'Amélie",
+"file": "la-valse-damelie-jouer-du-violon.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "la-vie-en-rose",
+"title": "La vie en rose",
+"file": "La-vie-en-rose.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "la-vie-en-rose-2025",
+"title": "La vie en rose (2025)",
+"file": "La-vie-en-rose-2025.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "le-cygne-saint-saens",
+"title": "Le Cygne (Saint-Saëns)",
+"file": "Swan.mus - The-Swan.pdf",
+"category": "Classique",
+"license": "restricted"
+},
+{
+"id": "le-dernier-des-mohicans",
+"title": "Le Dernier des Mohicans",
+"file": "Thelastofthemohicans.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "le-lac-des-cygnes",
+"title": "Le Lac des cygnes",
+"file": "lac-des-cygnes-Violon.pdf",
+"category": "Classique",
+"license": "restricted"
+},
+{
+"id": "le-seigneur-des-anneaux",
+"title": "Le Seigneur des anneaux",
+"file": "The-Lord-of-the-Rings-Violons.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "lift-me-up",
+"title": "Lift Me Up",
+"file": "Liftmeup.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "lift-me-up-facile",
+"title": "Lift Me Up (facile)",
+"file": "Liftmeup-easy.pdf",
+"category": "Pop & films",
+"license": "restricted",
+"easy": true
+},
+{
+"id": "love-yourself",
+"title": "Love Yourself",
+"file": "Love-Yourself.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "martini-gavotte",
+"title": "Martini – Gavotte",
+"file": "Martini-Gavotte.pdf",
+"category": "Classique",
+"license": "cc",
+"song": "martini-gavotte"
+},
+{
+"id": "mascagni-intermezzo-cavalleria-rusticana-violon-piano",
+"title": "Mascagni – Intermezzo (Cavalleria rusticana) (violon + piano)",
+"file": "vsm-mascagni-intermezzo-score.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "massenet-meditation-de-thais",
+"title": "Massenet – Méditation de Thaïs",
+"file": "vsm-massenet-meditation-from-thais-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "mendelssohn-concerto-en-mi-mineur-op-64",
+"title": "Mendelssohn – Concerto en mi mineur op. 64",
+"file": "vsm-mendelssohn-violin-concerto-op-64-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "minuit-chretiens",
+"title": "Minuit, chrétiens",
+"file": "Minuit-Chretiens.pdf",
+"category": "Noël",
+"license": "restricted"
+},
+{
+"id": "minuit-chretiens-facile",
+"title": "Minuit, chrétiens (facile)",
+"file": "Minuit_Chretienseasy.pdf",
+"category": "Noël",
+"license": "restricted",
+"easy": true
+},
+{
+"id": "misirlou",
+"title": "Misirlou",
+"file": "Misirlou.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "mission-impossible",
+"title": "Mission: Impossible",
+"file": "Mission-impossible.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "monti-csardas",
+"title": "Monti – Csárdás",
+"file": "monti-czardas-violin.pdf",
+"category": "Classique",
+"license": "restricted"
+},
+{
+"id": "mozart-concerto-n3-en-sol-majeur-k-216",
+"title": "Mozart – Concerto n°3 en sol majeur K. 216",
+"file": "vsm-mozart-violin-concerto-3-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "mozart-concerto-n5-en-la-majeur-k-219",
+"title": "Mozart – Concerto n°5 en la majeur K. 219",
+"file": "vsm-mozart-violin-concerto-5-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "mozart-menuet-divertimento-k-334-violon-piano",
+"title": "Mozart – Menuet (Divertimento K. 334) (violon + piano)",
+"file": "vsm-mozart-minuet-score.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "mutter-rammstein",
+"title": "Mutter (Rammstein)",
+"file": "Mutter.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "no-time-to-die",
+"title": "No Time to Die",
+"file": "No-time-to-die.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "ode-to-joy-violon-2",
+"title": "Ode to Joy (Violon 2)",
+"file": "Ode-To-Joy-Violin-2.pdf",
+"category": "Classique",
+"license": "restricted",
+"song": "ode-a-la-joie"
+},
+{
+"id": "paganini-caprice-n24",
+"title": "Paganini – Caprice n°24",
+"file": "Paganini-Caprice-24.pdf",
+"category": "Classique",
+"license": "cc"
+},
+{
+"id": "paganini-la-campanella",
+"title": "Paganini – La Campanella",
+"file": "vsm-paganini-la-campanella-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "paganini-perpetuum-mobile-violon-seul",
+"title": "Paganini – Perpetuum mobile (violon seul)",
+"file": "vsm-paganini-perpetuum-mobile.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "pavane",
+"title": "Pavane",
+"file": "Pavane.pdf",
+"category": "Classique",
+"license": "restricted"
+},
+{
+"id": "perfect",
+"title": "Perfect",
+"file": "Perfect.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "petit-papa-noel",
+"title": "Petit Papa Noël",
+"file": "petit-papa-noel-2.pdf",
+"category": "Noël",
+"license": "restricted"
+},
+{
+"id": "pirates-des-caraibes",
+"title": "Pirates des Caraïbes",
+"file": "Pirates-des-caraibes.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "princess-mononoke",
+"title": "Princess Mononoke",
+"file": "Princess-Mononoke.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "princess-mononoke-theme-principal",
+"title": "Princess Mononoke (thème principal)",
+"file": "Princessmononokemain.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "red-apple-rag-violon-traditionnel",
+"title": "Red Apple Rag (violon traditionnel)",
+"file": "Red-Apple-Rag.pdf",
+"category": "Folk",
+"license": "public",
+"song": "red-apple-rag"
+},
+{
+"id": "rieding-concertino-en-style-hongrois-op-21-violon-piano",
+"title": "Rieding – Concertino en style hongrois op. 21 (violon + piano)",
+"file": "vsm-rieding-concertino-op-21-score.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "rieding-concerto-n2-en-si-mineur-op-35",
+"title": "Rieding – Concerto n°2 en si mineur op. 35",
+"file": "vsm-rieding-concerto-2-op-35-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "romeo-et-juliette",
+"title": "Roméo et Juliette",
+"file": "Romeo-and-Juliet.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "russian-dance-violon-i",
+"title": "Russian Dance – Violon I",
+"file": "IMSLP404769-PMLP03607-Russian_Dance_-_Violin_I.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "saint-saens-introduction-et-rondo-capriccioso",
+"title": "Saint-Saëns – Introduction et Rondo capriccioso",
+"file": "vsm-saint-saens-introduction-and-rondo-capriccioso-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "sally-s-song",
+"title": "Sally's Song",
+"file": "Sallys_song.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "sarasate-zigeunerweisen-op-20",
+"title": "Sarasate – Zigeunerweisen op. 20",
+"file": "vsm-sarasate-gypsy-airs-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "schubert-serenade-standchen-violon-piano",
+"title": "Schubert – Sérénade (Ständchen) (violon + piano)",
+"file": "vsm-schubert-serenade-score.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "schumann-traumerei-violon-piano",
+"title": "Schumann – Träumerei (violon + piano)",
+"file": "vsm-schumann-traumerei-score.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "seitz-concerto-d-eleve-n2-en-sol-majeur",
+"title": "Seitz – Concerto d'élève n°2 en sol majeur",
+"file": "vsm-seitz-violin-concerto-2-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "seitz-concerto-d-eleve-n3-en-sol-mineur",
+"title": "Seitz – Concerto d'élève n°3 en sol mineur",
+"file": "vsm-seitz-violin-concerto-3-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "serenade-schubert",
+"title": "Sérénade (Schubert)",
+"file": "Serenade-Schubert.pdf",
+"category": "Classique",
+"license": "restricted"
+},
+{
+"id": "shallow",
+"title": "Shallow",
+"file": "Shallow.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "skyfall",
+"title": "Skyfall",
+"file": "Skyfall-violon.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "soldier-s-joy-violon-traditionnel",
+"title": "Soldier's Joy (violon traditionnel)",
+"file": "Soldiers-Joy.pdf",
+"category": "Folk",
+"license": "public",
+"song": "soldiers-joy"
+},
+{
+"id": "somewhere-over-the-rainbow",
+"title": "Somewhere Over the Rainbow",
+"file": "Somewhere-over-the-rainbow-.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "star-wars-force-theme",
+"title": "Star Wars – Force Theme",
+"file": "Star-Wars-The-Force-Theme.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "tartini-sonate-le-trille-du-diable",
+"title": "Tartini – Sonate Le Trille du diable",
+"file": "vsm-tartini-devils-trill-sonata-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "tchaikovski-concerto-en-re-majeur",
+"title": "Tchaïkovski – Concerto en ré majeur",
+"file": "vsm-tchaikovsky-violin-concerto-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "terminator",
+"title": "Terminator",
+"file": "Terminator.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "the-ecstasy-of-gold",
+"title": "The Ecstasy of Gold",
+"file": "The-ecstasy-of-Gold.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "the-lannisters",
+"title": "The Lannisters",
+"file": "The-Lannisters.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "the-sound-of-silence",
+"title": "The Sound of Silence",
+"file": "The_sound_of_silence.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "the-sound-of-silence-facile",
+"title": "The Sound of Silence (facile)",
+"file": "The_sound_of_silence-easy.pdf",
+"category": "Pop & films",
+"license": "restricted",
+"easy": true
+},
+{
+"id": "thinking-out-loud",
+"title": "Thinking Out Loud",
+"file": "Thinking-out-loud.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "titanic",
+"title": "Titanic",
+"file": "Titanic.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "titanium",
+"title": "Titanium",
+"file": "Titanium-jouer-du-violon.com_.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "viva-la-vida",
+"title": "Viva la Vida",
+"file": "Viva-la-vida.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "vivaldi-les-quatre-saisons-l-automne",
+"title": "Vivaldi – Les Quatre Saisons : L'Automne",
+"file": "vsm-vivaldi-the-four-seasons-autumn.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "vivaldi-les-quatre-saisons-l-ete",
+"title": "Vivaldi – Les Quatre Saisons : L'Été",
+"file": "vsm-vivaldi-the-four-seasons-summer.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "vivaldi-les-quatre-saisons-l-hiver",
+"title": "Vivaldi – Les Quatre Saisons : L'Hiver",
+"file": "vsm-vivaldi-the-four-seasons-winter.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "vivaldi-les-quatre-saisons-le-printemps",
+"title": "Vivaldi – Les Quatre Saisons : Le Printemps",
+"file": "vsm-vivaldi-the-four-seasons-spring.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "wake-me-up",
+"title": "Wake Me Up",
+"file": "wake-me-up-p.pdf",
+"category": "Pop & films",
+"license": "restricted"
+},
+{
+"id": "waltz-no-2-chostakovitch",
+"title": "Waltz No. 2 (Chostakovitch)",
+"file": "Waltz+No.+2+Free+Violin+Sheet+Music.pdf",
+"category": "Classique",
+"license": "restricted"
+},
+{
+"id": "waltz-no-2-chostakovitch-version-2",
+"title": "Waltz No. 2 (Chostakovitch, version 2)",
+"file": "Waltz_2.pdf",
+"category": "Classique",
+"license": "restricted"
+},
+{
+"id": "white-christmas",
+"title": "White Christmas",
+"file": "White-Christmas-Partition-complete.pdf",
+"category": "Noël",
+"license": "restricted"
+},
+{
+"id": "wieniawski-legende-op-17",
+"title": "Wieniawski – Légende op. 17",
+"file": "vsm-wieniawski-legende-violin.pdf",
+"category": "Classique",
+"license": "public"
+},
+{
+"id": "zombie",
+"title": "Zombie",
+"file": "Zombie.pdf",
+"category": "Pop & films",
+"license": "restricted"
+}
+]

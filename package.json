@@ -1,0 +1,17 @@
+{
+  "name": "violon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Violon \u2013 accordeur, gammes, exercices et mode \u00ab Jouer \u00bb avec notes d\u00e9filantes pour apprendre le violon.",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8000",
+    "test:e2e": "playwright test",
+    "fixtures": "node tools/make-violin-wav.mjs",
+    "test:all": "node --test && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.0"
+  }
+}

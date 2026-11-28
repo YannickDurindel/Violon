@@ -1,0 +1,99 @@
+{
+ "pieceId": "white-christmas",
+ "title": "White Christmas",
+ "composer": "",
+ "category": "Noël",
+ "bpm": 90,
+ "beatsPerBar": 4,
+ "totalBeats": 156,
+ "source": "OMR de Partitions/White-Christmas-Partition-complete.pdf",
+ "confidence": "auto",
+ "checks": {
+  "notes": {
+   "pass": true,
+   "detail": "98 notes (min 8)"
+  },
+  "wholeBars": {
+   "pass": true,
+   "detail": "se termine sur une mesure complète (anacrouse admise)"
+  },
+  "barFill": {
+   "pass": true,
+   "detail": "38/39 mesures complètes (97 %, min 90 %)"
+  },
+  "range": {
+   "pass": true,
+   "detail": "0 note(s) hors tessiture violon (G3–E7) sur 98, brutes 61–83"
+  },
+  "tempo": {
+   "pass": true,
+   "detail": "90 bpm (défaut)"
+  },
+  "complete": {
+   "pass": true,
+   "detail": "toutes les pages transcrites"
+  },
+  "finalNote": {
+   "pass": true,
+   "detail": "dernière note pc 2, tonique 2/11 (2 altérations)"
+  },
+  "leaps": {
+   "pass": true,
+   "detail": "0 saut(s) > 2 octaves (max 2)"
+  },
+  "length": {
+   "pass": true,
+   "detail": "39 mesures pour 1 page(s) (39.0/page, attendu 2–70)"
+  },
+  "parts": {
+   "pass": true,
+   "detail": "partie violon identifiée"
+  },
+  "barNumbers": {
+   "pass": true,
+   "detail": "39 mesures lues, la page en annonce au moins 36"
+  }
+ },
+ "warnings": [
+  "tempo absent : 90 par défaut"
+ ],
+ "meta": {
+  "partName": "Voice",
+  "staves": 1,
+  "tempoDefaulted": true,
+  "timeSignature": "4/4",
+  "keyFifths": 2,
+  "mode": "major",
+  "bars": 39,
+  "rawBars": 39,
+  "barsOk": 38,
+  "barsChecked": 39,
+  "wholeBars": true,
+  "pickup": 0,
+  "folded": 0,
+  "rawMin": 61,
+  "rawMax": 83,
+  "lastMidi": 74,
+  "movements": 1,
+  "suspectParts": false,
+  "pages": 1,
+  "totalPages": 1,
+  "barMax": 36,
+  "ocr": true
+ },
+ "notes": [
+  [66,16,4],[67,20,1],[66,21,1],[65,22,1],[66,23,0.5],[67,23.5,4.5],[68,28,0.5],[69,28.5,4.5],
+  [71,33,1],[73,34,1],[74,35,0.5],[76,35.5,1.5],[74,37,1],[73,38,1],[71,39,0.5],[69,39.5,6.5],
+  [62,46,1],[64,47,1],[66,48,0.5],[66,48.5,3.5],[66,52,0.5],[71,52.5,2.5],[69,55,1],[62,56,2],
+  [62,58,1],[62,59,1],[62,60,0.5],[69,60.5,2.5],[67,63,0.5],[66,63.5,4.5],[67,68,1],[66,69,1],
+  [64,70,1],[62,71,0.5],[64,71.5,3.5],[71,75,0.5],[65,75.5,3.5],[69,79,0.6667],[69,79.6667,0.3333],[74,80,0.6667],
+  [74,80.6667,0.3333],[73,81,1],[71,82,1],[69,83,0.5],[71,83.5,1],[66,84.5,1.5],[65,86,1],[66,87,1],
+  [69,88,4],[76,92,1],[69,93,3],[71,97,1],[71,98,0.6667],[73,98.6667,0.6667],[74,99.3333,0.6667],[76,100,1],
+  [74,101,0.5],[73,101.5,1],[71,102.5,1],[69,103.5,0.5],[71,104,1],[69,105,3],[76,110.6667,0.3333],[78,111,0.6667],
+  [78,111.6667,1],[74,112.6667,0.3333],[74,113,0.6667],[74,113.6667,1],[69,114.6667,0.3333],[69,115,0.6667],[69,115.6667,1],[66,116.6667,0.3333],
+  [69,117,0.6667],[66,117.6667,1],[64,118.6667,0.3333],[62,119,1],[74,120,2.6667],[71,122.6667,0.6667],[67,123.3333,0.6667],[64,124,1.3333],
+  [62,125.3333,0.6667],[64,126,1],[66,128,3],[66,131,1],[71,132,1],[61,133,0.5],[61,133.5,1],[61,134.5,1.5],
+  [62,136,6],[74,142,1],[76,143,1],[78,144,3],[78,147,1],[83,148,1],[73,149,0.5],[73,149.5,1],
+  [73,150.5,1.5],[74,152,4]
+ ]
+}

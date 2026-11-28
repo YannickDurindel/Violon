@@ -1,0 +1,14 @@
+# private / large / not part of the deployed site
+/app/
+/cours/
+/.remember/
+/Partitions/*.docx
+node_modules/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+tests/e2e/fixtures/
+tools/omr/vendor/
+tools/omr/out/
+tools/omr/run.log

@@ -1,0 +1,7 @@
+/* ---- progress ---- */
+.week { display: flex; align-items: flex-end; gap: 8px; height: 110px; margin: 10px 0 4px; }
+.week .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
+.week .bar { width: 100%; min-height: 3px; background: var(--rule); border-radius: 5px 5px 2px 2px; opacity: .9; }
+.week .col.zero .bar { background: var(--rule-faint); }
+.week small { font-size: .68rem; color: var(--muted); }
+.week .v { font-size: .68rem; color: var(--text); font-variant-numeric: tabular-nums; }

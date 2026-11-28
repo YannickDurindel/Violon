@@ -1,0 +1,99 @@
+{
+ "pieceId": "bolero-facile",
+ "title": "Boléro (facile)",
+ "composer": "",
+ "category": "Classique",
+ "bpm": 90,
+ "beatsPerBar": 4,
+ "totalBeats": 85.25,
+ "source": "OMR de Partitions/Bolero Facile.pdf",
+ "confidence": "failed",
+ "checks": {
+  "notes": {
+   "pass": true,
+   "detail": "99 notes (min 8)"
+  },
+  "wholeBars": {
+   "pass": true,
+   "detail": "se termine sur une mesure complète (anacrouse admise)"
+  },
+  "barFill": {
+   "pass": false,
+   "detail": "18/21 mesures complètes (86 %, min 90 %)"
+  },
+  "range": {
+   "pass": true,
+   "detail": "0 note(s) hors tessiture violon (G3–E7) sur 99, brutes 62–74"
+  },
+  "tempo": {
+   "pass": true,
+   "detail": "90 bpm (défaut)"
+  },
+  "complete": {
+   "pass": true,
+   "detail": "toutes les pages transcrites"
+  },
+  "finalNote": {
+   "pass": false,
+   "detail": "dernière note pc 2, tonique 0/9 (0 altérations)"
+  },
+  "leaps": {
+   "pass": true,
+   "detail": "0 saut(s) > 2 octaves (max 2)"
+  },
+  "length": {
+   "pass": true,
+   "detail": "21 mesures pour 1 page(s) (21.0/page, attendu 2–70)"
+  },
+  "parts": {
+   "pass": true,
+   "detail": "partie violon identifiée"
+  },
+  "barNumbers": {
+   "pass": false,
+   "detail": "21 mesures lues, la page en annonce au moins 24"
+  }
+ },
+ "warnings": [
+  "tempo absent : 90 par défaut"
+ ],
+ "meta": {
+  "partName": "Voice",
+  "staves": 1,
+  "tempoDefaulted": true,
+  "timeSignature": "4/4",
+  "keyFifths": 0,
+  "mode": "major",
+  "bars": 21,
+  "rawBars": 21,
+  "barsOk": 18,
+  "barsChecked": 21,
+  "wholeBars": true,
+  "pickup": 0,
+  "folded": 0,
+  "rawMin": 62,
+  "rawMax": 74,
+  "lastMidi": 62,
+  "movements": 1,
+  "suspectParts": false,
+  "pages": 1,
+  "totalPages": 1,
+  "barMax": 24,
+  "ocr": true
+ },
+ "notes": [
+  [72,0,1],[72,1,0.5],[69,1.5,0.5],[72,2,3],[71,5,0.5],[72,5.5,0.5],[74,6,0.5],[72,6.5,0.5],
+  [71,7,0.5],[69,7.5,0.5],[72,8,1],[72,9,0.5],[69,9.5,0.5],[72,10,3],[71,13,0.5],[72,13.5,0.5],
+  [69,14,0.5],[67,14.5,0.5],[64,15,0.5],[65,15.5,0.5],[67,16,4.5],[65,20.5,0.5],[64,21,0.5],[62,21.5,0.5],
+  [64,22,0.5],[65,22.5,0.5],[67,23,0.5],[69,23.5,0.5],[67,24,4.5],[69,28.5,0.5],[71,29,0.5],[69,29.5,0.5],
+  [67,30,0.5],[65,30.5,0.5],[64,31,0.5],[62,31.5,0.5],[62,32,1.5],[62,33.5,0.75],[62,34.25,0.5],[64,34.75,1],
+  [65,35.75,1],[62,36.75,2],[67,38.75,2],[67,40.75,2],[74,44.75,1.5],[72,46.25,0.5],[71,46.75,0.5],[69,47.25,0.5],
+  [71,47.75,0.5],[72,48.25,0.5],[74,48.75,0.5],[72,49.25,0.5],[71,49.75,1.5],[72,51.25,0.5],[71,51.75,0.5],[69,52.25,0.5],
+  [72,52.75,0.5],[71,53.25,0.5],[69,53.75,0.5],[65,54.25,0.5],[65,55.75,0.5],[65,56.25,0.5],[65,56.75,1],[69,57.75,1],
+  [72,58.75,0.5],[69,59.25,0.5],[71,59.75,0.5],[67,60.25,0.5],[65,60.75,1],[65,61.75,0.5],[65,62.25,0.5],[65,62.75,1],
+  [69,63.75,1],[71,64.75,0.5],[67,65.25,0.5],[69,65.75,0.5],[65,66.25,0.5],[62,66.75,1],[62,67.75,0.5],[62,68.25,0.75],
+  [62,69,3],[62,72,0.5],[62,72.5,0.5],[64,73,1],[65,74,1],[69,75,0.5],[65,75.5,0.5],[67,76,0.5],
+  [64,76.5,0.5],[62,77,1],[62,78,0.5],[62,78.5,0.75],[62,79.25,1],[64,80.25,0.5],[65,80.75,0.5],[67,81.25,2.5],
+  [65,83.75,0.5],[64,84.25,0.5],[62,84.75,0.5]
+ ]
+}
