@@ -158,7 +158,7 @@ class Trainer {
     }
     this.off = this.ctx.mic.subscribe(f => this.onFrame(f));
     this.offStatus = this.ctx.mic.onStatus?.((st, err) => {
-      if (this.running && st === "error") this.finish(err || "Le micro a été déconnecté.", true);
+      if (this.running && (st === "error" || st === "lost")) this.finish(err || "Le micro a été déconnecté.", true);
     }) ?? null;
   }
 
@@ -195,6 +195,7 @@ class Trainer {
     this.results.replaceChildren(...parts);
     this.results.hidden = false;
     this.status.textContent = message;
+    this.status.classList.toggle("error", isError);
     this.caption.textContent = " "; this.noteEl.textContent = "–"; this.noteEl.className = "note-display";
     this.live.textContent = " "; this.meter.set(null); this.grid.replaceChildren();
     this.renderDots();

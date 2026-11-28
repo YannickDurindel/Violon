@@ -63,7 +63,7 @@ export function create(ctx) {
     off = mic.subscribe(onFrame);
     offStatus?.();
     offStatus = mic.onStatus?.((st, err) => {
-      if (running && st === "error") stop(err || "Le micro a été déconnecté.", true);
+      if (running && (st === "error" || st === "lost")) stop(err || "Le micro a été déconnecté.", true);
     }) ?? null;
   }
 
