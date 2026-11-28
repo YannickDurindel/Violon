@@ -234,7 +234,7 @@ export class PlaySession {
     this.lap++;
     this.judgedBefore += this.range.length;
     this.laps.push(this._lapSummary());
-    this.onEvent({ type: "lap", lap: this.lap, summary: this.laps[this.laps.length - 1] });
+    this.onEvent({ type: "lap", lap: this.lap, summary: this._describe(this.laps[this.laps.length - 1]) });
     this.range.forEach(it => { it.status = "pending"; it.verdict = null; });
     this.frames = [];
     this.frameFloor = now; // compensated capture times before the wrap belong to the previous lap
@@ -332,7 +332,8 @@ export class PlaySession {
     this.onEvent({ type: "lap", lap: this.lap, summary: this._describe(this.laps[this.laps.length - 1]) });
     this.range.forEach(it => { it.status = "pending"; it.verdict = null; });
     this.cursor = 0;
-    this.matcher = { held: 0, cents: [], armed: true, lastFreq: null, lastT: null };
+    // the last note may still be sounding: a fresh attack (or pitch change) is needed for note 0
+    this.matcher = { held: 0, cents: [], armed: false, lastFreq: this.liveFreq, lastT: null };
     this._push(now ?? this._seg().tStart, this.loop.fromBeat, this.rate);
     this.state = "playing";
   }
