@@ -1,8 +1,10 @@
 {
+  "id": "violon",
   "name": "Violon — accordeur, gammes et morceaux",
   "short_name": "Violon",
   "description": "Apprenez le violon : accordeur, gammes, exercices de justesse et morceaux avec notes défilantes.",
   "lang": "fr",
+  "dir": "ltr",
   "start_url": "./#accueil",
   "scope": "./",
   "display": "standalone",
@@ -11,9 +13,19 @@
   "theme_color": "#1a1410",
   "categories": ["education", "music"],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Accordeur", "short_name": "Accordeur", "description": "Accorder le violon", "url": "./#accordeur",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Jouer", "short_name": "Jouer", "description": "Jouer un morceau avec notes défilantes", "url": "./#jouer",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "icons/screenshot-wide.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Accueil de Violon" },
+    { "src": "icons/screenshot-narrow.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Accordeur sur mobile" }
   ]
 }

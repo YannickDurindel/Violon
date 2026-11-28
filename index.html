@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Violon — accordeur, gammes et morceaux à jouer</title>
 <meta name="description" content="Apprenez le violon : accordeur, gammes, exercices de justesse et morceaux avec notes défilantes. Fonctionne dans le navigateur, hors ligne, sans compte.">
@@ -33,7 +35,7 @@
 </main>
 <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 <noscript><p style="padding:24px;color:#f3ead9">Violon nécessite JavaScript pour analyser le son de votre violon.</p></noscript>
-<script nomodule>document.getElementById('boot').textContent = "Votre navigateur est trop ancien pour cette application. Essayez une version récente de Chrome, Firefox, Safari ou Edge.";</script>
+<script src="js/boot.js"></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>
