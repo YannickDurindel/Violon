@@ -19,7 +19,7 @@
 // To add a file to the offline shell, add ONE line to SHELL (or OPTIONAL when it is allowed to be
 // missing). Files that are not listed still get cached after their first successful online load.
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const SHELL_CACHE = `violon-shell-${VERSION}`;
 const PDF_CACHE = "violon-pdf-v1";
 const PDF_MAX_ENTRIES = 60;
