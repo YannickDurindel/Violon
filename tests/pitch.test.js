@@ -82,3 +82,114 @@ test("tracker: bridges one dropped frame, then reports silence", () => {
   assert.ok(t.update({ freq: null, rms: 0.1 }) > 0);
   assert.equal(t.update({ freq: null, rms: 0.1 }), null);
 });
+
+// ---- real-world-like signals ----
+const SR = 48000;
+const mix = (...sigs) => { const o = new Float32Array(sigs[0].length); for (const s of sigs) for (let i = 0; i < o.length; i++) o[i] += s[i]; return o; };
+
+test("extreme notes: G3 and E7 stay accurate at 48 kHz", () => {
+  for (const midi of [55, 56, 100, 99]) {
+    const f = midiToFreq(midi);
+    const got = detectPitch(violin(f, SR, 2048), SR);
+    assert.ok(got, `midi ${midi}`);
+    assert.ok(Math.abs(centsBetween(got.freq, f)) < 5, `midi ${midi}: ${centsBetween(got.freq, f).toFixed(2)}¢`);
+  }
+});
+
+test("clean tones across the range are within 5 cents at half-semitone steps", () => {
+  for (let midi = 55; midi <= 100; midi += 0.5) {
+    const f = midiToFreq(midi);
+    const got = detectPitch(violin(f, SR, 2048), SR);
+    assert.ok(got, `midi ${midi}`);
+    assert.ok(Math.abs(centsBetween(got.freq, f)) < 5, `midi ${midi}: ${centsBetween(got.freq, f).toFixed(2)}¢`);
+  }
+});
+
+test("DC offset and mains hum do not move the pitch", () => {
+  const f = midiToFreq(69);
+  const sig = violin(f, SR, 2048);
+  for (let i = 0; i < sig.length; i++) sig[i] += 0.15 + 0.05 * Math.sin(2 * Math.PI * 50 * i / SR);
+  const got = detectPitch(sig, SR);
+  assert.ok(got && Math.abs(centsBetween(got.freq, f)) < 6);
+});
+
+test("fundamental almost absent (only harmonics 2-4): no octave-up error on low notes", () => {
+  for (const midi of [55, 59, 62]) {
+    const f = midiToFreq(midi);
+    const got = detectPitch(violin(f, SR, 2048, { harmonics: [0.03, 1, 0.8, 0.5] }), SR);
+    assert.ok(got, `midi ${midi}`);
+    assert.ok(Math.abs(centsBetween(got.freq, f)) < 15, `midi ${midi}: got ${got.freq}`);
+  }
+});
+
+test("deep vibrato (±40 cents) and a slow slide stay near the true pitch", () => {
+  const f = midiToFreq(74);
+  const got = detectPitch(violin(f, SR, 2048, { vibrato: 40 }), SR);
+  assert.ok(got && Math.abs(centsBetween(got.freq, f)) < 45);
+  // slide up a whole tone over 2048 samples
+  const sig = new Float32Array(2048); let ph = 0;
+  for (let i = 0; i < 2048; i++) { ph += 2 * Math.PI * midiToFreq(69 + 2 * i / 2048) / SR; sig[i] = 0.3 * (Math.sin(ph) + 0.5 * Math.sin(2 * ph)); }
+  const s = detectPitch(sig, SR);
+  assert.ok(s && s.freq > midiToFreq(69) && s.freq < midiToFreq(71));
+});
+
+test("bow scratch: a noise burst over a tone gives the tone or nothing, never a wild value", () => {
+  const f = midiToFreq(72), rnd = prng(3);
+  const sig = violin(f, SR, 2048);
+  for (let i = 700; i < 1100; i++) sig[i] += 0.5 * rnd();
+  const got = detectPitch(sig, SR);
+  if (got) assert.ok(Math.abs(centsBetween(got.freq, f)) < 40 || got.clarity < 0.8);
+  // pure scratch (broadband noise + a click) is not pitched
+  const s2 = Float32Array.from({ length: 2048 }, () => 0.4 * rnd()); s2[1000] = 1;
+  const g2 = detectPitch(s2, SR);
+  assert.ok(g2 === null || g2.clarity < 0.8);
+});
+
+test("double stops (a fifth, a sixth) do not crash and never return an out-of-range or sub-octave value", () => {
+  for (const [a, b] of [[55, 62], [64, 71], [60, 69], [57, 64], [67, 76]]) {
+    const sig = mix(violin(midiToFreq(a), SR, 2048), violin(midiToFreq(b), SR, 2048));
+    const got = detectPitch(sig, SR);
+    if (got) {
+      assert.ok(got.freq >= 180 && got.freq <= 3000);
+      assert.ok(got.freq > midiToFreq(a) * 0.9, `${a}+${b}: sub-octave ${got.freq}`);
+      assert.ok(Number.isFinite(got.clarity));
+    }
+  }
+});
+
+test("degenerate inputs never throw", () => {
+  assert.equal(detectPitch(new Float32Array(0), SR), null);
+  assert.equal(detectPitch(new Float32Array(10), SR), null);
+  assert.equal(detectPitch(new Float32Array(2048), SR), null);
+  assert.equal(detectPitch(new Float32Array(2048).fill(0.5), SR), null);
+  assert.equal(detectPitch(new Float32Array(2048).fill(NaN), SR), null);
+  assert.equal(detectPitch(violin(440, SR, 2048), 0), null);
+  const clipped = violin(440, SR, 2048).map(v => Math.max(-1, Math.min(1, v * 20)));
+  const got = detectPitch(clipped, SR);
+  assert.ok(got && Math.abs(centsBetween(got.freq, 440)) < 8);
+});
+
+test("works at 32 kHz and 22.05 kHz (no decimation path)", () => {
+  for (const sr of [22050, 24000, 32000]) {
+    const got = detectPitch(violin(440, sr, 2048), sr);
+    assert.ok(got && Math.abs(centsBetween(got.freq, 440)) < 6, `${sr}`);
+  }
+});
+
+test("tracker: a wild leap needs two agreeing frames, a legit leap is followed", () => {
+  const t = new PitchTracker();
+  for (let i = 0; i < 5; i++) t.update({ freq: 294, clarity: 0.95, rms: 0.1 });
+  const g = t.update({ freq: 1500, clarity: 0.9, rms: 0.1 });
+  assert.ok(Math.abs(g - 294) < 3, "one outlier frame is held back");
+  t.update({ freq: 294, clarity: 0.95, rms: 0.1 });
+  let last;
+  for (let i = 0; i < 4; i++) last = t.update({ freq: 440, clarity: 0.95, rms: 0.1 });
+  assert.ok(Math.abs(last - 440) < 5, "a real fifth up is followed");
+});
+
+test("tracker: NaN / Infinity frames are treated as silence", () => {
+  const t = new PitchTracker();
+  for (let i = 0; i < 4; i++) t.update({ freq: 330, clarity: 0.9, rms: 0.1 });
+  assert.doesNotThrow(() => { t.update({ freq: NaN, clarity: 0.9, rms: 0.1 }); t.update({ freq: Infinity, clarity: 0.9, rms: 0.1 }); });
+  assert.equal(t.update({ freq: NaN, clarity: 0.9, rms: 0.1 }), null);
+});
