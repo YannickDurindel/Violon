@@ -1,5 +1,8 @@
 /* ---- repertoire ---- */
-.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
+.rep-count { margin: 0 0 6px; }
+.rep-list li .btn { flex: none; text-decoration: none; }
+.rep-list .empty .btn { margin-top: 12px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 12px; }
 .chip-btn { background: var(--panel-raised); color: var(--muted); border: 1px solid transparent; border-radius: 999px; padding: 6px 13px; font: inherit; font-size: .8rem; cursor: pointer; }
 .chip-btn:hover { color: var(--text); } .chip-btn.active { background: var(--rule); color: #241c16; font-weight: 600; }
 .rep-list { list-style: none; margin: 0; padding: 0; max-height: 62vh; overflow-y: auto; color-scheme: dark; scrollbar-color: var(--rule-dim) transparent; }

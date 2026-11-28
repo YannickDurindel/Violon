@@ -8,6 +8,13 @@
 .tile .icon { color: var(--rule); }
 .tile b { font-size: 1.02rem; } .tile span { color: var(--muted); font-size: .8rem; }
 .tile.primary { grid-column: 1 / -1; background: linear-gradient(135deg, #3a2a1a, #2a1f16); border-color: var(--rule-dim); }
+.welcome { margin-bottom: 16px; }
+.welcome .card-inner { padding: 22px 22px 18px; }
+.welcome-steps { margin: 6px 0 16px; padding-left: 20px; display: grid; gap: 8px; font-size: .88rem; color: var(--muted); }
+.welcome a.btn, .center a.btn { text-decoration: none; }
+.welcome-steps b { color: var(--text); }
+.tile.primary span { color: #cdb99f; }
+@media (max-width: 420px) { .hero h1 { font-size: 1.9rem; } .tile { padding: 16px 14px; } .stat span { font-size: .66rem; } }
 .stat-row { display: flex; gap: 10px; }
 .stat { flex: 1; background: var(--panel); border: 1px solid var(--rule-faint); border-radius: 12px; padding: 12px; text-align: center; }
 .stat b { display: block; font-family: var(--serif); font-size: 1.6rem; font-weight: 500; }
