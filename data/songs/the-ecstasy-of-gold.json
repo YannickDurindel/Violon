@@ -1,0 +1,99 @@
+{
+ "pieceId": "the-ecstasy-of-gold",
+ "title": "The Ecstasy of Gold",
+ "composer": "",
+ "category": "Pop & films",
+ "bpm": 90,
+ "beatsPerBar": 4,
+ "totalBeats": 146,
+ "source": "OMR de Partitions/The-ecstasy-of-Gold.pdf",
+ "confidence": "failed",
+ "checks": {
+  "notes": {
+   "pass": true,
+   "detail": "90 notes (min 8)"
+  },
+  "wholeBars": {
+   "pass": true,
+   "detail": "se termine sur une mesure complète (anacrouse admise)"
+  },
+  "barFill": {
+   "pass": false,
+   "detail": "25/32 mesures complètes (78 %, min 90 %)"
+  },
+  "range": {
+   "pass": true,
+   "detail": "0 note(s) hors tessiture violon (G3–E7) sur 90, brutes 57–86"
+  },
+  "tempo": {
+   "pass": true,
+   "detail": "90 bpm (défaut)"
+  },
+  "complete": {
+   "pass": true,
+   "detail": "toutes les pages transcrites"
+  },
+  "finalNote": {
+   "pass": true,
+   "detail": "dernière note pc 9, tonique 0/9 (0 altérations)"
+  },
+  "leaps": {
+   "pass": true,
+   "detail": "0 saut(s) > 2 octaves (max 2)"
+  },
+  "length": {
+   "pass": true,
+   "detail": "32 mesures pour 1 page(s) (32.0/page, attendu 2–70)"
+  },
+  "parts": {
+   "pass": true,
+   "detail": "partie violon identifiée"
+  },
+  "barNumbers": {
+   "pass": false,
+   "detail": "32 mesures lues, la page en annonce au moins 33"
+  }
+ },
+ "warnings": [
+  "métriques multiples : 4/4, 6/4",
+  "tempo absent : 90 par défaut"
+ ],
+ "meta": {
+  "partName": "Voice",
+  "staves": 1,
+  "tempoDefaulted": true,
+  "timeSignature": "4/4",
+  "keyFifths": 0,
+  "mode": "major",
+  "bars": 32,
+  "rawBars": 32,
+  "barsOk": 25,
+  "barsChecked": 32,
+  "wholeBars": true,
+  "pickup": 0,
+  "folded": 0,
+  "rawMin": 57,
+  "rawMax": 86,
+  "lastMidi": 81,
+  "movements": 1,
+  "suspectParts": false,
+  "pages": 1,
+  "totalPages": 1,
+  "barMax": 33,
+  "ocr": true
+ },
+ "notes": [
+  [57,0,1],[64,1,7],[67,8,1],[64,9,5],[57,14,0.75],[59,14.75,0.25],[57,15,5],[57,20,1],
+  [64,21,3],[64,26,4],[71,32,1],[67,33,3],[67,38,4],[64,44,0.25],[67,44.25,0.25],[64,44.5,0.25],
+  [62,44.75,0.25],[60,45,0.25],[62,45.25,0.25],[64,45.5,0.75],[67,46.25,0.25],[60,46.5,0.5],[62,47,0.5],[64,50,6],
+  [79,56,1],[76,57,5],[74,62.5,0.25],[76,62.75,0.25],[74,63,0.25],[69,63.25,0.25],[76,63.5,0.25],[74,63.75,0.25],
+  [69,64,0.75],[76,64.75,0.25],[74,65,0.5],[69,65.5,0.5],[69,66,0.75],[71,66.75,0.25],[69,67,3],[69,70,1],
+  [76,71,3],[83,74,1],[79,75,3],[76,78,0.25],[79,78.25,0.25],[76,78.5,0.25],[74,78.75,0.25],[72,79,0.25],
+  [74,79.25,0.25],[76,79.5,0.75],[79,80.25,0.25],[72,80.5,0.5],[74,81,0.5],[76,82,4],[69,86,1],[76,87,3],
+  [79,90,1],[76,91,3],[74,94.5,0.25],[76,94.75,0.25],[74,95,0.25],[69,95.25,0.25],[76,95.5,0.25],[74,95.75,0.25],
+  [69,96,1],[72,97,1],[79,98,2],[76,100,1],[80,101,1],[84,102,2],[86,104,2],[69,106,1],
+  [76,107,3],[79,110,1],[76,111,3],[74,114,1],[81,115,3],[84,118,1],[81,119,3],[69,122,1],
+  [76,123,3],[79,126,1],[76,127,3],[74,130,1],[81,131,3],[84,134,1],[81,135,3],[84,138,1],
+  [81,139,3],[81,142,1]
+ ]
+}

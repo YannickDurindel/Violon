@@ -13,3 +13,6 @@ tests/e2e/fixtures/
 blob-report/
 .vscode/
 .idea/
+tools/omr/vendor/
+tools/omr/out/
+tools/omr/run.log

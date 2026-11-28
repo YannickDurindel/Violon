@@ -1,0 +1,99 @@
+{
+ "pieceId": "godfather",
+ "title": "Godfather",
+ "composer": "",
+ "category": "Pop & films",
+ "bpm": 90,
+ "beatsPerBar": 4,
+ "totalBeats": 84,
+ "source": "OMR de Partitions/Godfather.pdf",
+ "confidence": "auto",
+ "checks": {
+  "notes": {
+   "pass": true,
+   "detail": "102 notes (min 8)"
+  },
+  "wholeBars": {
+   "pass": true,
+   "detail": "se termine sur une mesure complète (anacrouse admise)"
+  },
+  "barFill": {
+   "pass": true,
+   "detail": "19/21 mesures complètes (90 %, min 90 %)"
+  },
+  "range": {
+   "pass": true,
+   "detail": "0 note(s) hors tessiture violon (G3–E7) sur 102, brutes 59–78"
+  },
+  "tempo": {
+   "pass": true,
+   "detail": "90 bpm (défaut)"
+  },
+  "complete": {
+   "pass": true,
+   "detail": "toutes les pages transcrites"
+  },
+  "finalNote": {
+   "pass": true,
+   "detail": "dernière note pc 3, tonique 6/3 (-6 altérations)"
+  },
+  "leaps": {
+   "pass": true,
+   "detail": "0 saut(s) > 2 octaves (max 2)"
+  },
+  "length": {
+   "pass": true,
+   "detail": "21 mesures pour 1 page(s) (21.0/page, attendu 2–70)"
+  },
+  "parts": {
+   "pass": true,
+   "detail": "partie violon identifiée"
+  },
+  "barNumbers": {
+   "pass": true,
+   "detail": "21 mesures lues, la page en annonce au moins 19"
+  }
+ },
+ "warnings": [
+  "tempo absent : 90 par défaut"
+ ],
+ "meta": {
+  "partName": "Voice",
+  "staves": 1,
+  "tempoDefaulted": true,
+  "timeSignature": "4/4",
+  "keyFifths": -6,
+  "mode": "major",
+  "bars": 21,
+  "rawBars": 21,
+  "barsOk": 19,
+  "barsChecked": 21,
+  "wholeBars": true,
+  "pickup": 0,
+  "folded": 0,
+  "rawMin": 59,
+  "rawMax": 78,
+  "lastMidi": 63,
+  "movements": 1,
+  "suspectParts": false,
+  "pages": 1,
+  "totalPages": 1,
+  "barMax": 19,
+  "ocr": true
+ },
+ "notes": [
+  [67,2.5,0.5],[72,3,0.5],[75,3.5,0.5],[74,4,0.5],[72,4.5,0.5],[75,5,0.5],[72,5.5,0.5],[74,6,0.5],
+  [72,6.5,0.5],[68,7,0.5],[70,7.5,0.5],[67,8,2],[67,10.5,0.5],[72,11,0.5],[75,11.5,0.5],[74,12,0.5],
+  [72,12.5,0.5],[75,13,0.5],[72,13.5,0.5],[74,14,0.5],[72,14.5,0.5],[67,15,0.5],[66,15.5,0.5],[65,16,2],
+  [65,18.5,0.5],[68,19,0.5],[71,19.5,0.5],[74,20,2],[65,22,0.5],[68,22.5,0.5],[71,23,0.5],[72,24,2],
+  [60,26.5,0.5],[63,27,0.5],[70,27.5,0.5],[68,28,0.5],[67,28.5,0.5],[70,29,0.5],[68,29.5,0.5],[68,30,0.5],
+  [67,30.5,0.5],[67,31,0.5],[59,31.5,0.5],[60,32,2],[72,34.5,0.5],[72,35,0.5],[71,35.5,0.5],[70,36,2],
+  [74,38,1],[72,39,0.5],[68,39.5,0.5],[67,40,2],[67,42.5,0.5],[70,43,0.5],[67,43.5,0.5],[65,44,2],
+  [65,46.5,0.5],[68,47,0.5],[66,47.5,0.5],[66,48,2],[75,50,2],[77,52,0.5],[75,52.5,0.5],[78,53,0.5],
+  [75,53.5,0.5],[77,54,0.5],[75,54.5,0.5],[71,55,0.5],[73,55.5,0.5],[70,56,2],[70,58,0.5],[75,58.5,0.5],
+  [78,59,0.5],[77,60,0.5],[75,60.5,0.5],[78,61,0.5],[75,61.5,0.5],[77,62,0.5],[75,62.5,0.5],[70,63,0.5],
+  [69,63.5,0.5],[68,64,2],[68,66.5,0.5],[71,67,0.5],[74,67.5,0.5],[77,68,2],[68,70.5,0.5],[71,71,0.5],
+  [74,71.5,0.5],[75,72,2],[63,74.5,0.5],[66,75,0.5],[73,75.5,0.5],[71,76,0.5],[70,76.5,0.5],[73,77,0.5],
+  [71,77.5,0.5],[71,78,0.5],[70,78.5,0.5],[70,79,0.5],[62,79.5,0.5],[63,80,4]
+ ]
+}

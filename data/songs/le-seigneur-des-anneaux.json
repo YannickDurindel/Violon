@@ -1,0 +1,96 @@
+{
+ "pieceId": "le-seigneur-des-anneaux",
+ "title": "Le Seigneur des anneaux",
+ "composer": "",
+ "category": "Pop & films",
+ "bpm": 90,
+ "beatsPerBar": 4,
+ "totalBeats": 80,
+ "source": "OMR de Partitions/The-Lord-of-the-Rings-Violons.pdf",
+ "confidence": "auto",
+ "checks": {
+  "notes": {
+   "pass": true,
+   "detail": "72 notes (min 8)"
+  },
+  "wholeBars": {
+   "pass": true,
+   "detail": "se termine sur une mesure complète (anacrouse admise)"
+  },
+  "barFill": {
+   "pass": true,
+   "detail": "20/20 mesures complètes (100 %, min 90 %)"
+  },
+  "range": {
+   "pass": true,
+   "detail": "0 note(s) hors tessiture violon (G3–E7) sur 72, brutes 60–74"
+  },
+  "tempo": {
+   "pass": true,
+   "detail": "90 bpm (défaut)"
+  },
+  "complete": {
+   "pass": true,
+   "detail": "toutes les pages transcrites"
+  },
+  "finalNote": {
+   "pass": true,
+   "detail": "dernière note pc 2, tonique 5/2 (-1 altérations)"
+  },
+  "leaps": {
+   "pass": true,
+   "detail": "0 saut(s) > 2 octaves (max 2)"
+  },
+  "length": {
+   "pass": true,
+   "detail": "20 mesures pour 1 page(s) (20.0/page, attendu 2–70)"
+  },
+  "parts": {
+   "pass": true,
+   "detail": "partie violon identifiée"
+  },
+  "barNumbers": {
+   "pass": true,
+   "detail": "20 mesures lues, la page en annonce au moins 15"
+  }
+ },
+ "warnings": [
+  "aucune métrique lue (4/4 supposé)",
+  "tempo absent : 90 par défaut"
+ ],
+ "meta": {
+  "partName": "Voice",
+  "staves": 1,
+  "tempoDefaulted": true,
+  "timeSignature": "4/4",
+  "keyFifths": -1,
+  "mode": "major",
+  "bars": 20,
+  "rawBars": 20,
+  "barsOk": 20,
+  "barsChecked": 20,
+  "wholeBars": true,
+  "pickup": 0,
+  "folded": 0,
+  "rawMin": 60,
+  "rawMax": 74,
+  "lastMidi": 62,
+  "movements": 1,
+  "suspectParts": false,
+  "pages": 1,
+  "totalPages": 1,
+  "barMax": 15,
+  "ocr": true
+ },
+ "notes": [
+  [62,3,0.5],[64,3.5,0.5],[66,4,1],[69,5,1],[66,6,1.5],[64,7.5,0.5],[62,8,3],[66,11,0.5],
+  [69,11.5,0.5],[71,12,1.5],[74,13.5,0.5],[73,14,1.5],[69,15.5,0.5],[66,16,1.5],[67,17.5,0.25],[66,17.75,0.25],
+  [64,18,1.5],[62,19.5,0.25],[64,19.75,0.25],[66,20,1],[69,21,1],[66,22,0.25],[64,22.25,1.25],[66,23.5,0.25],
+  [64,23.75,0.25],[62,24,3],[66,27,0.5],[69,27.5,0.5],[71,28,1.5],[71,29.5,0.5],[69,30,1],[66,31,1],
+  [64,32,4],[62,36,2],[60,38,1.5],[60,39.5,0.25],[60,39.75,0.25],[62,40,3],[67,43.5,0.25],[69,43.75,0.25],
+  [70,44,1.5],[69,45.5,0.25],[67,45.75,0.25],[65,46,1.5],[67,47.5,0.25],[69,47.75,0.25],[67,48,2],[65,50,1],
+  [64,51,1],[62,52,2],[60,54,1.5],[60,55.5,0.25],[60,55.75,0.25],[62,56,3],[67,59.5,0.25],[69,59.75,0.25],
+  [70,60,1.5],[69,61.5,0.25],[70,61.75,0.25],[72,62,1.5],[69,63.5,0.25],[72,63.75,0.25],[74,64,2],[72,66,1.5],
+  [72,67.5,0.25],[72,67.75,0.25],[74,68,4],[62,72,2],[60,74,1.5],[60,75.5,0.25],[60,75.75,0.25],[62,76,4]
+ ]
+}
