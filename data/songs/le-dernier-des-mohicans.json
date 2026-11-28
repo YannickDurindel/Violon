@@ -1,0 +1,96 @@
+{
+ "pieceId": "le-dernier-des-mohicans",
+ "title": "Le Dernier des Mohicans",
+ "composer": "",
+ "category": "Pop & films",
+ "bpm": 90,
+ "beatsPerBar": 1.5,
+ "totalBeats": 102.25,
+ "source": "OMR de Partitions/Thelastofthemohicans.pdf",
+ "confidence": "failed",
+ "checks": {
+  "notes": {
+   "pass": true,
+   "detail": "66 notes (min 8)"
+  },
+  "wholeBars": {
+   "pass": false,
+   "detail": "la dernière mesure est incomplète (ou lue de travers)"
+  },
+  "barFill": {
+   "pass": false,
+   "detail": "26/41 mesures complètes (63 %, min 90 %)"
+  },
+  "range": {
+   "pass": true,
+   "detail": "0 note(s) hors tessiture violon (G3–E7) sur 66, brutes 57–81"
+  },
+  "tempo": {
+   "pass": true,
+   "detail": "90 bpm (défaut)"
+  },
+  "complete": {
+   "pass": true,
+   "detail": "toutes les pages transcrites"
+  },
+  "finalNote": {
+   "pass": false,
+   "detail": "dernière note pc 2, tonique 0/9 (0 altérations)"
+  },
+  "leaps": {
+   "pass": true,
+   "detail": "0 saut(s) > 2 octaves (max 2)"
+  },
+  "length": {
+   "pass": true,
+   "detail": "41 mesures pour 1 page(s) (41.0/page, attendu 2–70)"
+  },
+  "parts": {
+   "pass": true,
+   "detail": "partie violon identifiée"
+  },
+  "barNumbers": {
+   "pass": false,
+   "detail": "26 mesures lues, la page en annonce au moins 27"
+  }
+ },
+ "warnings": [
+  "reprises développées",
+  "tempo absent : 90 par défaut"
+ ],
+ "meta": {
+  "partName": "Voice",
+  "staves": 1,
+  "tempoDefaulted": true,
+  "timeSignature": "3/8",
+  "keyFifths": 0,
+  "mode": "major",
+  "bars": 41,
+  "rawBars": 26,
+  "barsOk": 26,
+  "barsChecked": 41,
+  "wholeBars": false,
+  "pickup": 0,
+  "folded": 0,
+  "rawMin": 57,
+  "rawMax": 81,
+  "lastMidi": 62,
+  "movements": 1,
+  "suspectParts": false,
+  "pages": 1,
+  "totalPages": 1,
+  "barMax": 27,
+  "ocr": true
+ },
+ "notes": [
+  [57,0,1.5],[57,1.5,1.5],[60,3,1.5],[60,4.5,1.5],[65,6,1.5],[64,7.5,1.5],[62,9,0.75],[64,9.75,0.25],
+  [62,10,0.5],[62,10.5,0.5],[64,11,0.25],[62,11.25,0.5],[62,11.75,0.75],[60,12.5,0.25],[62,12.75,0.5],[57,13.25,1.5],
+  [57,14.75,1.5],[60,16.25,1.5],[60,17.75,1.5],[65,19.25,1.5],[64,20.75,1.5],[62,22.25,0.75],[64,23,0.25],[62,23.25,0.5],
+  [74,23.75,1.75],[69,25.5,0.25],[67,25.75,0.25],[65,26,0.25],[77,26.25,4.5],[69,30.75,4.5],[76,35.25,0.5],[79,35.75,5.5],
+  [79,41.25,6],[77,47.25,0.5],[81,47.75,4.5],[79,52.25,0.5],[77,52.75,0.5],[76,53.25,0.5],[79,53.75,4.5],[76,58.25,0.5],
+  [74,58.75,11.5],[57,70.25,1.5],[57,71.75,1.5],[60,73.25,2],[60,75.25,1.5],[65,76.75,2],[64,78.75,1.5],[62,80.25,0.75],
+  [64,81,0.25],[62,81.25,0.5],[62,81.75,0.75],[64,82.5,0.25],[62,82.75,0.5],[57,83.25,1.5],[57,84.75,1.5],[60,86.25,2],
+  [60,88.25,1.5],[65,89.75,2],[64,91.75,1.5],[62,93.25,0.75],[64,94,0.25],[62,94.25,0.5],[62,94.75,0.75],[64,95.5,0.25],
+  [62,95.75,0.5],[62,96.25,6]
+ ]
+}

@@ -3,10 +3,11 @@
 // Resumable: a piece with out/<id>/DONE (or FAILED) is skipped unless --force.
 //   node tools/omr/run-omr.mjs [--no-ocr] [--jobs 2] [--only id1,id2] [--force] [--timeout-per-page 150]
 import { spawn, execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync, renameSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import os from "node:os";
+import { songFromOut, better } from "./pipeline.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "../..");
@@ -19,7 +20,8 @@ const only = (opt("only", "") || "").split(",").filter(Boolean);
 const force = args.includes("--force");
 const maxPages = Number(opt("max-pages", 10)); // longer PDFs: only the first pages are transcribed (flagged partial)
 const CAPS = { "kreutzer-42-etudes-violon-seul": 4 };
-const noOcr = args.includes("--no-ocr"); // some scores (system labels like "-2-") get split into bogus parts by the OCR: rerun without it
+const retry = args.includes("--retry"); // second pass: re-run every non-auto piece without OCR, keep the better result
+const noOcr = args.includes("--no-ocr") || retry; // some scores (system labels like "-2-") get split into bogus parts by the OCR: rerun without it
 const perPage = Number(opt("timeout-per-page", 150)) * 1000;
 
 if (!existsSync(BIN)) { console.error("Audiveris absent: lancez tools/omr/setup.sh"); process.exit(2); }
@@ -41,6 +43,12 @@ if (args.includes("--suspects")) {
   }
   console.log("suspects :", suspects.join(", "));
 }
+function needsRetry(p) {
+  const dir = join(OUT, p.id);
+  if (!existsSync(join(dir, "DONE")) || existsSync(join(dir, "RETRIED")) || JSON.parse(readFileSync(join(dir, "DONE"), "utf8")).noOcr) return false;
+  const r = songFromOut(p, dir, join(ROOT, "Partitions", p.file));
+  return !!r.song && r.song.confidence !== "auto";
+}
 const todo = pieces
   .filter(p => !only.length || only.includes(p.id))
   .filter(p => !suspects || suspects.includes(p.id))
@@ -49,14 +57,13 @@ const todo = pieces
     const cap = Math.min(maxPages, CAPS[p.id] ?? maxPages);
     return { ...p, pdf, totalPages: total, pages: Math.min(total, cap) };
   })
-  .filter(p => force || !(existsSync(join(OUT, p.id, "DONE")) || existsSync(join(OUT, p.id, "FAILED"))))
+  .filter(p => retry ? needsRetry(p) : force || !(existsSync(join(OUT, p.id, "DONE")) || existsSync(join(OUT, p.id, "FAILED"))))
   .sort((a, b) => a.pages - b.pages);
 
 console.log(`${todo.length} pièce(s) à traiter, ${jobs} job(s) en parallèle`);
 
-function runOne(p) {
+function runOne(p, dir = join(OUT, p.id)) {
   return new Promise(res => {
-    const dir = join(OUT, p.id);
     rmSync(dir, { recursive: true, force: true });
     mkdirSync(dir, { recursive: true });
     const t0 = Date.now();
@@ -72,13 +79,26 @@ function runOne(p) {
       writeFileSync(join(dir, "audiveris.log"), Buffer.concat(log));
       const mxl = readdirSync(dir).filter(f => /\.(mxl|xml)$/.test(f));
       const secs = Math.round((Date.now() - t0) / 1000);
-      writeFileSync(join(dir, mxl.length ? "DONE" : "FAILED"), JSON.stringify({ code, secs, files: mxl, pages: p.pages, totalPages: p.totalPages }));
+      writeFileSync(join(dir, mxl.length ? "DONE" : "FAILED"), JSON.stringify({ code, secs, files: mxl, pages: p.pages, totalPages: p.totalPages, noOcr }));
       console.log(`${mxl.length ? "ok  " : "FAIL"} ${p.id} (${p.pages}p, ${secs}s, ${mxl.length} fichier(s))`);
       res();
     });
   });
 }
 
+async function retryOne(p) {
+  const dir = join(OUT, p.id), alt = join(OUT, p.id + ".noocr");
+  const pdf = join(ROOT, "Partitions", p.file);
+  const before = songFromOut(p, dir, pdf);
+  await runOne(p, alt);
+  const after = songFromOut(p, alt, pdf);
+  const keep = better(after, before);
+  if (keep) { rmSync(join(OUT, p.id + ".ocr"), { recursive: true, force: true }); renameSync(dir, join(OUT, p.id + ".ocr")); renameSync(alt, dir); }
+  else rmSync(alt, { recursive: true, force: true });
+  writeFileSync(join(dir, "RETRIED"), JSON.stringify({ keptNoOcr: keep, before: before.failing, after: after.failing }));
+  console.log(`  retry ${p.id}: ${keep ? "sans OCR retenu" : "OCR conservé"} (${before.failing?.join(",") || "-"} -> ${after.failing?.join(",") || "-"})`);
+}
+
 let next = 0;
-await Promise.all(Array.from({ length: jobs }, async () => { while (next < todo.length) await runOne(todo[next++]); }));
+await Promise.all(Array.from({ length: jobs }, async () => { while (next < todo.length) { const p = todo[next++]; await (retry ? retryOne(p) : runOne(p)); } }));
 console.log("terminé");

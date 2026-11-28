@@ -7,15 +7,15 @@
  "beatsPerBar": 1.5,
  "totalBeats": 121.5,
  "source": "OMR de Partitions/Harry Potter Hedwig_s Theme (solo)all parts.pdf",
- "confidence": "failed",
+ "confidence": "auto",
  "checks": {
   "notes": {
    "pass": true,
    "detail": "141 notes (min 8)"
   },
   "wholeBars": {
-   "pass": false,
-   "detail": "la somme des mesures n'est pas un nombre entier de mesures"
+   "pass": true,
+   "detail": "se termine sur une mesure complète (anacrouse admise)"
   },
   "barFill": {
    "pass": true,
@@ -44,6 +44,14 @@
   "length": {
    "pass": true,
    "detail": "53 mesures pour 1 page(s) (53.0/page, attendu 2–70)"
+  },
+  "parts": {
+   "pass": true,
+   "detail": "partie violon identifiée"
+  },
+  "barNumbers": {
+   "pass": true,
+   "detail": "53 mesures lues, la page en annonce au moins 50"
   }
  },
  "warnings": [
@@ -58,9 +66,10 @@
   "keyFifths": 0,
   "mode": "major",
   "bars": 53,
+  "rawBars": 53,
   "barsOk": 48,
   "barsChecked": 53,
-  "wholeBars": false,
+  "wholeBars": true,
   "pickup": 1,
   "folded": 0,
   "rawMin": 57,
@@ -69,7 +78,9 @@
   "movements": 1,
   "suspectParts": false,
   "pages": 1,
-  "totalPages": 1
+  "totalPages": 1,
+  "barMax": 50,
+  "ocr": true
  },
  "notes": [
   [59,0.5,0.5],[64,1,0.5],[67,1.5,0.25],[66,1.75,0.5],[64,2.5,1],[71,3.5,0.5],[69,4,1.5],[66,5.5,1.5],

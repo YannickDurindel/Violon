@@ -7,15 +7,15 @@
  "beatsPerBar": 3,
  "totalBeats": 156.5,
  "source": "OMR de Partitions/douce-nuit-2.pdf",
- "confidence": "failed",
+ "confidence": "auto",
  "checks": {
   "notes": {
    "pass": true,
    "detail": "92 notes (min 8)"
   },
   "wholeBars": {
-   "pass": false,
-   "detail": "la somme des mesures n'est pas un nombre entier de mesures"
+   "pass": true,
+   "detail": "se termine sur une mesure complète (anacrouse admise)"
   },
   "barFill": {
    "pass": true,
@@ -44,6 +44,14 @@
   "length": {
    "pass": true,
    "detail": "52 mesures pour 1 page(s) (52.0/page, attendu 2–70)"
+  },
+  "parts": {
+   "pass": true,
+   "detail": "partie violon identifiée"
+  },
+  "barNumbers": {
+   "pass": true,
+   "detail": "52 mesures lues, la page en annonce au moins 45"
   }
  },
  "warnings": [
@@ -57,9 +65,10 @@
   "keyFifths": 1,
   "mode": "major",
   "bars": 52,
+  "rawBars": 52,
   "barsOk": 51,
   "barsChecked": 52,
-  "wholeBars": false,
+  "wholeBars": true,
   "pickup": 0,
   "folded": 0,
   "rawMin": 55,
@@ -68,7 +77,9 @@
   "movements": 1,
   "suspectParts": false,
   "pages": 1,
-  "totalPages": 1
+  "totalPages": 1,
+  "barMax": 45,
+  "ocr": true
  },
  "notes": [
   [62,12,1.5],[64,13.5,0.5],[62,14,1],[59,15,3],[62,18,1.5],[64,19.5,0.5],[62,20,1],[59,21,3],

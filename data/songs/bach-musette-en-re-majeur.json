@@ -15,7 +15,7 @@
   },
   "wholeBars": {
    "pass": true,
-   "detail": "nombre de mesures entier (anacrouse admise)"
+   "detail": "se termine sur une mesure complète (anacrouse admise)"
   },
   "barFill": {
    "pass": true,
@@ -44,6 +44,10 @@
   "length": {
    "pass": true,
    "detail": "56 mesures pour 1 page(s) (56.0/page, attendu 2–70)"
+  },
+  "parts": {
+   "pass": true,
+   "detail": "partie violon identifiée"
   }
  },
  "warnings": [
@@ -58,6 +62,7 @@
   "keyFifths": 2,
   "mode": "major",
   "bars": 56,
+  "rawBars": 28,
   "barsOk": 54,
   "barsChecked": 56,
   "wholeBars": true,
@@ -69,7 +74,9 @@
   "movements": 1,
   "suspectParts": false,
   "pages": 1,
-  "totalPages": 1
+  "totalPages": 1,
+  "barMax": 0,
+  "ocr": true
  },
  "notes": [
   [81,0,1],[79,1,0.25],[78,1.25,0.25],[76,1.5,0.25],[74,1.75,0.25],[81,2,1],[79,3,0.25],[78,3.25,0.25],

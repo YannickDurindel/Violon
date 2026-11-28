@@ -14,8 +14,8 @@
    "detail": "229 notes (min 8)"
   },
   "wholeBars": {
-   "pass": false,
-   "detail": "la somme des mesures n'est pas un nombre entier de mesures"
+   "pass": true,
+   "detail": "se termine sur une mesure complète (anacrouse admise)"
   },
   "barFill": {
    "pass": true,
@@ -44,6 +44,14 @@
   "length": {
    "pass": true,
    "detail": "31 mesures pour 1 page(s) (31.0/page, attendu 2–70)"
+  },
+  "parts": {
+   "pass": false,
+   "detail": "plusieurs parties sans nom d'instrument (étiquettes de systèmes lues comme parties) : mesures probablement manquantes"
+  },
+  "barNumbers": {
+   "pass": true,
+   "detail": "31 mesures lues, la page en annonce au moins 27"
   }
  },
  "warnings": [
@@ -59,9 +67,10 @@
   "keyFifths": 2,
   "mode": "major",
   "bars": 31,
+  "rawBars": 31,
   "barsOk": 29,
   "barsChecked": 31,
-  "wholeBars": false,
+  "wholeBars": true,
   "pickup": 0,
   "folded": 0,
   "rawMin": 55,
@@ -70,7 +79,9 @@
   "movements": 3,
   "suspectParts": true,
   "pages": 1,
-  "totalPages": 1
+  "totalPages": 1,
+  "barMax": 27,
+  "ocr": true
  },
  "notes": [
   [62,24,0.5],[66,24.5,0.5],[69,25,0.5],[67,25.5,0.5],[66,26,0.5],[62,26.5,0.5],[66,27,0.5],[64,27.5,0.5],

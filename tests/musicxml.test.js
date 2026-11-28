@@ -230,3 +230,13 @@ test("validateSong: a clean piece passes every check; bad pieces list failing ch
   assert.ok(leap.failing.includes("leaps"));
   assert.ok(leap.failing.includes("finalNote"));
 });
+
+test("validateSong: bars read must reach the bar numbers printed on the page; bogus parts fail", () => {
+  const notes = [];
+  for (let i = 0; i < 16; i++) notes.push([62 + (i % 4), i, 1]);
+  notes.push([62, 16, 4]);
+  const song = { bpm: 90, beatsPerBar: 4, notes, meta: { bars: 5, rawBars: 5, barsOk: 5, barsChecked: 5, wholeBars: true, folded: 0, keyFifths: 2 } };
+  assert.equal(validateSong(song, { pages: 1, totalPages: 1, barMax: 5 }).confidence, "auto");
+  assert.ok(validateSong(song, { pages: 1, totalPages: 1, barMax: 27 }).failing.includes("barNumbers"));
+  assert.ok(validateSong({ ...song, meta: { ...song.meta, suspectParts: true } }, { pages: 1, totalPages: 1 }).failing.includes("parts"));
+});

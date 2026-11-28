@@ -27,7 +27,7 @@ export function validateSong(song, ctx = {}) {
   const add = (name, pass, detail) => { checks[name] = { pass: !!pass, detail }; };
 
   add("notes", notes.length >= 8, `${notes.length} notes (min 8)`);
-  add("wholeBars", meta.wholeBars, meta.wholeBars ? "nombre de mesures entier (anacrouse admise)" : "la somme des mesures n'est pas un nombre entier de mesures");
+  add("wholeBars", meta.wholeBars, meta.wholeBars ? "se termine sur une mesure complète (anacrouse admise)" : "la dernière mesure est incomplète (ou lue de travers)");
   const ratio = meta.barsChecked ? meta.barsOk / meta.barsChecked : 0;
   add("barFill", ratio >= 0.9, `${meta.barsOk}/${meta.barsChecked} mesures complètes (${Math.round(ratio * 100)} %, min 90 %)`);
   const foldRatio = notes.length ? (meta.folded || 0) / notes.length : 1;
@@ -52,6 +52,10 @@ export function validateSong(song, ctx = {}) {
   const pages = ctx.pages || 1;
   const bpp = (meta.bars || 0) / pages;
   add("length", bpp >= 2 && bpp <= 70, `${meta.bars} mesures pour ${pages} page(s) (${bpp.toFixed(1)}/page, attendu 2–70)`);
+
+  add("parts", !meta.suspectParts, meta.suspectParts ? "plusieurs parties sans nom d'instrument (étiquettes de systèmes lues comme parties) : mesures probablement manquantes" : "partie violon identifiée");
+  // bar numbers printed at the start of each system (text layer of the PDF): the OMR must have read at least that many bars
+  if (ctx.barMax) add("barNumbers", (meta.rawBars ?? meta.bars) >= ctx.barMax, `${meta.rawBars ?? meta.bars} mesures lues, la page en annonce au moins ${ctx.barMax}`);
 
   const failing = Object.entries(checks).filter(([, c]) => !c.pass).map(([k]) => k);
   return { confidence: failing.length ? "failed" : "auto", failing, checks };
@@ -85,7 +89,7 @@ function main() {
   for (const f of readdirSync(SONGS).filter(f => f.endsWith(".json") && f !== "index.json").sort()) {
     const song = JSON.parse(readFileSync(join(SONGS, f), "utf8"));
     if (song.confidence !== "manual") {
-      const v = validateSong(song, { pages: song.meta?.pages, totalPages: song.meta?.totalPages });
+      const v = validateSong(song, { pages: song.meta?.pages, totalPages: song.meta?.totalPages, barMax: song.meta?.barMax });
       song.confidence = v.confidence; song.checks = v.checks;
     }
     tally[song.confidence] = (tally[song.confidence] || 0) + 1;

@@ -1,0 +1,100 @@
+{
+ "pieceId": "sally-s-song",
+ "title": "Sally's Song",
+ "composer": "",
+ "category": "Pop & films",
+ "bpm": 90,
+ "beatsPerBar": 4,
+ "totalBeats": 174,
+ "source": "OMR de Partitions/Sallys_song.pdf",
+ "confidence": "auto",
+ "checks": {
+  "notes": {
+   "pass": true,
+   "detail": "122 notes (min 8)"
+  },
+  "wholeBars": {
+   "pass": true,
+   "detail": "se termine sur une mesure complète (anacrouse admise)"
+  },
+  "barFill": {
+   "pass": true,
+   "detail": "50/52 mesures complètes (96 %, min 90 %)"
+  },
+  "range": {
+   "pass": true,
+   "detail": "0 note(s) hors tessiture violon (G3–E7) sur 122, brutes 63–79"
+  },
+  "tempo": {
+   "pass": true,
+   "detail": "90 bpm (défaut)"
+  },
+  "complete": {
+   "pass": true,
+   "detail": "toutes les pages transcrites"
+  },
+  "finalNote": {
+   "pass": true,
+   "detail": "dernière note pc 4, tonique 0/9 (0 altérations)"
+  },
+  "leaps": {
+   "pass": true,
+   "detail": "0 saut(s) > 2 octaves (max 2)"
+  },
+  "length": {
+   "pass": true,
+   "detail": "52 mesures pour 1 page(s) (52.0/page, attendu 2–70)"
+  },
+  "parts": {
+   "pass": true,
+   "detail": "partie violon identifiée"
+  }
+ },
+ "warnings": [
+  "reprises développées",
+  "métriques multiples : 4/4, 2/4",
+  "tempo absent : 90 par défaut"
+ ],
+ "meta": {
+  "partName": "Voice",
+  "staves": 1,
+  "tempoDefaulted": true,
+  "timeSignature": "4/4",
+  "keyFifths": 0,
+  "mode": "major",
+  "bars": 52,
+  "rawBars": 30,
+  "barsOk": 50,
+  "barsChecked": 52,
+  "wholeBars": true,
+  "pickup": 0,
+  "folded": 0,
+  "rawMin": 63,
+  "rawMax": 79,
+  "lastMidi": 76,
+  "movements": 1,
+  "suspectParts": false,
+  "pages": 1,
+  "totalPages": 1,
+  "barMax": 0,
+  "ocr": true
+ },
+ "notes": [
+  [64,9,1],[67,10,1],[69,11,1],[71,12,1],[64,13,1],[67,14,1.5],[64,15.5,0.5],[65,16,3],
+  [65,19,1],[69,20,1],[71,21,1],[72,22,1],[69,23,0.5],[66,23.5,1.5],[63,25,1],[64,26,3],
+  [71,29,1],[74,30,1],[67,31,1],[69,32,2],[69,34,1],[69,35,1],[71,36,1],[72,37,1],
+  [72,38,1],[69,39,1],[66,40,0.5],[63,40.5,1.5],[64,42,3],[71,45,1],[74,46,1],[67,47,0.5],
+  [69,47.5,1.5],[69,49,2],[69,51,1],[69,52,1],[71,53,1],[72,54,1],[72,55,2],[71,57,3],
+  [66,60,1],[67,61,1],[69,62,1],[69,63,2],[67,65,3],[72,68,1],[69,69,1],[65,70,1],
+  [64,71,3],[64,74,1],[63,75,1.5],[64,76.5,0.5],[66,77,1],[67,78,1],[64,79,3],[64,82,1],
+  [63,83,1],[64,84,1],[66,85,1],[67,86,1],[64,87,4],[64,92,1],[67,93,1],[69,94,1],
+  [71,95,1],[64,96,1],[67,97,1.5],[64,98.5,0.5],[65,99,3],[65,102,1],[69,103,1],[71,104,1],
+  [72,105,1],[69,106,0.5],[66,106.5,1.5],[63,108,1],[64,109,3],[71,112,1],[74,113,1],[67,114,1],
+  [69,115,2],[69,117,1],[69,118,1],[71,119,1],[72,120,1],[72,121,1],[69,122,1],[66,123,0.5],
+  [63,123.5,1.5],[64,125,3],[71,128,1],[74,129,1],[67,130,0.5],[69,130.5,1.5],[69,132,2],[69,134,1],
+  [69,135,1],[71,136,1],[72,137,1],[72,138,2],[71,140,3],[66,143,1],[67,144,1],[69,145,1],
+  [69,146,2],[67,148,3],[72,151,1],[69,152,1],[65,153,1],[64,154,3],[64,157,1],[63,158,1.5],
+  [64,159.5,0.5],[66,160,1],[67,161,1],[64,162,3],[76,165,1],[75,166,1],[76,167,1],[78,168,1.5],
+  [79,169.5,0.5],[76,170,4]
+ ]
+}

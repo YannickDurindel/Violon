@@ -47,7 +47,7 @@ non transcrite / non prise en charge, avec `unsupported: true` pour piano seul).
 
 ## Contrôles (`confidence: "auto"` seulement si TOUS passent)
 
-`notes` ≥ 8 · `wholeBars` (nombre entier de mesures, anacrouse admise) · `barFill` ≥ 90 % des mesures dont la somme des durées = la mesure ·
+`notes` ≥ 8 · `wholeBars` (la pièce finit sur une mesure complète, anacrouse admise) · `barFill` ≥ 90 % des mesures dont la somme des durées = la mesure ·
 `range` ≤ 3 % de notes hors tessiture G3–E7 · `tempo` 30–220 · `complete` (pas de PDF tronqué à `--max-pages`) ·
 `finalNote` sur la tonique/dominante (majeur ou relatif mineur) de l'armure · `leaps` ≤ max(2, 1 %) sauts > 2 octaves ·
 `length` 2–70 mesures par page.

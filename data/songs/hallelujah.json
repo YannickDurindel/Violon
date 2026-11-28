@@ -7,15 +7,15 @@
  "beatsPerBar": 6,
  "totalBeats": 190,
  "source": "OMR de Partitions/Hallelujah.pdf",
- "confidence": "failed",
+ "confidence": "auto",
  "checks": {
   "notes": {
    "pass": true,
    "detail": "167 notes (min 8)"
   },
   "wholeBars": {
-   "pass": false,
-   "detail": "la somme des mesures n'est pas un nombre entier de mesures"
+   "pass": true,
+   "detail": "se termine sur une mesure complète (anacrouse admise)"
   },
   "barFill": {
    "pass": true,
@@ -44,6 +44,10 @@
   "length": {
    "pass": true,
    "detail": "32 mesures pour 1 page(s) (32.0/page, attendu 2–70)"
+  },
+  "parts": {
+   "pass": true,
+   "detail": "partie violon identifiée"
   }
  },
  "warnings": [
@@ -59,9 +63,10 @@
   "keyFifths": 0,
   "mode": "major",
   "bars": 32,
+  "rawBars": 32,
   "barsOk": 31,
   "barsChecked": 32,
-  "wholeBars": false,
+  "wholeBars": true,
   "pickup": 4,
   "folded": 0,
   "rawMin": 60,
@@ -70,7 +75,9 @@
   "movements": 1,
   "suspectParts": false,
   "pages": 1,
-  "totalPages": 1
+  "totalPages": 1,
+  "barMax": 0,
+  "ocr": true
  },
  "notes": [
   [64,9.5,0.5],[67,10,1],[67,11,0.5],[67,11.5,0.5],[67,12,1],[69,13,0.5],[69,13.5,0.5],[69,14,1.5],

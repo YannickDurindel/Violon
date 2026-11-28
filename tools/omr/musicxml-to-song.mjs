@@ -400,10 +400,9 @@ export function convertMusicXml(docs, opts = {}) {
     if (lenOk || shortEdge) barsOk++;
   }
   const pickup = playedMeasures[0].len < playedMeasures[0].m.expected - 1e-6 ? playedMeasures[0].len : 0;
-  const filledSum = playedMeasures.reduce((s, p) => s + Math.max(p.m.filled, 0), 0);
-  const rem = (((filledSum - pickup) % beatsPerBar) + beatsPerBar) % beatsPerBar;
-  const rem2 = ((filledSum % beatsPerBar) + beatsPerBar) % beatsPerBar; // pickup completed by a short last bar
-  const wholeBars = [rem, rem2].some(x => x < 1e-3 || beatsPerBar - x < 1e-3);
+  // the piece must end on a complete bar (or on the bar that completes the opening pickup)
+  const lastM = playedMeasures[bars - 1].m;
+  const wholeBars = Math.abs(lastM.filled - lastM.expected) < 1e-3 || (pickup > 0 && Math.abs(lastM.filled + pickup - lastM.expected) < 1e-3);
 
   let bpm = opts.defaultBpm ?? 90, tempoDefaulted = true;
   if (tempo > 0) { bpm = tempo; tempoDefaulted = false; }
@@ -424,7 +423,7 @@ export function convertMusicXml(docs, opts = {}) {
     totalBeats: r(offset), notes,
     meta: {
       partName, staves: staffCount, tempoDefaulted, timeSignature: timeCorrected ? `${beatsPerBar} temps (corrigé)` : `${timeM.beats}/${timeM.beatType}`,
-      keyFifths: fifths ?? 0, mode, bars, barsOk, barsChecked, wholeBars, pickup: r(pickup),
+      keyFifths: fifths ?? 0, mode, bars, rawBars: readParts.reduce((a, p) => a + p.measures.length, 0), barsOk, barsChecked, wholeBars, pickup: r(pickup),
       folded: fold.folded, rawMin, rawMax, lastMidi: lastNote ? lastNote[0] : null,
       movements: parsedDocs, suspectParts,
     },

@@ -22,7 +22,6 @@
    "métrique corrigée d'après les notes : 4 -> 6 temps par mesure",
    "aucune métrique lue (4/4 supposé)",
    "tempo absent : 90 par défaut",
-   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
    "échec finalNote : dernière note pc 0, tonique 10/7 (-2 altérations)"
   ]
  },
@@ -46,7 +45,6 @@
   "bpm": 90,
   "warnings": [
    "tempo absent : 90 par défaut",
-   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
    "échec barFill : 41/56 mesures complètes (73 %, min 90 %)"
   ]
  },
@@ -76,13 +74,12 @@
  {
   "pieceId": "ave-maria",
   "file": "ave-maria.json",
-  "confidence": "failed",
+  "confidence": "auto",
   "notes": 97,
   "bars": 27,
   "bpm": 90,
   "warnings": [
-   "tempo absent : 90 par défaut",
-   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -161,7 +158,6 @@
   "warnings": [
    "reprises développées",
    "tempo absent : 90 par défaut",
-   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
    "échec barFill : 43/52 mesures complètes (83 %, min 90 %)"
   ]
  },
@@ -187,7 +183,7 @@
   "bpm": 96,
   "warnings": [
    "reprises développées",
-   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
+   "échec wholeBars : la dernière mesure est incomplète (ou lue de travers)",
    "échec barFill : 53/64 mesures complètes (83 %, min 90 %)",
    "échec finalNote : dernière note pc 9, tonique 10/7 (-2 altérations)"
   ]
@@ -282,6 +278,7 @@
    "reprises développées",
    "aucune métrique lue (4/4 supposé)",
    "tempo absent : 90 par défaut",
+   "échec wholeBars : la dernière mesure est incomplète (ou lue de travers)",
    "échec finalNote : dernière note pc 2, tonique 0/9 (0 altérations)",
    "échec length : 93 mesures pour 1 page(s) (93.0/page, attendu 2–70)"
   ]
@@ -295,9 +292,9 @@
   "bpm": 90,
   "warnings": [
    "tempo absent : 90 par défaut",
-   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
    "échec barFill : 18/21 mesures complètes (86 %, min 90 %)",
-   "échec finalNote : dernière note pc 2, tonique 0/9 (0 altérations)"
+   "échec finalNote : dernière note pc 2, tonique 0/9 (0 altérations)",
+   "échec barNumbers : 21 mesures lues, la page en annonce au moins 24"
   ]
  },
  {
@@ -366,7 +363,6 @@
    "métrique corrigée d'après les notes : 4 -> 6 temps par mesure",
    "aucune métrique lue (4/4 supposé)",
    "tempo absent : 90 par défaut",
-   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
    "échec finalNote : dernière note pc 4, tonique 2/11 (2 altérations)"
   ]
  },
@@ -381,7 +377,7 @@
    "2 parties, retenue : « _2_ »",
    "parties multiples sans nom d'instrument (étiquettes de systèmes lues par l'OCR ?) : relancer avec --no-ocr",
    "tempo absent : 90 par défaut",
-   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures"
+   "échec parts : plusieurs parties sans nom d'instrument (étiquettes de systèmes lues comme parties) : mesures probablement manquantes"
   ]
  },
  {
@@ -426,7 +422,6 @@
   "bpm": 90,
   "warnings": [
    "tempo absent : 90 par défaut",
-   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
    "échec barFill : 33/38 mesures complètes (87 %, min 90 %)"
   ]
  },
@@ -530,7 +525,6 @@
   "bpm": 90,
   "warnings": [
    "tempo absent : 90 par défaut",
-   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures",
    "échec barFill : 19/61 mesures complètes (31 %, min 90 %)",
    "échec finalNote : dernière note pc 7, tonique 5/2 (-1 altérations)"
   ]
@@ -572,13 +566,12 @@
  {
   "pieceId": "douce-nuit",
   "file": "douce-nuit.json",
-  "confidence": "failed",
+  "confidence": "auto",
   "notes": 92,
   "bars": 52,
   "bpm": 90,
   "warnings": [
-   "tempo absent : 90 par défaut",
-   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -650,13 +643,12 @@
  {
   "pieceId": "godfather",
   "file": "godfather.json",
-  "confidence": "failed",
+  "confidence": "auto",
   "notes": 102,
   "bars": 21,
   "bpm": 90,
   "warnings": [
-   "tempo absent : 90 par défaut",
-   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -684,15 +676,14 @@
  {
   "pieceId": "hallelujah",
   "file": "hallelujah.json",
-  "confidence": "failed",
+  "confidence": "auto",
   "notes": 167,
   "bars": 32,
   "bpm": 90,
   "warnings": [
    "métrique corrigée d'après les notes : 4 -> 6 temps par mesure",
    "aucune métrique lue (4/4 supposé)",
-   "tempo absent : 90 par défaut",
-   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -709,14 +700,13 @@
  {
   "pieceId": "harry-potter-hedwig-s-theme-solo-complet",
   "file": "harry-potter-hedwig-s-theme-solo-complet.json",
-  "confidence": "failed",
+  "confidence": "auto",
   "notes": 141,
   "bars": 53,
   "bpm": 90,
   "warnings": [
    "métriques multiples : 3/8, 4/4",
-   "tempo absent : 90 par défaut",
-   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -784,29 +774,30 @@
   "bpm": 90,
   "warnings": [
    "tempo absent : 90 par défaut",
-   "échec wholeBars : la somme des mesures n'est pas un nombre entier de mesures"
+   "échec barNumbers : 32 mesures lues, la page en annonce au moins 34"
   ]
  },
  {
   "pieceId": "jingle-bells",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "jingle-bells.json",
+  "confidence": "auto",
+  "notes": 150,
+  "bars": 52,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
   "pieceId": "jurassic-world",
-  "file": null,
+  "file": "jurassic-world.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 114,
+  "bars": 37,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la dernière mesure est incomplète (ou lue de travers)"
   ]
  },
  {
@@ -866,13 +857,13 @@
  },
  {
   "pieceId": "l-oiseau-sebastien",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "l-oiseau-sebastien.json",
+  "confidence": "auto",
+  "notes": 84,
+  "bars": 21,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -888,13 +879,13 @@
  },
  {
   "pieceId": "la-la-land",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "la-la-land.json",
+  "confidence": "auto",
+  "notes": 116,
+  "bars": 32,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -910,68 +901,77 @@
  },
  {
   "pieceId": "la-vie-en-rose",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "la-vie-en-rose.json",
+  "confidence": "auto",
+  "notes": 226,
+  "bars": 45,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
   "pieceId": "la-vie-en-rose-2025",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "la-vie-en-rose-2025.json",
+  "confidence": "auto",
+  "notes": 246,
+  "bars": 51,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
   "pieceId": "le-cygne-saint-saens",
-  "file": null,
+  "file": "le-cygne-saint-saens.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 115,
+  "bars": 29,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut",
+   "échec barFill : 24/29 mesures complètes (83 %, min 90 %)"
   ]
  },
  {
   "pieceId": "le-dernier-des-mohicans",
-  "file": null,
+  "file": "le-dernier-des-mohicans.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 66,
+  "bars": 41,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "reprises développées",
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la dernière mesure est incomplète (ou lue de travers)",
+   "échec barFill : 26/41 mesures complètes (63 %, min 90 %)",
+   "échec finalNote : dernière note pc 2, tonique 0/9 (0 altérations)",
+   "échec barNumbers : 26 mesures lues, la page en annonce au moins 27"
   ]
  },
  {
   "pieceId": "le-lac-des-cygnes",
-  "file": null,
+  "file": "le-lac-des-cygnes.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 252,
+  "bars": 55,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "reprises développées",
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la dernière mesure est incomplète (ou lue de travers)"
   ]
  },
  {
   "pieceId": "le-seigneur-des-anneaux",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "le-seigneur-des-anneaux.json",
+  "confidence": "auto",
+  "notes": 72,
+  "bars": 20,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "aucune métrique lue (4/4 supposé)",
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -1031,13 +1031,14 @@
  },
  {
   "pieceId": "massenet-meditation-de-thais",
-  "file": null,
+  "file": "massenet-meditation-de-thais.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 294,
+  "bars": 64,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut",
+   "échec barFill : 46/64 mesures complètes (72 %, min 90 %)"
   ]
  },
  {
@@ -1053,24 +1054,26 @@
  },
  {
   "pieceId": "minuit-chretiens",
-  "file": null,
+  "file": "minuit-chretiens.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 192,
+  "bars": 107,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut",
+   "échec length : 107 mesures pour 1 page(s) (107.0/page, attendu 2–70)"
   ]
  },
  {
   "pieceId": "minuit-chretiens-facile",
-  "file": null,
+  "file": "minuit-chretiens-facile.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 194,
+  "bars": 107,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut",
+   "échec length : 107 mesures pour 1 page(s) (107.0/page, attendu 2–70)"
   ]
  },
  {
@@ -1086,13 +1089,14 @@
  },
  {
   "pieceId": "mission-impossible",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "mission-impossible.json",
+  "confidence": "auto",
+  "notes": 121,
+  "bars": 37,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "métriques multiples : 5/4, 4/4",
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -1163,13 +1167,13 @@
  },
  {
   "pieceId": "ode-to-joy-violon-2",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "ode-to-joy-violon-2.json",
+  "confidence": "auto",
+  "notes": 134,
+  "bars": 35,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -1207,57 +1211,61 @@
  },
  {
   "pieceId": "pavane",
-  "file": null,
+  "file": "pavane.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 176,
+  "bars": 36,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut",
+   "échec finalNote : dernière note pc 6, tonique 10/7 (-2 altérations)",
+   "échec barNumbers : 36 mesures lues, la page en annonce au moins 39"
   ]
  },
  {
   "pieceId": "perfect",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "perfect.json",
+  "confidence": "auto",
+  "notes": 162,
+  "bars": 28,
+  "bpm": 94,
   "warnings": [
-   "OMR : pas encore traité"
+   "métrique corrigée d'après les notes : 4 -> 6 temps par mesure",
+   "aucune métrique lue (4/4 supposé)"
   ]
  },
  {
   "pieceId": "petit-papa-noel",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "petit-papa-noel.json",
+  "confidence": "auto",
+  "notes": 179,
+  "bars": 44,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
   "pieceId": "pirates-des-caraibes",
-  "file": null,
+  "file": "pirates-des-caraibes.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 264,
+  "bars": 89,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut",
+   "échec length : 89 mesures pour 1 page(s) (89.0/page, attendu 2–70)"
   ]
  },
  {
   "pieceId": "princess-mononoke",
-  "file": null,
+  "file": "princess-mononoke.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 148,
+  "bars": 31,
+  "bpm": 74,
   "warnings": [
-   "OMR : pas encore traité"
+   "échec finalNote : dernière note pc 4, tonique 2/11 (2 altérations)"
   ]
  },
  {
@@ -1273,13 +1281,14 @@
  },
  {
   "pieceId": "red-apple-rag-violon-traditionnel",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "red-apple-rag-violon-traditionnel.json",
+  "confidence": "auto",
+  "notes": 181,
+  "bars": 25,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "reprises développées",
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -1306,13 +1315,13 @@
  },
  {
   "pieceId": "romeo-et-juliette",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "romeo-et-juliette.json",
+  "confidence": "auto",
+  "notes": 124,
+  "bars": 36,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -1339,13 +1348,15 @@
  },
  {
   "pieceId": "sally-s-song",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "sally-s-song.json",
+  "confidence": "auto",
+  "notes": 122,
+  "bars": 52,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "reprises développées",
+   "métriques multiples : 4/4, 2/4",
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -1411,18 +1422,19 @@
   "bars": 0,
   "bpm": 0,
   "warnings": [
-   "OMR : pas encore traité"
+   "OMR : Audiveris n'a produit aucun MusicXML"
   ]
  },
  {
   "pieceId": "shallow",
-  "file": null,
+  "file": "shallow.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 210,
+  "bars": 56,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut",
+   "échec barNumbers : 56 mesures lues, la page en annonce au moins 58"
   ]
  },
  {
@@ -1438,35 +1450,40 @@
  },
  {
   "pieceId": "soldier-s-joy-violon-traditionnel",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "soldier-s-joy-violon-traditionnel.json",
+  "confidence": "auto",
+  "notes": 155,
+  "bars": 25,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "reprises développées",
+   "tempo absent : 90 par défaut"
   ]
  },
  {
   "pieceId": "somewhere-over-the-rainbow",
-  "file": null,
+  "file": "somewhere-over-the-rainbow.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 191,
+  "bars": 134,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "reprises développées",
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la dernière mesure est incomplète (ou lue de travers)",
+   "échec barFill : 86/134 mesures complètes (64 %, min 90 %)",
+   "échec length : 134 mesures pour 1 page(s) (134.0/page, attendu 2–70)"
   ]
  },
  {
   "pieceId": "star-wars-force-theme",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "star-wars-force-theme.json",
+  "confidence": "auto",
+  "notes": 69,
+  "bars": 18,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -1493,24 +1510,28 @@
  },
  {
   "pieceId": "terminator",
-  "file": null,
+  "file": "terminator.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 76,
+  "bars": 80,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut",
+   "échec length : 80 mesures pour 1 page(s) (80.0/page, attendu 2–70)"
   ]
  },
  {
   "pieceId": "the-ecstasy-of-gold",
-  "file": null,
+  "file": "the-ecstasy-of-gold.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 90,
+  "bars": 32,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "métriques multiples : 4/4, 6/4",
+   "tempo absent : 90 par défaut",
+   "échec barFill : 25/32 mesures complètes (78 %, min 90 %)",
+   "échec barNumbers : 32 mesures lues, la page en annonce au moins 33"
   ]
  },
  {
