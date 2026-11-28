@@ -31,7 +31,7 @@ export function create(ctx) {
 
   const root = h("div", {},
     h("div", { class: "card" }, h("div", { class: "card-inner" },
-      h("p", { class: "eyebrow" }, "Accordeur"),
+      h("h1", { class: "eyebrow" }, "Accordeur"),
       h("p", { class: "subtitle" }, "Jouez une corde : l'accordeur trouve la note et vous dit s'il faut monter ou descendre."),
       noteEl, freqEl, meter.el, centsEl, hint, sr,
       h("div", { class: "btn-row", style: { marginTop: "14px" } }, btn),

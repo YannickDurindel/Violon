@@ -59,7 +59,7 @@ class Trainer {
     this.results = h("div", { class: "results", hidden: true });
 
     this.el = h("div", { class: "card" }, h("div", { class: "card-inner" },
-      h("p", { class: "eyebrow" }, this.scalesMode ? "Gammes" : "Exercices"),
+      h("h1", { class: "eyebrow" }, this.scalesMode ? "Gammes" : "Exercices"),
       h("p", { class: "subtitle" }, this.scalesMode
         ? "4 cordes, à vide + 3 doigts (4 doigts sur le Mi, jusqu'au Si) — un dièse de plus à chaque niveau"
         : "Notes dans un ordre aléatoire, sans indication d'octave — la grille indique la corde et le doigt"),
@@ -232,7 +232,7 @@ class Trainer {
     if (!this.running || this.idx == null || this.idx >= this.seq.midi.length) return;
     this.liveFeedback(f.freq);
     if (this.mode === "continuous") {
-      const mean = this.detector.push(f.freq, this.targetFreq);
+      const mean = this.detector.push(f.freq, this.targetFreq, f.t);
       if (mean != null) this.record(mean);
       return;
     }

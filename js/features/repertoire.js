@@ -62,7 +62,7 @@ export function create(ctx) {
     h("a", { href: "https://www.mutopiaproject.org/", target: "_blank", rel: "noopener" }, "Mutopia Project"), " · ",
     h("a", { href: "https://imslp.org/", target: "_blank", rel: "noopener" }, "IMSLP"));
   const root = h("div", { class: "card" }, h("div", { class: "card-inner" },
-    h("p", { class: "eyebrow" }, "Répertoire"),
+    h("h1", { class: "eyebrow" }, "Répertoire"),
     h("p", { class: "subtitle" }, "Touchez un titre pour ouvrir la partition (PDF)."),
     search, chipRow, count, list, sources));
 

@@ -52,12 +52,13 @@ export function create(ctx) {
     const scored = st.songs.filter(s => s.accuracy > 0 && (!catalogKnown || names[s.id]));
 
     root.replaceChildren(
+      h("h1", { class: "sr-only" }, "Progrès"),
       h("div", { class: "stat-row", style: { marginBottom: "16px" } },
         stat(st.streak, st.streak > 1 ? "jours d'affilée" : "jour d'affilée", "flame"),
         stat(st.weekMinutes, "min cette semaine"),
         stat(st.stars, "étoiles", "star")),
       h("div", { class: "card" }, h("div", { class: "card-inner" },
-        h("p", { class: "eyebrow" }, "7 derniers jours"),
+        h("h2", { class: "eyebrow" }, "7 derniers jours"),
         empty
           ? h("div", { class: "empty" }, h("p", {}, "Votre progression apparaîtra ici dès votre première séance. Dix minutes, trois fois par semaine, font déjà une vraie différence."),
               h("a", { class: "btn small", href: "#jouer", style: { marginTop: "14px" } }, icon("play", 16), "Commencer une séance"))
@@ -67,7 +68,7 @@ export function create(ctx) {
                 h("div", { class: "bar", style: { height: Math.max(3, (d.minutes / max) * 80) + "px" } }),
                 h("small", {}, DAYS[d.weekday])))))),
       h("div", { class: "card" }, h("div", { class: "card-inner" },
-        h("p", { class: "eyebrow" }, "Meilleurs scores"),
+        h("h2", { class: "eyebrow" }, "Meilleurs scores"),
         scored.length === 0
           ? h("p", { class: "empty" }, "Jouez un morceau en mode Tempo pour décrocher vos premières étoiles.")
           : h("div", { class: "song-list" }, scored.map(s =>
@@ -75,7 +76,7 @@ export function create(ctx) {
                 h("span", { class: "meta" }, h("b", {}, names[s.id] || "Morceau importé"), h("small", {}, `${Math.round(s.accuracy)}% · ${s.plays} séance${s.plays > 1 ? "s" : ""} · vitesse ${Math.round((s.speed ?? 1) * 100)}%`)),
                 stars(s.stars || 0)))))),
       h("div", { class: "card" }, h("div", { class: "card-inner" },
-        h("p", { class: "eyebrow" }, "Séances récentes"),
+        h("h2", { class: "eyebrow" }, "Séances récentes"),
         st.recent.length === 0
           ? h("p", { class: "empty" }, "Aucune séance enregistrée pour l'instant.")
           : h("ul", { class: "recent-list", "data-testid": "recent" }, st.recent.slice(0, 10).map(s =>
