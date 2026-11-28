@@ -1,0 +1,95 @@
+{
+ "pieceId": "da-vinci-code-violon-2",
+ "title": "Da Vinci Code – Violon 2",
+ "composer": "",
+ "category": "Pop & films",
+ "bpm": 90,
+ "beatsPerBar": 6,
+ "totalBeats": 403.5,
+ "source": "OMR de Partitions/Davincicodeviolin2.pdf",
+ "confidence": "failed",
+ "checks": {
+  "notes": {
+   "pass": true,
+   "detail": "65 notes (min 8)"
+  },
+  "wholeBars": {
+   "pass": true,
+   "detail": "se termine sur une mesure complète (anacrouse admise)"
+  },
+  "barFill": {
+   "pass": false,
+   "detail": "46/67 mesures complètes (69 %, min 90 %)"
+  },
+  "range": {
+   "pass": true,
+   "detail": "0 note(s) hors tessiture violon (G3–E7) sur 65, brutes 62–86"
+  },
+  "tempo": {
+   "pass": true,
+   "detail": "90 bpm (défaut)"
+  },
+  "complete": {
+   "pass": true,
+   "detail": "toutes les pages transcrites"
+  },
+  "finalNote": {
+   "pass": false,
+   "detail": "dernière note pc 7, tonique 5/2 (-1 altérations)"
+  },
+  "leaps": {
+   "pass": true,
+   "detail": "0 saut(s) > 2 octaves (max 2)"
+  },
+  "length": {
+   "pass": true,
+   "detail": "67 mesures pour 2 page(s) (33.5/page, attendu 2–70)"
+  },
+  "parts": {
+   "pass": true,
+   "detail": "partie violon identifiée"
+  },
+  "barNumbers": {
+   "pass": true,
+   "detail": "67 mesures lues, la page en annonce au moins 60"
+  }
+ },
+ "warnings": [
+  "tempo absent : 90 par défaut"
+ ],
+ "meta": {
+  "partName": "Voice",
+  "staves": 1,
+  "tempoDefaulted": true,
+  "timeSignature": "6/4",
+  "keyFifths": -1,
+  "mode": "major",
+  "bars": 67,
+  "rawBars": 67,
+  "barsOk": 46,
+  "barsChecked": 67,
+  "wholeBars": true,
+  "pickup": 0,
+  "folded": 0,
+  "rawMin": 62,
+  "rawMax": 86,
+  "lastMidi": 67,
+  "movements": 1,
+  "suspectParts": false,
+  "pages": 2,
+  "totalPages": 2,
+  "barMax": 60,
+  "ocr": true
+ },
+ "notes": [
+  [69,9,3],[77,12,9],[69,21,3],[74,24,9],[76,33,3],[77,36,9],[69,45,3],[72,48,9],
+  [77,57,3],[79,60,9.5],[72,69.5,3],[76,72.5,3],[79,90.5,3],[81,96.5,9],[76,114.5,3],[76,120.5,3],
+  [69,123.5,3],[70,126.5,9],[62,135.5,3],[67,138.5,9],[69,147.5,3],[70,150.5,9],[62,159.5,3],[65,162.5,9],
+  [70,171.5,3],[72,174.5,9],[65,183.5,3],[69,186.5,9],[72,195.5,3],[74,198.5,3],[65,204.5,3],[69,210.5,9],
+  [82,222.5,9],[74,231.5,3],[79,234.5,9],[82,246.5,9.5],[74,256,3],[77,265,3],[77,271,3],[82,274,3],
+  [84,277,9],[77,286,3],[81,289,9],[84,298,3],[86,301,9],[77,310,3],[81,313,3],[81,319,3],
+  [74,322,1],[81,323,1],[82,325,9],[74,334,3],[79,337,9.5],[81,346.5,3],[82,349.5,9],[74,358.5,3],
+  [77,361.5,9],[77,370.5,1],[82,371.5,1],[84,373.5,6],[84,379.5,3],[77,382.5,3],[65,394.5,1],[69,395.5,1],
+  [67,397.5,6]
+ ]
+}

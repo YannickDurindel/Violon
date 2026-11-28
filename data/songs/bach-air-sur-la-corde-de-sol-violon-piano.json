@@ -1,0 +1,88 @@
+{
+ "pieceId": "bach-air-sur-la-corde-de-sol-violon-piano",
+ "title": "Bach – Air sur la corde de sol (violon + piano)",
+ "composer": "",
+ "category": "Classique",
+ "bpm": 90,
+ "beatsPerBar": 4,
+ "totalBeats": 43,
+ "source": "OMR de Partitions/vsm-bach-air-for-the-g-string-score.pdf",
+ "confidence": "failed",
+ "checks": {
+  "notes": {
+   "pass": true,
+   "detail": "35 notes (min 8)"
+  },
+  "wholeBars": {
+   "pass": false,
+   "detail": "la dernière mesure est incomplète (ou lue de travers)"
+  },
+  "barFill": {
+   "pass": false,
+   "detail": "5/10 mesures complètes (50 %, min 90 %)"
+  },
+  "range": {
+   "pass": false,
+   "detail": "2 note(s) hors tessiture violon (G3–E7) sur 35, brutes 41–77"
+  },
+  "tempo": {
+   "pass": true,
+   "detail": "90 bpm (défaut)"
+  },
+  "complete": {
+   "pass": true,
+   "detail": "toutes les pages transcrites"
+  },
+  "finalNote": {
+   "pass": true,
+   "detail": "dernière note pc 7, tonique 0/9 (0 altérations)"
+  },
+  "leaps": {
+   "pass": true,
+   "detail": "0 saut(s) > 2 octaves (max 2)"
+  },
+  "length": {
+   "pass": true,
+   "detail": "10 mesures pour 2 page(s) (5.0/page, attendu 2–70)"
+  },
+  "parts": {
+   "pass": true,
+   "detail": "partie violon identifiée"
+  }
+ },
+ "warnings": [
+  "2 parties, retenue : « Voice »",
+  "tempo absent : 90 par défaut"
+ ],
+ "meta": {
+  "partName": "Voice",
+  "staves": 1,
+  "tempoDefaulted": true,
+  "timeSignature": "4/4",
+  "keyFifths": 0,
+  "mode": "major",
+  "bars": 10,
+  "rawBars": 10,
+  "barsOk": 5,
+  "barsChecked": 10,
+  "wholeBars": false,
+  "pickup": 0,
+  "folded": 2,
+  "rawMin": 41,
+  "rawMax": 77,
+  "lastMidi": 55,
+  "movements": 1,
+  "suspectParts": false,
+  "pages": 2,
+  "totalPages": 2,
+  "barMax": 0,
+  "ocr": true
+ },
+ "notes": [
+  [64,4,1.5],[66,5.5,1],[76,6.5,1],[60,7.5,1],[59,8.5,1],[57,9.5,1],[65,10.5,1],[55,11.5,1],
+  [56,12.5,1],[57,13.5,1],[69,14.5,1],[62,16.5,1],[60,17.5,1],[71,18.5,1],[57,19.5,1],[60,20.5,1.6667],
+  [72,22.1667,0.6667],[62,22.8333,0.6667],[60,23.5,1],[62,24.5,1],[67,25.5,1],[55,26.5,1],[57,27.5,1.5],[64,29,1.5],
+  [67,30.5,1],[65,31.5,1],[65,32.5,2],[60,34.5,2],[77,36.5,1],[77,37.5,1],[59,38.5,1],[72,39.5,1],
+  [65,40.5,1],[57,41.5,0.5],[55,42,1]
+ ]
+}

@@ -84,13 +84,17 @@
  },
  {
   "pieceId": "bach-air-sur-la-corde-de-sol-violon-piano",
-  "file": null,
+  "file": "bach-air-sur-la-corde-de-sol-violon-piano.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 35,
+  "bars": 10,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "2 parties, retenue : « Voice »",
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la dernière mesure est incomplète (ou lue de travers)",
+   "échec barFill : 5/10 mesures complètes (50 %, min 90 %)",
+   "échec range : 2 note(s) hors tessiture violon (G3–E7) sur 35, brutes 41–77"
   ]
  },
  {
@@ -139,13 +143,18 @@
  },
  {
   "pieceId": "bach-gavotte-en-rondeau-partita-n3-violon-seul",
-  "file": null,
+  "file": "bach-gavotte-en-rondeau-partita-n3-violon-seul.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 1222,
+  "bars": 252,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "clef-octave-change +1 (hauteurs MusicXML prises telles quelles)",
+   "reprises développées",
+   "métriques multiples : 4/4, 2/2, 3/4",
+   "tempo absent : 90 par défaut",
+   "échec barFill : 138/252 mesures complètes (55 %, min 90 %)",
+   "échec length : 252 mesures pour 2 page(s) (126.0/page, attendu 2–70)"
   ]
  },
  {
@@ -224,24 +233,29 @@
  },
  {
   "pieceId": "beethoven-menuet-du-septuor-op-20-violon-piano",
-  "file": null,
+  "file": "beethoven-menuet-du-septuor-op-20-violon-piano.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 190,
+  "bars": 96,
+  "bpm": 100,
   "warnings": [
-   "OMR : pas encore traité"
+   "2 parties, retenue : « Voice »",
+   "reprises développées",
+   "tempo estimé d'après « Allegro moderato » : 100",
+   "échec wholeBars : la dernière mesure est incomplète (ou lue de travers)",
+   "échec barFill : 27/96 mesures complètes (28 %, min 90 %)"
   ]
  },
  {
   "pieceId": "beethoven-romance-n1-en-sol-majeur-op-40",
-  "file": null,
+  "file": "beethoven-romance-n1-en-sol-majeur-op-40.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 481,
+  "bars": 93,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut",
+   "échec barFill : 59/93 mesures complètes (63 %, min 90 %)"
   ]
  },
  {
@@ -305,7 +319,7 @@
   "bars": 0,
   "bpm": 0,
   "warnings": [
-   "OMR : pas encore traité"
+   "OMR : Audiveris n'a produit aucun MusicXML"
   ]
  },
  {
@@ -332,13 +346,16 @@
  },
  {
   "pieceId": "brahms-danse-hongroise-n5",
-  "file": null,
+  "file": "brahms-danse-hongroise-n5.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 339,
+  "bars": 107,
+  "bpm": 132,
   "warnings": [
-   "OMR : pas encore traité"
+   "reprises développées",
+   "tempo estimé d'après « Allegro » : 132",
+   "échec wholeBars : la dernière mesure est incomplète (ou lue de travers)",
+   "échec barFill : 86/107 mesures complètes (80 %, min 90 %)"
   ]
  },
  {
@@ -438,13 +455,14 @@
  },
  {
   "pieceId": "clair-de-lune-violon-i-quatuor",
-  "file": null,
+  "file": "clair-de-lune-violon-i-quatuor.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 225,
+  "bars": 70,
+  "bpm": 52,
   "warnings": [
-   "OMR : pas encore traité"
+   "D.C. ignoré",
+   "échec barFill : 51/70 mesures complètes (73 %, min 90 %)"
   ]
  },
  {
@@ -485,35 +503,46 @@
  },
  {
   "pieceId": "crystallize",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "crystallize.json",
+  "confidence": "auto",
+  "notes": 629,
+  "bars": 70,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo illisible (1) ignoré",
+   "métronome illisible (OCR)",
+   "reprises développées",
+   "tempo absent : 90 par défaut"
   ]
  },
  {
   "pieceId": "crystallize-facile",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "crystallize-facile.json",
+  "confidence": "auto",
+  "notes": 631,
+  "bars": 70,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo illisible (1) ignoré",
+   "métronome illisible (OCR)",
+   "reprises développées",
+   "tempo absent : 90 par défaut"
   ]
  },
  {
   "pieceId": "da-vinci-code-spiccato",
-  "file": null,
+  "file": "da-vinci-code-spiccato.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 176,
+  "bars": 61,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "2 parties, retenue : « Voice »",
+   "parties multiples sans nom d'instrument (étiquettes de systèmes lues par l'OCR ?) : relancer avec --no-ocr",
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la dernière mesure est incomplète (ou lue de travers)",
+   "échec finalNote : dernière note pc 7, tonique 5/2 (-1 altérations)",
+   "échec parts : plusieurs parties sans nom d'instrument (étiquettes de systèmes lues comme parties) : mesures probablement manquantes"
   ]
  },
  {
@@ -531,13 +560,15 @@
  },
  {
   "pieceId": "da-vinci-code-violon-2",
-  "file": null,
+  "file": "da-vinci-code-violon-2.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 65,
+  "bars": 67,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut",
+   "échec barFill : 46/67 mesures complètes (69 %, min 90 %)",
+   "échec finalNote : dernière note pc 7, tonique 5/2 (-1 altérations)"
   ]
  },
  {
@@ -587,13 +618,15 @@
  },
  {
   "pieceId": "e-t",
-  "file": null,
+  "file": "e-t.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 327,
+  "bars": 60,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "reprises développées",
+   "tempo absent : 90 par défaut",
+   "échec finalNote : dernière note pc 2, tonique 0/9 (0 altérations)"
   ]
  },
  {
@@ -631,13 +664,18 @@
  },
  {
   "pieceId": "gladiator",
-  "file": null,
+  "file": "gladiator.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 93,
+  "bars": 50,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo illisible (1) ignoré",
+   "métronome illisible (OCR)",
+   "métriques multiples : 3/4, 2/4",
+   "tempo absent : 90 par défaut",
+   "échec wholeBars : la dernière mesure est incomplète (ou lue de travers)",
+   "échec barFill : 40/50 mesures complètes (80 %, min 90 %)"
   ]
  },
  {
@@ -653,13 +691,17 @@
  },
  {
   "pieceId": "gossec-gavotte-violon-piano",
-  "file": null,
+  "file": "gossec-gavotte-violon-piano.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 231,
+  "bars": 56,
+  "bpm": 112,
   "warnings": [
-   "OMR : pas encore traité"
+   "2 parties, retenue : « Voice »",
+   "reprises développées",
+   "tempo estimé d'après « Allegretto molto » : 112",
+   "échec wholeBars : la dernière mesure est incomplète (ou lue de travers)",
+   "échec barFill : 47/56 mesures complètes (84 %, min 90 %)"
   ]
  },
  {
@@ -734,24 +776,27 @@
  },
  {
   "pieceId": "inception-loop",
-  "file": null,
+  "file": "inception-loop.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 664,
+  "bars": 221,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "reprises développées",
+   "tempo absent : 90 par défaut",
+   "échec length : 221 mesures pour 2 page(s) (110.5/page, attendu 2–70)"
   ]
  },
  {
   "pieceId": "james-bond",
-  "file": null,
+  "file": "james-bond.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 240,
+  "bars": 54,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut",
+   "échec finalNote : dernière note pc 6, tonique 7/4 (1 altérations)"
   ]
  },
  {
@@ -802,24 +847,30 @@
  },
  {
   "pieceId": "kreisler-caprice-viennois",
-  "file": null,
+  "file": "kreisler-caprice-viennois.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 422,
+  "bars": 141,
+  "bpm": 132,
   "warnings": [
-   "OMR : pas encore traité"
+   "métriques multiples : 4/4, 3/4, 3/8, 6/8",
+   "tempo estimé d'après « Allegro molto » : 132",
+   "échec barFill : 62/141 mesures complètes (44 %, min 90 %)",
+   "échec length : 141 mesures pour 2 page(s) (70.5/page, attendu 2–70)"
   ]
  },
  {
   "pieceId": "kreisler-la-gitana",
-  "file": null,
+  "file": "kreisler-la-gitana.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 350,
+  "bars": 78,
+  "bpm": 132,
   "warnings": [
-   "OMR : pas encore traité"
+   "métriques multiples : 4/4, 6/8",
+   "tempo estimé d'après « Allegro giustoe ritmico » : 132",
+   "échec wholeBars : la dernière mesure est incomplète (ou lue de travers)",
+   "échec barFill : 53/78 mesures complètes (68 %, min 90 %)"
   ]
  },
  {
@@ -868,13 +919,13 @@
  },
  {
   "pieceId": "la-casa-de-papel",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "la-casa-de-papel.json",
+  "confidence": "auto",
+  "notes": 172,
+  "bars": 54,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -890,13 +941,13 @@
  },
  {
   "pieceId": "la-valse-d-amelie",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "la-valse-d-amelie.json",
+  "confidence": "auto",
+  "notes": 345,
+  "bars": 122,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -976,35 +1027,38 @@
  },
  {
   "pieceId": "lift-me-up",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "lift-me-up.json",
+  "confidence": "auto",
+  "notes": 177,
+  "bars": 64,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
   "pieceId": "lift-me-up-facile",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "lift-me-up-facile.json",
+  "confidence": "auto",
+  "notes": 177,
+  "bars": 64,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
   "pieceId": "love-yourself",
-  "file": null,
+  "file": "love-yourself.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 560,
+  "bars": 95,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "reprises développées",
+   "aucune métrique lue (4/4 supposé)",
+   "tempo absent : 90 par défaut",
+   "échec barFill : 85/95 mesures complètes (89 %, min 90 %)"
   ]
  },
  {
@@ -1020,13 +1074,16 @@
  },
  {
   "pieceId": "mascagni-intermezzo-cavalleria-rusticana-violon-piano",
-  "file": null,
+  "file": "mascagni-intermezzo-cavalleria-rusticana-violon-piano.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 117,
+  "bars": 47,
+  "bpm": 78,
   "warnings": [
-   "OMR : pas encore traité"
+   "2 parties, retenue : « VIOLIN. »",
+   "tempo estimé d'après « Andante sostenuto. » : 78",
+   "échec barFill : 34/47 mesures complètes (72 %, min 90 %)",
+   "échec finalNote : dernière note pc 4, tonique 5/2 (-1 altérations)"
   ]
  },
  {
@@ -1078,13 +1135,13 @@
  },
  {
   "pieceId": "misirlou",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "misirlou.json",
+  "confidence": "auto",
+  "notes": 362,
+  "bars": 93,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -1145,24 +1202,25 @@
  },
  {
   "pieceId": "mutter-rammstein",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "mutter-rammstein.json",
+  "confidence": "auto",
+  "notes": 377,
+  "bars": 110,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "reprises développées",
+   "tempo absent : 90 par défaut"
   ]
  },
  {
   "pieceId": "no-time-to-die",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "no-time-to-die.json",
+  "confidence": "auto",
+  "notes": 245,
+  "bars": 64,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -1270,14 +1328,12 @@
  },
  {
   "pieceId": "princess-mononoke-theme-principal",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
-  "warnings": [
-   "OMR : pas encore traité"
-  ]
+  "file": "princess-mononoke-theme-principal.json",
+  "confidence": "auto",
+  "notes": 224,
+  "bars": 59,
+  "bpm": 100,
+  "warnings": []
  },
  {
   "pieceId": "red-apple-rag-violon-traditionnel",
@@ -1326,13 +1382,14 @@
  },
  {
   "pieceId": "russian-dance-violon-i",
-  "file": null,
+  "file": "russian-dance-violon-i.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 396,
+  "bars": 84,
+  "bpm": 150,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo estimé d'après « Tempo Di Trepak, Molto Vivace » : 150",
+   "échec barFill : 75/84 mesures complètes (89 %, min 90 %)"
   ]
  },
  {
@@ -1383,13 +1440,16 @@
  },
  {
   "pieceId": "schumann-traumerei-violon-piano",
-  "file": null,
+  "file": "schumann-traumerei-violon-piano.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 85,
+  "bars": 27,
+  "bpm": 78,
   "warnings": [
-   "OMR : pas encore traité"
+   "2 parties, retenue : « Voice »",
+   "tempo estimé d'après « Andante espressivo » : 78",
+   "échec wholeBars : la dernière mesure est incomplète (ou lue de travers)",
+   "échec barFill : 22/27 mesures complètes (81 %, min 90 %)"
   ]
  },
  {
@@ -1439,13 +1499,14 @@
  },
  {
   "pieceId": "skyfall",
-  "file": null,
+  "file": "skyfall.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 310,
+  "bars": 81,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut",
+   "échec barFill : 72/81 mesures complètes (89 %, min 90 %)"
   ]
  },
  {
@@ -1536,79 +1597,85 @@
  },
  {
   "pieceId": "the-lannisters",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "the-lannisters.json",
+  "confidence": "auto",
+  "notes": 97,
+  "bars": 27,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
   "pieceId": "the-sound-of-silence",
-  "file": null,
+  "file": "the-sound-of-silence.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 278,
+  "bars": 78,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "métriques multiples : 4/4, 2/4",
+   "tempo absent : 90 par défaut",
+   "échec length : 78 mesures pour 1 page(s) (78.0/page, attendu 2–70)"
   ]
  },
  {
   "pieceId": "the-sound-of-silence-facile",
-  "file": null,
+  "file": "the-sound-of-silence-facile.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 261,
+  "bars": 77,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "métriques multiples : 4/4, 2/4",
+   "tempo absent : 90 par défaut",
+   "échec barFill : 69/77 mesures complètes (90 %, min 90 %)",
+   "échec length : 77 mesures pour 1 page(s) (77.0/page, attendu 2–70)"
   ]
  },
  {
   "pieceId": "thinking-out-loud",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "thinking-out-loud.json",
+  "confidence": "auto",
+  "notes": 190,
+  "bars": 39,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
   "pieceId": "titanic",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "titanic.json",
+  "confidence": "auto",
+  "notes": 80,
+  "bars": 41,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
   "pieceId": "titanium",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "titanium.json",
+  "confidence": "auto",
+  "notes": 124,
+  "bars": 43,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "reprises développées",
+   "tempo absent : 90 par défaut"
   ]
  },
  {
   "pieceId": "viva-la-vida",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "viva-la-vida.json",
+  "confidence": "auto",
+  "notes": 325,
+  "bars": 81,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -1657,24 +1724,25 @@
  },
  {
   "pieceId": "wake-me-up",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "wake-me-up.json",
+  "confidence": "auto",
+  "notes": 252,
+  "bars": 44,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "reprises développées",
+   "tempo absent : 90 par défaut"
   ]
  },
  {
   "pieceId": "waltz-no-2-chostakovitch",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "waltz-no-2-chostakovitch.json",
+  "confidence": "auto",
+  "notes": 78,
+  "bars": 35,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -1690,13 +1758,13 @@
  },
  {
   "pieceId": "white-christmas",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "white-christmas.json",
+  "confidence": "auto",
+  "notes": 98,
+  "bars": 39,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo absent : 90 par défaut"
   ]
  },
  {
