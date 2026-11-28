@@ -114,14 +114,32 @@ test("the twinkle rhythm variation is the same tune as the original", async () =
   }
 });
 
-test("Canon (Pachelbel): the notes below open G are folded and counted", async () => {
+test("Canon (Pachelbel) matches the user's PDF (Canon.pachelbel.pdf, read bar by bar)", async () => {
   const canon = await load("canon-pachelbel");
-  assert.equal(canon.folded, 3);
+  const names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  const bar = n => canon.notes.filter(x => x.start >= (n - 1) * 4 && x.start < n * 4).map(x => names[x.midi % 12] + (Math.floor(x.midi / 12) - 1));
+  assert.equal(canon.beatsPerBar, 4);
+  assert.equal(canon.totalBeats, 116);                       // 29 bars: the two rest bars of the PDF are dropped
+  assert.deepEqual(bar(1), ["F#5", "E5", "D5", "C#5"]);       // PDF bar 3: the theme
+  assert.deepEqual(bar(2), ["B4", "A4", "B4", "C#5"]);
+  assert.deepEqual(bar(3), ["D5", "C#5", "B4", "A4"]);
+  assert.deepEqual(bar(4), ["G4", "F#4", "G4", "E4"]);
+  // PDF bar 11 (16th notes) and bar 14 were misread by the OCR and corrected by hand
+  assert.deepEqual(bar(9), "D5 C#5 D5 D4 C#4 A4 E4 F#4 D4 D5 C#5 B4 C#5 F#5 A5 B5".split(" "));
+  assert.deepEqual(bar(12), "D4 B3 B4 C#5 D5 C#5 B4 A4 G4 F#4 E4 B4 A4 B4 A4 G4".split(" "));
+  assert.deepEqual(bar(29), ["D4"]);                          // final bar: whole note with fermata
+  assert.equal(canon.notes[canon.notes.length - 1].dur, 4);
   assert.ok(songRange(canon).min >= VIOLIN_LOWEST_MIDI);
+  // every bar is filled exactly, except the two bars that contain an eighth rest in the PDF (bars 15 and 17)
+  for (let b = 1; b <= 29; b++) {
+    const sum = canon.notes.filter(x => x.start >= (b - 1) * 4 && x.start < b * 4).reduce((a, x) => a + x.dur, 0);
+    if (b === 13 || b === 15) assert.ok(Math.abs(sum - 3.5) < 1e-9, `bar ${b}: ${sum}`);
+    else assert.ok(Math.abs(sum - 4) < 1e-9, `bar ${b}: ${sum}`);
+  }
 });
 
 test("Mutopia MIDI songs resolve to a sensible melody track", async () => {
-  for (const id of ["soldiers-joy", "red-apple-rag", "canon-pachelbel", "martini-gavotte", "ave-maria-gounod"]) {
+  for (const id of ["soldiers-joy", "red-apple-rag", "martini-gavotte", "ave-maria-gounod"]) {
     const s = await load(id);
     assert.ok(s.notes.length >= 100, `${id}: ${s.notes.length} notes`);
     assert.equal(s.beatsPerBar, 4, id);
