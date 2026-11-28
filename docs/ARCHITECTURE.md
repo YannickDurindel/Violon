@@ -9,6 +9,7 @@ index.html -> js/app.js  (store, mic, synth, routeur)
                  |-- js/features/*.js   (chargés à la demande : create(ctx) -> { mount, unmount })
                  |        |-- play.js --> play/session.js --> play/judge.js
                  |        |           --> play/renderer.js, play/library.js, play/virtual.js
+                 |        |           --> play/stripplayer.js (bandes PDF défilantes, sans jugement)
                  |        |-- tuner.js, train.js --> core/detect.js
                  |-- core/audio.js (Mic, Synth) --> core/pitch.js, core/music.js
                  |-- core/store.js (localStorage)

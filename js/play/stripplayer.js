@@ -295,8 +295,10 @@ export class StripPlayer {
   async start() {
     if (!this.layout || this.state === "playing" || this.state === "countin") return;
     if (this.state === "finished" || this.pos >= this.layout.edges.at(-1) - 1) { this.pos = this.startPos = this.layout.edges[0]; }
+    const token = (this.starting = (this.starting || 0) + 1);   // a second click during the audio unlock must not restart
     await resumeAudio().catch(() => {});
-    if (this.destroyed) return;
+    if (this.destroyed || (this.state !== "idle" && this.state !== "finished") || this.starting !== token) return;
+    this.starting = 0;
     this.clock = -this.barDuration;            // one bar of count-in
     this.nextBeat = -this.beatsPerBar;
     this.last = performance.now();

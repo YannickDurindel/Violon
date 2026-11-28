@@ -56,6 +56,10 @@ docs/                ARCHITECTURE, TESTING, CONTRIBUTING
 
 Le micro produit des images de hauteur (`Mic`, YIN + `PitchTracker`). `PlaySession` (sans DOM) transforme le temps réel en position dans la partition, compense la latence (`settings.latencyMs`, 120 ms par défaut) et, quand une note est terminée, `judgeNote` la note selon la justesse (cents) et l'attaque. Le résumé donne un pourcentage et 0 à 3 étoiles (≥ 50 % : 1, ≥ 75 % : 2, ≥ 90 % : 3). Détails dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Partitions PDF défilantes (bandes)
+
+Les 150 morceaux du répertoire se jouent dans « Jouer » : `tools/strips/build.py` découpe chaque PDF en bandes (une portée de violon par système, `strips/<id>/<n>.webp`, manifestes `data/strips/<id>.json`) et `js/play/stripplayer.js` les met bout à bout en une longue ligne qui défile sous un trait de lecture, au tempo choisi (la durée d'une mesure = temps par mesure × 60 / bpm). Les bandes viennent de votre PDF, donc elles sont correctes par construction. Un morceau qui a des notes vérifiées (`data/songs.json`, ou `data/songs/index.json` quand il existe) s'ouvre en mode notes jugées avec un bouton « Partition originale (PDF) » ; les autres ouvrent les bandes. Voir `tools/strips/README.md`.
+
 ## Ajouter un morceau
 
 Dans `data/songs.json`, ajouter une entrée :

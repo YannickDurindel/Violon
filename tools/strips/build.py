@@ -40,7 +40,7 @@ def render(pdf, dpi, outdir):
     outdir.mkdir(parents=True, exist_ok=True)
     for f in outdir.glob("*.png"):
         f.unlink()
-    subprocess.run(["nice", "-n", "10", "pdftoppm", "-r", str(dpi), "-gray", "-png", str(pdf), str(outdir / "p")],
+    subprocess.run(["pdftoppm", "-r", str(dpi), "-gray", "-png", str(pdf), str(outdir / "p")],
                    check=True, capture_output=True)
     return sorted(outdir.glob("p-*.png"), key=lambda p: int(re.search(r"-(\d+)\.png$", p.name).group(1)))
 
@@ -58,6 +58,23 @@ def page_staves(gray):
     if len(sv) < 1:  # scans: lines are fainter / skewed, retry with lower thresholds
         lines = st.line_rows(gray, min_frac=0.18, min_w_frac=0.12)
         sv = st.find_staves(lines, tol=0.3)
+    sv = [st.refine_extent(gray, s) for s in sv]
+    if sv:   # ragged line ends come from skew / faint scans: align near-full-width staves on the page's margins
+        w = gray.shape[1]
+        r = float(np.percentile([s['x1'] for s in sv], 90 if len(sv) >= 3 else 100))
+        l = float(np.percentile([s['x0'] for s in sv], 10 if len(sv) >= 3 else 0))
+        for s in sv:
+            t, b = int(s['top']) - 4, int(s['bottom']) + 5
+            if 0 <= r - s['x1'] < 0.08 * w and r - s['x1'] > 1:
+                # only stretch when staff lines really continue there (a short last system keeps its own end)
+                if (gray[t:b, s['x1']:int(r)] < st.DARK).mean() > 0.12:
+                    s['x1'] = int(r)
+            if 0 <= s['x0'] - l < 0.03 * w and s['x0'] - l > 1:
+                if (gray[t:b, int(l):s['x0']] < st.DARK).mean() > 0.12:
+                    s['x0'] = int(l)
+    if len(sv) >= 3:   # drop staves whose size is far from the page's typical staff (beams, thick rules mistaken for lines)
+        md = float(np.median([s['d'] for s in sv]))
+        sv = [s for s in sv if 0.55 * md <= s['d'] <= 1.8 * md]
     return sv
 
 
@@ -85,12 +102,12 @@ def crop_strip(g, sv_all, s):
     hi = s['top'] - 0.6 * d
     pref = (lo + hi) / 2
     # stay close to the staff when there is no neighbour above (title block / page margin)
-    top = st.blank_cut(ink, lo, hi, pref) if hi > lo + 3 else int(s['top'] - 2 * d)
+    top = st.blank_cut(ink, lo, hi, pref, fallback=s['top'] - 5 * d) if hi > lo + 3 else int(s['top'] - 2 * d)
     # bottom
     lo2 = s['bottom'] + 0.6 * d
     hi2 = min((nxt['top'] - 1) if nxt else h, s['bottom'] + 9 * d)
     pref2 = (lo2 + hi2) / 2
-    bottom = st.blank_cut(ink, lo2, hi2, pref2) if hi2 > lo2 + 3 else int(s['bottom'] + 2 * d)
+    bottom = st.blank_cut(ink, lo2, hi2, pref2, fallback=s['bottom'] + 5 * d) if hi2 > lo2 + 3 else int(s['bottom'] + 2 * d)
     top = int(max(0, min(top, s['top'] - 2.5 * d)))
     bottom = int(min(h, max(bottom, s['bottom'] + 2.5 * d)))
     return (xa, top, xb, bottom)
@@ -110,7 +127,7 @@ def process_piece(piece, args):
     pngs = render(pdf, BASE_DPI, cache)
     res['pages'] = len(pngs)
     dpi = BASE_DPI
-    grays = [np.array(Image.open(p).convert("L")) for p in pngs]
+    grays = [st.deskew(np.array(Image.open(p).convert("L")))[0] for p in pngs]
     an = analyse(grays)
     ds = [s['d'] for sv, _ in an for s in sv]
     if not ds:
@@ -121,7 +138,7 @@ def process_piece(piece, args):
     if md < MIN_D:
         dpi = int(BASE_DPI * 15.0 / md)
         pngs = render(pdf, dpi, cache)
-        grays = [np.array(Image.open(p).convert("L")) for p in pngs]
+        grays = [st.deskew(np.array(Image.open(p).convert("L")))[0] for p in pngs]
         an = analyse(grays)
         ds = [s['d'] for sv, _ in an for s in sv]
         md = float(np.median(ds))
@@ -139,7 +156,11 @@ def process_piece(piece, args):
         res['status'] = "unsupported"
         res['warnings'].append("partition de guitare / accompagnement")
         return res, []
-    multi = [c for c in counts if c >= 2]
+    # a violin line printed apart from its piano (grand staff = 2 joined staves): keep the 1-staff systems only
+    drop2 = 1 in counts and 2 in counts
+    if drop2:
+        res['warnings'].append("systèmes de piano (2 portées reliées) ignorés")
+        counts = [c for c in counts if c != 2]
     maxc = max(counts) if counts else 0
     if maxc >= 3:
         res['warnings'].append(f"partition à plusieurs portées ({maxc} par système) : première portée conservée")
@@ -148,11 +169,12 @@ def process_piece(piece, args):
         if not has_violin:
             res['status'] = "needs-review"
             res['warnings'].append("2 portées par système sans mention du violon : peut-être piano seul")
-    scale = TARGET_STAFF / (4 * md)
     strips = []
     for pi, (g, (sv, systems)) in enumerate(zip(grays, an), start=1):
         white = float(np.percentile(g[::4, ::4], 60))
         for sy in systems:
+            if drop2 and len(sy) == 2:
+                continue
             s = sy[0]
             if abs(s['d'] - md) > 0.35 * md and len(sy) == 1 and False:
                 pass
@@ -171,11 +193,22 @@ def process_piece(piece, args):
             strips.append(dict(
                 im=im, page=pi, y=int(ya), width=nw, height=nh,
                 staffTop=round((s['top'] - ya) * sc, 1), staffHeight=round((s['bottom'] - s['top']) * sc, 1),
-                bars=bars, staffStart=first_x, nstaves=len(sy)))
+                bars=bars, staffStart=first_x, nstaves=len(sy), d=s['d']))
     if not strips:
         res['status'] = "needs-review"
         res['warnings'].append("aucun système trouvé")
         return res, []
+    kd = [x['d'] for x in strips]
+    spread = float(np.std(kd) / np.median(kd))
+    if spread > 0.12:
+        res['warnings'].append(f"tailles de portée très variables ({spread:.2f}) : vérifier que c'est bien la portée du violon")
+        if res['status'] == "ok":
+            res['status'] = "needs-review"
+    tall = [i + 1 for i, x in enumerate(strips) if x['height'] > 5.0 * x['staffHeight']]
+    if tall:
+        res['warnings'].append(f"bandes très hautes (fuite d'une autre portée ?) : {tall[:6]}")
+        if res['status'] == "ok":
+            res['status'] = "needs-review"
     return res, strips
 
 

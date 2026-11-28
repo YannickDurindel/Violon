@@ -1,0 +1,1261 @@
+[
+{
+"id": "a-star-is-born-shallow-accompagnement",
+"title": "A Star Is Born – Shallow (accompagnement)",
+"status": "unsupported",
+"strips": 0,
+"pages": 3,
+"warnings": [
+"partition de guitare / accompagnement"
+]
+},
+{
+"id": "a-thousand-years",
+"title": "A Thousand Years",
+"status": "ok",
+"strips": 10,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "accolay-concerto-n1-en-la-mineur",
+"title": "Accolay – Concerto n°1 en la mineur",
+"status": "ok",
+"strips": 42,
+"pages": 6,
+"warnings": []
+},
+{
+"id": "across-the-stars",
+"title": "Across the Stars",
+"status": "ok",
+"strips": 9,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "all-of-me",
+"title": "All of Me",
+"status": "ok",
+"strips": 10,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "aria-bach",
+"title": "Aria (Bach)",
+"status": "ok",
+"strips": 6,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "ave-maria",
+"title": "Ave Maria",
+"status": "ok",
+"strips": 6,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "bach-air-sur-la-corde-de-sol-violon-piano",
+"title": "Bach – Air sur la corde de sol (violon + piano)",
+"status": "needs-review",
+"strips": 14,
+"pages": 2,
+"warnings": [
+"tailles de portée très variables (0.15) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "bach-concerto-en-la-mineur-bwv-1041-partie-soliste",
+"title": "Bach – Concerto en la mineur BWV 1041 (partie soliste)",
+"status": "ok",
+"strips": 65,
+"pages": 6,
+"warnings": []
+},
+{
+"id": "bach-concerto-en-mi-majeur-bwv-1042",
+"title": "Bach – Concerto en mi majeur BWV 1042",
+"status": "needs-review",
+"strips": 11,
+"pages": 7,
+"warnings": [
+"tailles de portée très variables (3.06) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "bach-concerto-pour-deux-violons-bwv-1043-violon-1",
+"title": "Bach – Concerto pour deux violons BWV 1043 (violon 1)",
+"status": "ok",
+"strips": 31,
+"pages": 7,
+"warnings": []
+},
+{
+"id": "bach-concerto-pour-deux-violons-bwv-1043-violon-2",
+"title": "Bach – Concerto pour deux violons BWV 1043 (violon 2)",
+"status": "ok",
+"strips": 30,
+"pages": 7,
+"warnings": []
+},
+{
+"id": "bach-gavotte-en-rondeau-partita-n3-violon-seul",
+"title": "Bach – Gavotte en rondeau (Partita n°3, violon seul)",
+"status": "ok",
+"strips": 11,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "bach-gavotte-en-sol-mineur",
+"title": "Bach – Gavotte en sol mineur",
+"status": "ok",
+"strips": 6,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "bach-menuet-en-sol-majeur",
+"title": "Bach – Menuet en sol majeur",
+"status": "ok",
+"strips": 6,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "bach-menuet-en-sol-mineur",
+"title": "Bach – Menuet en sol mineur",
+"status": "ok",
+"strips": 5,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "bach-musette-en-re-majeur",
+"title": "Bach – Musette en ré majeur",
+"status": "ok",
+"strips": 7,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "bach-partita-n2-bwv-1004-chaconne",
+"title": "Bach – Partita n°2 BWV 1004 (Chaconne)",
+"status": "needs-review",
+"strips": 99,
+"pages": 20,
+"warnings": [
+"systèmes de piano (2 portées reliées) ignorés",
+"tailles de portée très variables (0.13) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "beethoven-concerto-en-re-majeur-op-61",
+"title": "Beethoven – Concerto en ré majeur op. 61",
+"status": "ok",
+"strips": 109,
+"pages": 19,
+"warnings": []
+},
+{
+"id": "beethoven-menuet-du-septuor-op-20-violon-piano",
+"title": "Beethoven – Menuet du Septuor op. 20 (violon + piano)",
+"status": "needs-review",
+"strips": 23,
+"pages": 2,
+"warnings": [
+"tailles de portée très variables (0.15) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "beethoven-romance-n1-en-sol-majeur-op-40",
+"title": "Beethoven – Romance n°1 en sol majeur op. 40",
+"status": "ok",
+"strips": 9,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "beethoven-romance-n2-en-fa-majeur-op-50",
+"title": "Beethoven – Romance n°2 en fa majeur op. 50",
+"status": "ok",
+"strips": 16,
+"pages": 3,
+"warnings": []
+},
+{
+"id": "beethoven-sonate-a-kreutzer-op-47",
+"title": "Beethoven – Sonate à Kreutzer op. 47",
+"status": "ok",
+"strips": 103,
+"pages": 14,
+"warnings": []
+},
+{
+"id": "blackbird",
+"title": "Blackbird",
+"status": "ok",
+"strips": 4,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "bolero-facile",
+"title": "Boléro (facile)",
+"status": "ok",
+"strips": 7,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "bolero-ravel",
+"title": "Boléro (Ravel)",
+"status": "ok",
+"strips": 10,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "braga-serenade-de-l-ange-violon-piano",
+"title": "Braga – Sérénade de l'ange (violon + piano)",
+"status": "needs-review",
+"strips": 62,
+"pages": 5,
+"warnings": [
+"tailles de portée très variables (0.16) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "brahms-concerto-en-re-majeur-op-77",
+"title": "Brahms – Concerto en ré majeur op. 77",
+"status": "ok",
+"strips": 114,
+"pages": 20,
+"warnings": []
+},
+{
+"id": "brahms-danse-hongroise-n5",
+"title": "Brahms – Danse hongroise n°5",
+"status": "ok",
+"strips": 13,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "bruch-concerto-n1-en-sol-mineur",
+"title": "Bruch – Concerto n°1 en sol mineur",
+"status": "ok",
+"strips": 90,
+"pages": 12,
+"warnings": [
+"systèmes de piano (2 portées reliées) ignorés"
+]
+},
+{
+"id": "can-t-help-falling-in-love",
+"title": "Can't Help Falling in Love",
+"status": "ok",
+"strips": 10,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "canon-pachelbel",
+"title": "Canon (Pachelbel)",
+"status": "ok",
+"strips": 6,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "carnaval-des-animaux-violon-1",
+"title": "Carnaval des animaux – Violon 1",
+"status": "ok",
+"strips": 63,
+"pages": 8,
+"warnings": []
+},
+{
+"id": "carnaval-des-animaux-violon-2",
+"title": "Carnaval des animaux – Violon 2",
+"status": "ok",
+"strips": 73,
+"pages": 8,
+"warnings": []
+},
+{
+"id": "carol-of-the-bells",
+"title": "Carol of the Bells",
+"status": "ok",
+"strips": 34,
+"pages": 4,
+"warnings": []
+},
+{
+"id": "chandelier",
+"title": "Chandelier",
+"status": "ok",
+"strips": 6,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "christophe-colomb",
+"title": "Christophe Colomb",
+"status": "ok",
+"strips": 7,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "clair-de-lune-violon-i-quatuor",
+"title": "Clair de lune – Violon I (quatuor)",
+"status": "ok",
+"strips": 14,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "comptine-d-un-autre-ete",
+"title": "Comptine d'un autre été",
+"status": "ok",
+"strips": 5,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "corelli-la-folia",
+"title": "Corelli – La Folia",
+"status": "ok",
+"strips": 38,
+"pages": 5,
+"warnings": []
+},
+{
+"id": "corpse-bride",
+"title": "Corpse Bride",
+"status": "ok",
+"strips": 8,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "crystallize",
+"title": "Crystallize",
+"status": "ok",
+"strips": 15,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "crystallize-facile",
+"title": "Crystallize (facile)",
+"status": "ok",
+"strips": 18,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "da-vinci-code-spiccato",
+"title": "Da Vinci Code – spiccato",
+"status": "ok",
+"strips": 20,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "da-vinci-code-violon-1",
+"title": "Da Vinci Code – Violon 1",
+"status": "ok",
+"strips": 12,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "da-vinci-code-violon-2",
+"title": "Da Vinci Code – Violon 2",
+"status": "ok",
+"strips": 11,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "danse-de-la-fee-dragee-piano",
+"title": "Danse de la Fée Dragée (piano)",
+"status": "unsupported",
+"strips": 0,
+"pages": 1,
+"warnings": [
+"partition de piano seul"
+]
+},
+{
+"id": "don-t-stop-me-now",
+"title": "Don't Stop Me Now",
+"status": "ok",
+"strips": 22,
+"pages": 3,
+"warnings": []
+},
+{
+"id": "douce-nuit",
+"title": "Douce nuit",
+"status": "ok",
+"strips": 6,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "drigo-valse-bluette-violon-piano",
+"title": "Drigo – Valse Bluette (violon + piano)",
+"status": "needs-review",
+"strips": 56,
+"pages": 4,
+"warnings": [
+"tailles de portée très variables (0.15) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "e-t",
+"title": "E.T.",
+"status": "ok",
+"strips": 17,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "eccles-sonate-en-sol-mineur",
+"title": "Eccles – Sonate en sol mineur",
+"status": "ok",
+"strips": 29,
+"pages": 3,
+"warnings": []
+},
+{
+"id": "elgar-salut-d-amour-violon-piano",
+"title": "Elgar – Salut d'amour (violon + piano)",
+"status": "needs-review",
+"strips": 41,
+"pages": 3,
+"warnings": [
+"tailles de portée très variables (0.16) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "game-of-thrones",
+"title": "Game of Thrones",
+"status": "ok",
+"strips": 8,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "gladiator",
+"title": "Gladiator",
+"status": "ok",
+"strips": 14,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "godfather",
+"title": "Godfather",
+"status": "ok",
+"strips": 5,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "gossec-gavotte-violon-piano",
+"title": "Gossec – Gavotte (violon + piano)",
+"status": "needs-review",
+"strips": 23,
+"pages": 2,
+"warnings": [
+"tailles de portée très variables (0.15) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "haendel-largo-xerxes-violon-piano",
+"title": "Haendel – Largo (Xerxès) (violon + piano)",
+"status": "needs-review",
+"strips": 45,
+"pages": 3,
+"warnings": [
+"tailles de portée très variables (0.16) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "hallelujah",
+"title": "Hallelujah",
+"status": "ok",
+"strips": 7,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "harry-potter-hedwig-s-theme-doigtes",
+"title": "Harry Potter – Hedwig's Theme (doigtés)",
+"status": "ok",
+"strips": 4,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "harry-potter-hedwig-s-theme-solo-complet",
+"title": "Harry Potter – Hedwig's Theme (solo complet)",
+"status": "ok",
+"strips": 7,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "haydn-serenade-violon-piano",
+"title": "Haydn – Sérénade (violon + piano)",
+"status": "needs-review",
+"strips": 38,
+"pages": 4,
+"warnings": [
+"tailles de portée très variables (0.16) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "he-s-a-pirate",
+"title": "He's a Pirate",
+"status": "ok",
+"strips": 13,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "inception-loop",
+"title": "Inception (loop)",
+"status": "ok",
+"strips": 17,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "james-bond",
+"title": "James Bond",
+"status": "ok",
+"strips": 9,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "je-t-emmene-au-vent",
+"title": "Je t'emmène au vent",
+"status": "needs-review",
+"strips": 0,
+"pages": 1,
+"warnings": [
+"aucune portée détectée (scan incliné, page tournée ou PDF non musical)"
+]
+},
+{
+"id": "jingle-bell-rock",
+"title": "Jingle Bell Rock",
+"status": "ok",
+"strips": 7,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "jingle-bells",
+"title": "Jingle Bells",
+"status": "ok",
+"strips": 8,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "jurassic-world",
+"title": "Jurassic World",
+"status": "ok",
+"strips": 5,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "kreisler-caprice-viennois",
+"title": "Kreisler – Caprice viennois",
+"status": "ok",
+"strips": 12,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "kreisler-la-gitana",
+"title": "Kreisler – La Gitana",
+"status": "ok",
+"strips": 6,
+"pages": 2,
+"warnings": [
+"systèmes de piano (2 portées reliées) ignorés",
+"partition à plusieurs portées (4 par système) : première portée conservée"
+]
+},
+{
+"id": "kreisler-liebesfreud",
+"title": "Kreisler – Liebesfreud",
+"status": "ok",
+"strips": 23,
+"pages": 3,
+"warnings": []
+},
+{
+"id": "kreisler-prelude-et-allegro-a-la-maniere-de-pugnani",
+"title": "Kreisler – Prélude et Allegro (à la manière de Pugnani)",
+"status": "ok",
+"strips": 31,
+"pages": 3,
+"warnings": []
+},
+{
+"id": "kreutzer-42-etudes-violon-seul",
+"title": "Kreutzer – 42 Études (violon seul)",
+"status": "ok",
+"strips": 394,
+"pages": 69,
+"warnings": [
+"bande volumineuse (73 Ko)"
+]
+},
+{
+"id": "l-oiseau-sebastien",
+"title": "L'oiseau (Sébastien)",
+"status": "ok",
+"strips": 7,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "la-casa-de-papel",
+"title": "La Casa de Papel",
+"status": "ok",
+"strips": 10,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "la-la-land",
+"title": "La La Land",
+"status": "ok",
+"strips": 5,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "la-valse-d-amelie",
+"title": "La valse d'Amélie",
+"status": "ok",
+"strips": 16,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "la-vie-en-rose",
+"title": "La vie en rose",
+"status": "ok",
+"strips": 9,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "la-vie-en-rose-2025",
+"title": "La vie en rose (2025)",
+"status": "ok",
+"strips": 10,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "le-cygne-saint-saens",
+"title": "Le Cygne (Saint-Saëns)",
+"status": "ok",
+"strips": 7,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "le-dernier-des-mohicans",
+"title": "Le Dernier des Mohicans",
+"status": "ok",
+"strips": 10,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "le-lac-des-cygnes",
+"title": "Le Lac des cygnes",
+"status": "ok",
+"strips": 8,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "le-seigneur-des-anneaux",
+"title": "Le Seigneur des anneaux",
+"status": "ok",
+"strips": 4,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "lift-me-up",
+"title": "Lift Me Up",
+"status": "ok",
+"strips": 16,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "lift-me-up-facile",
+"title": "Lift Me Up (facile)",
+"status": "ok",
+"strips": 16,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "love-yourself",
+"title": "Love Yourself",
+"status": "ok",
+"strips": 16,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "martini-gavotte",
+"title": "Martini – Gavotte",
+"status": "needs-review",
+"strips": 111,
+"pages": 10,
+"warnings": [
+"tailles de portée très variables (0.21) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "mascagni-intermezzo-cavalleria-rusticana-violon-piano",
+"title": "Mascagni – Intermezzo (Cavalleria rusticana) (violon + piano)",
+"status": "needs-review",
+"strips": 18,
+"pages": 2,
+"warnings": [
+"tailles de portée très variables (0.14) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "massenet-meditation-de-thais",
+"title": "Massenet – Méditation de Thaïs",
+"status": "ok",
+"strips": 8,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "mendelssohn-concerto-en-mi-mineur-op-64",
+"title": "Mendelssohn – Concerto en mi mineur op. 64",
+"status": "ok",
+"strips": 102,
+"pages": 14,
+"warnings": []
+},
+{
+"id": "minuit-chretiens",
+"title": "Minuit, chrétiens",
+"status": "ok",
+"strips": 10,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "minuit-chretiens-facile",
+"title": "Minuit, chrétiens (facile)",
+"status": "ok",
+"strips": 10,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "misirlou",
+"title": "Misirlou",
+"status": "ok",
+"strips": 13,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "mission-impossible",
+"title": "Mission: Impossible",
+"status": "ok",
+"strips": 8,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "monti-csardas",
+"title": "Monti – Csárdás",
+"status": "ok",
+"strips": 21,
+"pages": 3,
+"warnings": []
+},
+{
+"id": "mozart-concerto-n3-en-sol-majeur-k-216",
+"title": "Mozart – Concerto n°3 en sol majeur K. 216",
+"status": "ok",
+"strips": 114,
+"pages": 15,
+"warnings": []
+},
+{
+"id": "mozart-concerto-n5-en-la-majeur-k-219",
+"title": "Mozart – Concerto n°5 en la majeur K. 219",
+"status": "ok",
+"strips": 90,
+"pages": 16,
+"warnings": []
+},
+{
+"id": "mozart-menuet-divertimento-k-334-violon-piano",
+"title": "Mozart – Menuet (Divertimento K. 334) (violon + piano)",
+"status": "needs-review",
+"strips": 25,
+"pages": 3,
+"warnings": [
+"tailles de portée très variables (0.15) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "mutter-rammstein",
+"title": "Mutter (Rammstein)",
+"status": "ok",
+"strips": 14,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "no-time-to-die",
+"title": "No Time to Die",
+"status": "ok",
+"strips": 12,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "ode-to-joy-violon-2",
+"title": "Ode to Joy (Violon 2)",
+"status": "ok",
+"strips": 7,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "paganini-caprice-n24",
+"title": "Paganini – Caprice n°24",
+"status": "ok",
+"strips": 29,
+"pages": 3,
+"warnings": []
+},
+{
+"id": "paganini-la-campanella",
+"title": "Paganini – La Campanella",
+"status": "needs-review",
+"strips": 65,
+"pages": 7,
+"warnings": [
+"tailles de portée très variables (0.14) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "paganini-perpetuum-mobile-violon-seul",
+"title": "Paganini – Perpetuum mobile (violon seul)",
+"status": "ok",
+"strips": 1,
+"pages": 5,
+"warnings": []
+},
+{
+"id": "pavane",
+"title": "Pavane",
+"status": "ok",
+"strips": 10,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "perfect",
+"title": "Perfect",
+"status": "ok",
+"strips": 7,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "petit-papa-noel",
+"title": "Petit Papa Noël",
+"status": "ok",
+"strips": 8,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "pirates-des-caraibes",
+"title": "Pirates des Caraïbes",
+"status": "ok",
+"strips": 12,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "princess-mononoke",
+"title": "Princess Mononoke",
+"status": "ok",
+"strips": 8,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "princess-mononoke-theme-principal",
+"title": "Princess Mononoke (thème principal)",
+"status": "ok",
+"strips": 15,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "red-apple-rag-violon-traditionnel",
+"title": "Red Apple Rag (violon traditionnel)",
+"status": "ok",
+"strips": 4,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "rieding-concertino-en-style-hongrois-op-21-violon-piano",
+"title": "Rieding – Concertino en style hongrois op. 21 (violon + piano)",
+"status": "needs-review",
+"strips": 132,
+"pages": 14,
+"warnings": [
+"tailles de portée très variables (0.15) : vérifier que c'est bien la portée du violon",
+"bande volumineuse (69 Ko)"
+]
+},
+{
+"id": "rieding-concerto-n2-en-si-mineur-op-35",
+"title": "Rieding – Concerto n°2 en si mineur op. 35",
+"status": "ok",
+"strips": 51,
+"pages": 6,
+"warnings": []
+},
+{
+"id": "romeo-et-juliette",
+"title": "Roméo et Juliette",
+"status": "ok",
+"strips": 6,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "russian-dance-violon-i",
+"title": "Russian Dance – Violon I",
+"status": "ok",
+"strips": 15,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "saint-saens-introduction-et-rondo-capriccioso",
+"title": "Saint-Saëns – Introduction et Rondo capriccioso",
+"status": "ok",
+"strips": 41,
+"pages": 8,
+"warnings": []
+},
+{
+"id": "sally-s-song",
+"title": "Sally's Song",
+"status": "ok",
+"strips": 5,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "sarasate-zigeunerweisen-op-20",
+"title": "Sarasate – Zigeunerweisen op. 20",
+"status": "ok",
+"strips": 12,
+"pages": 4,
+"warnings": []
+},
+{
+"id": "schubert-serenade-standchen-violon-piano",
+"title": "Schubert – Sérénade (Ständchen) (violon + piano)",
+"status": "needs-review",
+"strips": 41,
+"pages": 3,
+"warnings": [
+"tailles de portée très variables (0.16) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "schumann-traumerei-violon-piano",
+"title": "Schumann – Träumerei (violon + piano)",
+"status": "needs-review",
+"strips": 20,
+"pages": 2,
+"warnings": [
+"tailles de portée très variables (0.15) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "seitz-concerto-d-eleve-n2-en-sol-majeur",
+"title": "Seitz – Concerto d'élève n°2 en sol majeur",
+"status": "ok",
+"strips": 52,
+"pages": 6,
+"warnings": []
+},
+{
+"id": "seitz-concerto-d-eleve-n3-en-sol-mineur",
+"title": "Seitz – Concerto d'élève n°3 en sol mineur",
+"status": "ok",
+"strips": 60,
+"pages": 7,
+"warnings": []
+},
+{
+"id": "serenade-schubert",
+"title": "Sérénade (Schubert)",
+"status": "needs-review",
+"strips": 0,
+"pages": 1,
+"warnings": [
+"aucune portée détectée (scan incliné, page tournée ou PDF non musical)"
+]
+},
+{
+"id": "shallow",
+"title": "Shallow",
+"status": "ok",
+"strips": 11,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "skyfall",
+"title": "Skyfall",
+"status": "ok",
+"strips": 13,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "soldier-s-joy-violon-traditionnel",
+"title": "Soldier's Joy (violon traditionnel)",
+"status": "ok",
+"strips": 4,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "somewhere-over-the-rainbow",
+"title": "Somewhere Over the Rainbow",
+"status": "ok",
+"strips": 8,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "star-wars-force-theme",
+"title": "Star Wars – Force Theme",
+"status": "ok",
+"strips": 4,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "tartini-sonate-le-trille-du-diable",
+"title": "Tartini – Sonate Le Trille du diable",
+"status": "needs-review",
+"strips": 23,
+"pages": 6,
+"warnings": [
+"bandes très hautes (fuite d'une autre portée ?) : [10]"
+]
+},
+{
+"id": "tchaikovski-concerto-en-re-majeur",
+"title": "Tchaïkovski – Concerto en ré majeur",
+"status": "ok",
+"strips": 134,
+"pages": 25,
+"warnings": []
+},
+{
+"id": "terminator",
+"title": "Terminator",
+"status": "ok",
+"strips": 8,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "the-ecstasy-of-gold",
+"title": "The Ecstasy of Gold",
+"status": "ok",
+"strips": 6,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "the-lannisters",
+"title": "The Lannisters",
+"status": "ok",
+"strips": 5,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "the-sound-of-silence",
+"title": "The Sound of Silence",
+"status": "ok",
+"strips": 10,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "the-sound-of-silence-facile",
+"title": "The Sound of Silence (facile)",
+"status": "ok",
+"strips": 10,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "thinking-out-loud",
+"title": "Thinking Out Loud",
+"status": "ok",
+"strips": 10,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "titanic",
+"title": "Titanic",
+"status": "ok",
+"strips": 6,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "titanium",
+"title": "Titanium",
+"status": "ok",
+"strips": 7,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "viva-la-vida",
+"title": "Viva la Vida",
+"status": "ok",
+"strips": 15,
+"pages": 2,
+"warnings": []
+},
+{
+"id": "vivaldi-les-quatre-saisons-l-automne",
+"title": "Vivaldi – Les Quatre Saisons : L'Automne",
+"status": "needs-review",
+"strips": 4,
+"pages": 4,
+"warnings": [
+"tailles de portée très variables (1.65) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "vivaldi-les-quatre-saisons-l-ete",
+"title": "Vivaldi – Les Quatre Saisons : L'Été",
+"status": "needs-review",
+"strips": 10,
+"pages": 5,
+"warnings": [
+"tailles de portée très variables (0.95) : vérifier que c'est bien la portée du violon"
+]
+},
+{
+"id": "vivaldi-les-quatre-saisons-l-hiver",
+"title": "Vivaldi – Les Quatre Saisons : L'Hiver",
+"status": "ok",
+"strips": 14,
+"pages": 4,
+"warnings": []
+},
+{
+"id": "vivaldi-les-quatre-saisons-le-printemps",
+"title": "Vivaldi – Les Quatre Saisons : Le Printemps",
+"status": "ok",
+"strips": 15,
+"pages": 4,
+"warnings": []
+},
+{
+"id": "wake-me-up",
+"title": "Wake Me Up",
+"status": "ok",
+"strips": 9,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "waltz-no-2-chostakovitch",
+"title": "Waltz No. 2 (Chostakovitch)",
+"status": "ok",
+"strips": 4,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "waltz-no-2-chostakovitch-version-2",
+"title": "Waltz No. 2 (Chostakovitch, version 2)",
+"status": "ok",
+"strips": 48,
+"pages": 5,
+"warnings": []
+},
+{
+"id": "white-christmas",
+"title": "White Christmas",
+"status": "ok",
+"strips": 7,
+"pages": 1,
+"warnings": []
+},
+{
+"id": "wieniawski-legende-op-17",
+"title": "Wieniawski – Légende op. 17",
+"status": "needs-review",
+"strips": 21,
+"pages": 4,
+"warnings": [
+"bandes très hautes (fuite d'une autre portée ?) : [18]"
+]
+},
+{
+"id": "zombie",
+"title": "Zombie",
+"status": "ok",
+"strips": 15,
+"pages": 2,
+"warnings": []
+}
+]
