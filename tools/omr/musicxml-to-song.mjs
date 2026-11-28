@@ -84,13 +84,16 @@ export function readMxl(buf) {
 
 const STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const TYPE_Q = { maxima: 32, long: 16, breve: 8, whole: 4, half: 2, quarter: 1, eighth: 0.5, "16th": 0.25, "32nd": 0.125, "64th": 0.0625, "128th": 0.03125 };
+const TEMPO_WORDS = [[/\b(grave|lento|largo)\b/i, 50], [/\b(larghetto|adagio)\b/i, 66], [/\bandantino\b/i, 84], [/\b(andante)\b/i, 78],
+  [/\b(moderato)\b/i, 100], [/\b(allegretto)\b/i, 112], [/\b(allegro|animato)\b/i, 132], [/\b(vivace|vivo)\b/i, 150], [/\b(presto)\b/i, 176]];
 const ACC_NAME = /piano|klavier|keyboard|organ|harp|guitar|guitare|bass|basse|cello|violoncelle|continuo|accomp/i;
 const VIOLIN_NAME = /\bviolin(?!cel)|\bviolon(?!cel)|\bvln\b|\bvl\.?\s*\d?\b|violin\s*[12i]/i;
 
 function metronomeToBpm(metro) {
   const unit = txt(metro, "beat-unit");
-  const pm = parseFloat((txt(metro, "per-minute") || "").replace(/[^\d.]/g, ""));
-  if (!unit || !(pm > 0)) return undefined;
+  const m = /^\s*(?:ca\.?\s*|c\.\s*)?(\d{2,3})\s*$/.exec(txt(metro, "per-minute") || ""); // OCR garbage like "9e>" is rejected
+  const pm = m ? Number(m[1]) : NaN;
+  if (!unit || !(pm >= 20 && pm <= 300)) return undefined;
   let q = TYPE_Q[unit] ?? 1;
   const dots = kids(metro, "beat-unit-dot").length;
   if (dots) q *= 2 - Math.pow(0.5, dots);
@@ -115,8 +118,13 @@ function readPart(partEl, partName, init = {}) {
   const st = { divisions: 1, beats: 4, beatType: 4, fifths: 0, mode: "major", transpose: 0, hasTime: false, ...init };
   const measures = [];
   const warnings = new Set();
-  let tempo, tempoFromSound = false;
+  let tempo, tempoFromSound = false, tempoWord;
   let staffCount = 1;
+  // OCR often misreads the number of a "♩ = 96" mark (Audiveris then writes tempo="9"): implausible values are ignored
+  const setSoundTempo = v => {
+    const t = Number(v);
+    if (t >= 30 && t <= 300) { tempo = t; tempoFromSound = true; } else warnings.add(`tempo illisible (${v}) ignoré`);
+  };
 
   for (const mEl of kids(partEl, "measure")) {
     for (const att of kids(mEl, "attributes")) {
@@ -145,19 +153,20 @@ function readPart(partEl, partName, init = {}) {
     let fwd = false, bwd = false, times = 1, endStart, endStop;
     for (const dir of kids(mEl, "direction")) {
       const snd = kid(dir, "sound");
-      if (snd?.attrs.tempo && tempo === undefined) { tempo = Number(snd.attrs.tempo); tempoFromSound = true; }
+      if (snd?.attrs.tempo && tempo === undefined) setSoundTempo(snd.attrs.tempo);
       const dt = kid(dir, "direction-type");
       const metro = kid(dt, "metronome");
-      if (metro && tempo === undefined) tempo = metronomeToBpm(metro);
+      if (metro && tempo === undefined) { tempo = metronomeToBpm(metro); if (tempo === undefined) warnings.add("métronome illisible (OCR)"); }
       for (const w of kids(dt, "words")) {
         const t = w.text.trim();
+        if (!tempoWord) for (const [re, v] of TEMPO_WORDS) if (re.test(t) && t.length < 30) { tempoWord = { bpm: v, word: t }; break; }
         if (/d\.?\s*c\.?|da capo/i.test(t) && t.length < 25) warnings.add("D.C. ignoré");
         else if (/d\.?\s*s\.?\b|dal segno/i.test(t) && t.length < 25) warnings.add("D.S. ignoré");
         else if (/\bcoda\b|\bfine\b/i.test(t) && t.length < 12) warnings.add(`« ${t} » ignoré`);
       }
       if (snd?.attrs.dacapo || snd?.attrs.dalsegno) warnings.add("D.C./D.S. ignoré");
     }
-    for (const s of kids(mEl, "sound")) if (s.attrs.tempo && tempo === undefined) { tempo = Number(s.attrs.tempo); tempoFromSound = true; }
+    for (const s of kids(mEl, "sound")) if (s.attrs.tempo && tempo === undefined) setSoundTempo(s.attrs.tempo);
     for (const bl of kids(mEl, "barline")) {
       const rep = kid(bl, "repeat");
       if (rep) { if (rep.attrs.direction === "forward") fwd = true; else if (rep.attrs.direction === "backward") { bwd = true; times = Number(rep.attrs.times) || 1; } }
@@ -217,7 +226,7 @@ function readPart(partEl, partName, init = {}) {
     m.endingNums = cur;
     if (m.endStop) cur = null;
   }
-  return { measures, tempo, tempoFromSound, staffCount, warnings, partName, state: st };
+  return { measures, tempo, tempoWord, tempoFromSound, staffCount, warnings, partName, state: st };
 }
 
 /** Expand repeats / voltas into the played order of measure indices. */
@@ -272,7 +281,7 @@ export function convertMusicXml(docs, opts = {}) {
   const warnings = new Set();
   let all = []; // measures in played order, with absolute offset
   let offset = 0;
-  let tempo, tempoFromSound = false, partName = "", fifths, mode = "major";
+  let tempo, tempoWord, tempoFromSound = false, partName = "", fifths, mode = "major";
   let staffCount = 1, parsedDocs = 0;
   const playedMeasures = [];
   const readParts = [];
@@ -290,6 +299,7 @@ export function convertMusicXml(docs, opts = {}) {
     parsedDocs++;
     if (!partName) partName = pick.name;
     if (pick.partCount > 1) warnings.add(`${pick.partCount} parties, retenue : « ${pick.name || "1re"} »`);
+    if (!tempoWord && part.tempoWord) tempoWord = part.tempoWord;
     if (tempo === undefined && part.tempo > 0) { tempo = part.tempo; tempoFromSound = part.tempoFromSound; }
     part.warnings.forEach(w => warnings.add(w));
     staffCount = Math.max(staffCount, part.staffCount);
@@ -393,6 +403,7 @@ export function convertMusicXml(docs, opts = {}) {
 
   let bpm = opts.defaultBpm ?? 90, tempoDefaulted = true;
   if (tempo > 0) { bpm = tempo; tempoDefaulted = false; }
+  else if (tempoWord) { bpm = tempoWord.bpm; tempoDefaulted = false; warnings.add(`tempo estimé d'après « ${tempoWord.word.trim()} » : ${bpm}`); }
   if (tempoDefaulted) warnings.add("tempo absent : 90 par défaut");
 
   const r = x => Math.round(x * 1e4) / 1e4;

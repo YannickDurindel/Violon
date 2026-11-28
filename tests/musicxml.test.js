@@ -206,6 +206,15 @@ test("readMxl extracts the main document of a zip (deflate)", () => {
   assert.equal(convertMusicXml(readMxl(zip)).notes.length, 1);
 });
 
+test("OCR-garbled tempo marks are ignored; an Italian tempo word gives an estimate", () => {
+  const dir = `<direction><direction-type><words>Moderato </words></direction-type><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>9e&gt;</per-minute></metronome></direction-type><sound tempo="9"/></direction>`;
+  const s = convertMusicXml(score(measure(1, attrs() + dir + n("C", 5, 4))));
+  assert.equal(s.bpm, 100);
+  assert.ok(!s.meta.tempoDefaulted);
+  assert.ok(s.warnings.some(w => /illisible/.test(w)));
+  assert.ok(s.warnings.some(w => /Moderato/.test(w)));
+});
+
 test("validateSong: a clean piece passes every check; bad pieces list failing checks", () => {
   const notes = [];
   for (let i = 0; i < 16; i++) notes.push([62 + (i % 4), i, 1]);
