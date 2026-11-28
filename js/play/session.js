@@ -47,10 +47,11 @@ export class PlaySession {
 
     const sec = section ?? (loop ? { ...loop, repeat: true } : null);
     if (sec) {
-      const bars = Math.ceil(song.totalBeats / song.beatsPerBar);
-      const from = Math.max(0, Math.min(sec.fromBar, bars - 1));
-      const to = Math.max(from, Math.min(sec.toBar, bars - 1));
-      this.loop = { fromBeat: from * song.beatsPerBar, toBeat: (to + 1) * song.beatsPerBar };
+      const bars = Math.max(1, Math.ceil(song.totalBeats / song.beatsPerBar - 1e-9));
+      const from = Math.max(0, Math.min(sec.fromBar | 0, bars - 1));
+      const to = Math.max(from, Math.min(sec.toBar | 0, bars - 1));
+      // the last bar may be partial: never run past the end of the song
+      this.loop = { fromBeat: from * song.beatsPerBar, toBeat: Math.min((to + 1) * song.beatsPerBar, song.totalBeats) };
       this.repeat = !!sec.repeat;
     } else { this.loop = null; this.repeat = false; }
 
@@ -62,7 +63,9 @@ export class PlaySession {
     this.range = this.loop
       ? this.items.filter(it => it.note.start >= this.loop.fromBeat - 1e-9 && it.note.start < this.loop.toBeat - 1e-9)
       : this.items;
-    this.endBeat = this.loop ? this.loop.toBeat : song.totalBeats;
+    // a note that starts inside the section may ring past its last bar: wait for it
+    const lastEnd = this.range.reduce((m, it) => Math.max(m, it.note.start + it.note.dur), 0);
+    this.endBeat = this.loop ? Math.max(this.loop.toBeat, lastEnd) : song.totalBeats;
 
     this.state = "idle";   // idle | countin | playing | waiting | paused | finished
     this.segments = [];    // piecewise-linear map real time -> beat position
@@ -74,6 +77,9 @@ export class PlaySession {
     this.matcher = { held: 0, cents: [], armed: true, lastFreq: null, lastT: null };
     this.pausedState = null;
     this._summary = null;
+    this.frameFloor = -Infinity; // frames captured before this real time belong to the previous lap
+    this.judgedBefore = 0;       // notes judged in completed laps (for notesJudged)
+    this.completedRun = false;   // the section/song was played through to its end
     this.liveFreq = null;
   }
 
@@ -95,6 +101,9 @@ export class PlaySession {
     return 0;
   }
 
+  /** Latency-compensated beat position, never reaching back before the current lap started. */
+  _compBeat(now) { return this.beatAt(Math.max(now - this.latency, this.frameFloor)); }
+
   /** Current beat position (negative during the count-in). */
   position(now) { return this.beatAt(now); }
 
@@ -109,6 +118,7 @@ export class PlaySession {
     this.nextBeatToAnnounce = Math.ceil(startBeat - this.countIn - 1e-9);
     this.cursor = 0;
     this.frames = [];
+    this.frameFloor = -Infinity;
     this.onEvent({ type: "start", mode: this.mode, first: first?.index ?? 0 });
   }
 
@@ -134,10 +144,15 @@ export class PlaySession {
   stop(now) {
     if (this.state === "idle") return this.result();
     if (this.state !== "finished" && this.mode === "tempo" && now != null) {
-      const compBeat = this.beatAt(now - this.latency);
+      const compBeat = this._compBeat(now);
       this.range.forEach(it => { if (it.status === "pending" && compBeat >= it.note.start + it.note.dur) this._judgeItem(it); });
     }
-    if (this.state !== "finished") { this.state = "finished"; this._summary = this._lapSummary(true); }
+    if (this.state !== "finished") {
+      this.state = "finished";
+      // A looped session keeps its completed laps: the partial lap only counts when
+      // nothing was completed yet (see result()).
+      this._summary = this._lapSummary(true);
+    }
     return this.result();
   }
 
@@ -150,9 +165,13 @@ export class PlaySession {
     const tc = t - this.latency;
     if (this.mode === "wait") { this._waitFrame(tc, freq, voiced); return; }
     if (this.state === "paused") return;
+    if (tc < this.frameFloor) return; // belongs to the lap that just ended
     const beat = this.beatAt(tc);
-    this.frames.push({ ts: beat * this.spb, freq, voiced });
-    const cutoff = beat * this.spb - FRAME_KEEP;
+    // keep the frame list time-ordered (lap wraps / pauses must never go backwards)
+    const last = this.frames[this.frames.length - 1];
+    const ts = last ? Math.max(last.ts, beat * this.spb) : beat * this.spb;
+    this.frames.push({ ts, freq, voiced });
+    const cutoff = ts - FRAME_KEEP;
     while (this.frames.length > 1 && this.frames[0].ts < cutoff) this.frames.shift();
   }
 
@@ -187,7 +206,7 @@ export class PlaySession {
   // ---- tempo mode -----------------------------------------------------------
 
   _tempoTick(now) {
-    const compBeat = this.beatAt(now - this.latency);
+    const compBeat = this._compBeat(now);
     const trailBeats = (0.1 + 0.03) / this.spb;
     for (const it of this.range) {
       if (it.status !== "pending") continue;
@@ -213,10 +232,12 @@ export class PlaySession {
 
   _completeLap(now) {
     this.lap++;
+    this.judgedBefore += this.range.length;
     this.laps.push(this._lapSummary());
     this.onEvent({ type: "lap", lap: this.lap, summary: this.laps[this.laps.length - 1] });
     this.range.forEach(it => { it.status = "pending"; it.verdict = null; });
     this.frames = [];
+    this.frameFloor = now; // compensated capture times before the wrap belong to the previous lap
     const preRoll = Math.min(this.song.beatsPerBar, 2);
     this._push(now, this.loop.fromBeat - preRoll, this.rate);
     this.countIn = preRoll;
@@ -232,8 +253,9 @@ export class PlaySession {
 
   _finish() {
     this.state = "finished";
+    this.completedRun = true;
     this._summary = this._lapSummary();
-    this.onEvent({ type: "finish", summary: this._summary });
+    this.onEvent({ type: "finish", summary: this._describe(this._summary) });
   }
 
   // ---- wait mode ------------------------------------------------------------
@@ -270,7 +292,7 @@ export class PlaySession {
       if (m.held >= WAIT_HOLD) {
         const c = median(m.cents), a = Math.abs(c);
         const result = a <= this.tol.pass * 0.5 ? "perfect" : a <= this.tol.pass ? "good" : "off";
-        this._waitAdvance(t, target, { result, cents: c, timing: null, playedMidi: target.note.midi, coverage: 1 });
+        this._waitAdvance(t + this.latency, target, { result, cents: c, timing: null, playedMidi: target.note.midi, coverage: 1 });
         m.armed = false; m.lastFreq = freq;
       }
     } else { m.held = 0; m.cents = []; }
@@ -288,23 +310,69 @@ export class PlaySession {
     this.onEvent({ type: "note", index: target.index, verdict });
     this.cursor++;
     if (this.cursor >= this.range.length) { this._finishWait(t); return; }
+    // `t` is REAL time here (callers add the latency back), so the scroll restarts
+    // exactly at the note instead of jumping ahead by the latency
     if (this.state === "waiting") { const seg = this._seg(); this._push(Math.max(t, seg.tStart), seg.beatStart, this.rate); this.state = "playing"; }
   }
 
-  _finishWait() {
+  _finishWait(now) {
     if (this.state === "finished") return;
+    if (this.repeat) { this._completeWaitLap(now); return; }
     this.state = "finished";
+    this.completedRun = true;
     this._summary = this._lapSummary();
-    this.onEvent({ type: "finish", summary: this._summary });
+    this.onEvent({ type: "finish", summary: this._describe(this._summary) });
+  }
+
+  /** Wait mode with "Répéter en boucle": score the pass, then start the section again. */
+  _completeWaitLap(now) {
+    this.lap++;
+    this.judgedBefore += this.range.length;
+    this.laps.push(this._lapSummary());
+    this.onEvent({ type: "lap", lap: this.lap, summary: this._describe(this.laps[this.laps.length - 1]) });
+    this.range.forEach(it => { it.status = "pending"; it.verdict = null; });
+    this.cursor = 0;
+    this.matcher = { held: 0, cents: [], armed: true, lastFreq: null, lastT: null };
+    this._push(now ?? this._seg().tStart, this.loop.fromBeat, this.rate);
+    this.state = "playing";
   }
 
   // ---- results ----------------------------------------------------------------
 
-  /** Summary of the (latest) run; for loops, the most recent complete lap plus lap count. */
+  /**
+   * Summary of the run. Backward compatible: the usual summary fields (total, accuracy,
+   * stars, perfect/good/off/miss, avgAbsCents, avgTimingMs, weakBars) + `laps` + `mode`.
+   * For a looped session they describe the LAST COMPLETE lap (a stop in the middle of a
+   * lap never discards finished laps); `bestLap` is the best complete lap.
+   * Additions: speed, completedLaps, notesInSection, notesJudged (whole session),
+   * heard (judged notes that were not misses), fractionOfSectionPlayed (0..1, of the
+   * summarised pass), bestLap, lapAccuracies, partial, recordable.
+   */
   result() {
-    if (this._summary) return { ...this._summary, laps: this.laps.length || 1, mode: this.mode };
-    if (this.laps.length) return { ...this.laps[this.laps.length - 1], laps: this.laps.length, mode: this.mode };
-    return { ...this._lapSummary(true), laps: 1, mode: this.mode, partial: true };
+    if (this.laps.length) return this._describe(this.laps[this.laps.length - 1]);
+    if (this._summary) return this._describe(this._summary);
+    return this._describe(this._lapSummary(true), true);
+  }
+
+  _describe(base, partial = false) {
+    const lapsDone = this.laps.length;
+    const judgedNow = this.range.filter(it => it.verdict).length;
+    const sectionLen = this.range.length;
+    const isLapBase = lapsDone > 0 && this.laps.includes(base);
+    const fraction = isLapBase || this.completedRun ? 1 : (sectionLen ? Math.min(1, base.total / sectionLen) : 0);
+    const lapAccuracies = this.laps.map(l => l.accuracy);
+    const bestLap = lapsDone ? Math.max(...lapAccuracies) : null;
+    const completedLaps = lapsDone + (this.completedRun && !this.repeat ? 1 : 0);
+    const heard = base.total - base.miss;
+    return {
+      ...base,
+      laps: lapsDone || 1, mode: this.mode, speed: this.speed,
+      completedLaps, notesInSection: sectionLen, notesJudged: this.judgedBefore + judgedNow, heard,
+      fractionOfSectionPlayed: fraction, bestLap, lapAccuracies,
+      partial: partial || (!isLapBase && !this.completedRun),
+      // false for trivial runs (a few notes, mostly silence): the screen may refuse to record them
+      recordable: base.total >= Math.min(sectionLen, 4) && fraction >= 0.5 && heard >= Math.min(sectionLen, 3),
+    };
   }
 
   /** Per-note verdicts for the recap table. */
