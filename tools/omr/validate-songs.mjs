@@ -53,6 +53,7 @@ export function validateSong(song, ctx = {}) {
   const bpp = (meta.bars || 0) / pages;
   add("length", bpp >= 2 && bpp <= 70, `${meta.bars} mesures pour ${pages} page(s) (${bpp.toFixed(1)}/page, attendu 2–70)`);
 
+  add("meter", (meta.timeSigCount || 1) <= 2, `${meta.timeSigCount || 1} métrique(s) différente(s) lue(s) (max 2 : au-delà, probablement des erreurs de lecture)`);
   add("parts", !meta.suspectParts, meta.suspectParts ? "plusieurs parties sans nom d'instrument (étiquettes de systèmes lues comme parties) : mesures probablement manquantes" : "partie violon identifiée");
   // bar numbers printed at the start of each system (text layer of the PDF): the OMR must have read at least that many bars
   if (ctx.barMax) add("barNumbers", (meta.rawBars ?? meta.bars) >= ctx.barMax, `${meta.rawBars ?? meta.bars} mesures lues, la page en annonce au moins ${ctx.barMax}`);

@@ -260,13 +260,16 @@
  },
  {
   "pieceId": "beethoven-romance-n2-en-fa-majeur-op-50",
-  "file": null,
+  "file": "beethoven-romance-n2-en-fa-majeur-op-50.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 729,
+  "bars": 102,
+  "bpm": 66,
   "warnings": [
-   "OMR : pas encore traité"
+   "tempo estimé d'après « Adagio cantabile » : 66",
+   "échec wholeBars : la dernière mesure est incomplète (ou lue de travers)",
+   "échec barFill : 48/102 mesures complètes (47 %, min 90 %)",
+   "échec finalNote : dernière note pc 10, tonique 5/2 (-1 altérations)"
   ]
  },
  {
@@ -585,13 +588,13 @@
  },
  {
   "pieceId": "don-t-stop-me-now",
-  "file": null,
+  "file": "don-t-stop-me-now.json",
   "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "notes": 420,
+  "bars": 102,
+  "bpm": 100,
   "warnings": [
-   "OMR : pas encore traité"
+   "échec barFill : 90/102 mesures complètes (88 %, min 90 %)"
   ]
  },
  {
@@ -631,13 +634,15 @@
  },
  {
   "pieceId": "eccles-sonate-en-sol-mineur",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "eccles-sonate-en-sol-mineur.json",
+  "confidence": "auto",
+  "notes": 1174,
+  "bars": 208,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "reprises développées",
+   "métriques multiples : 4/4, 3/4, 3/2, 3/8",
+   "tempo absent : 90 par défaut"
   ]
  },
  {
@@ -1780,13 +1785,14 @@
  },
  {
   "pieceId": "zombie",
-  "file": null,
-  "confidence": "failed",
-  "notes": 0,
-  "bars": 0,
-  "bpm": 0,
+  "file": "zombie.json",
+  "confidence": "auto",
+  "notes": 303,
+  "bars": 61,
+  "bpm": 90,
   "warnings": [
-   "OMR : pas encore traité"
+   "reprises développées",
+   "tempo absent : 90 par défaut"
   ]
  }
 ]

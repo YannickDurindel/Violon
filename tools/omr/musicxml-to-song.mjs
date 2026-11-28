@@ -425,7 +425,7 @@ export function convertMusicXml(docs, opts = {}) {
       partName, staves: staffCount, tempoDefaulted, timeSignature: timeCorrected ? `${beatsPerBar} temps (corrigé)` : `${timeM.beats}/${timeM.beatType}`,
       keyFifths: fifths ?? 0, mode, bars, rawBars: readParts.reduce((a, p) => a + p.measures.length, 0), barsOk, barsChecked, wholeBars, pickup: r(pickup),
       folded: fold.folded, rawMin, rawMax, lastMidi: lastNote ? lastNote[0] : null,
-      movements: parsedDocs, suspectParts,
+      movements: parsedDocs, suspectParts, timeSigCount: timeSigs.size,
     },
     warnings: [...warnings],
   };
