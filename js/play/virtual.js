@@ -13,6 +13,15 @@ function gauss(rnd) { // Box–Muller
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
 }
 
+/** Ready-made skill levels, from best to worst (used by the demo and by the tests). */
+export const SKILLS = {
+  expert:   { centsSigma: 4,  timingSigma: 0.015, missRate: 0,    wrongRate: 0,    vibrato: 12, gap: 0.04 },
+  average:  { centsSigma: 12, timingSigma: 0.05,  missRate: 0.04, wrongRate: 0.04, vibrato: 15, gap: 0.05 },
+  beginner: { centsSigma: 28, timingSigma: 0.09,  missRate: 0.2,  wrongRate: 0.15, vibrato: 0,  gap: 0.07 },
+  wrong:    { centsSigma: 6,  timingSigma: 0.03,  missRate: 0,    wrongRate: 1,    vibrato: 8,  gap: 0.045 },
+  silent:   { centsSigma: 0,  timingSigma: 0,     missRate: 1,    wrongRate: 0,    vibrato: 0,  gap: 0.045 },
+};
+
 /**
  * @param {object} song
  * @param {{seed?:number, centsSigma?:number, timingSigma?:number, missRate?:number,
@@ -25,7 +34,9 @@ function gauss(rnd) { // Box–Muller
  *   gap         seconds of silence at the end of each note (bow change)
  */
 export function createVirtualPlayer(song, o = {}) {
-  const { seed = 1, centsSigma = 6, timingSigma = 0.03, missRate = 0, wrongRate = 0, vibrato = 10, gap = 0.045 } = o;
+  if (typeof o === "string") o = SKILLS[o] ?? {};
+  else if (o.skill) o = { ...SKILLS[o.skill], ...o };
+  const { seed = 1, centsSigma = 6, timingSigma = 0.03, missRate = 0, wrongRate = 0, vibrato = 10, gap: gapOpt = 0.045 } = o;
   const rnd = prng(seed);
   const plan = song.notes.map(n => {
     const detune = gauss(rnd) * centsSigma;
@@ -43,6 +54,8 @@ export function createVirtualPlayer(song, o = {}) {
      */
     frameAt(beat, spb) {
       for (const p of plan) {
+        // a bow-change gap never swallows a short note (keep at least 60 % of it)
+        const gap = Math.min(gapOpt, p.n.dur * spb * 0.4);
         const start = p.n.start + p.delay / spb;
         const end = p.n.start + p.n.dur - gap / spb;
         if (beat < start) break;
