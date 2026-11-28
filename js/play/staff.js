@@ -134,7 +134,7 @@ export class StaffRenderer {
     const topExt = topS / 2 + 3.3;                         // + fingers row + bar numbers
     const botExt = -botS / 2 + 2.3;                        // + note names row
     const total = topExt + botExt;
-    const space = clamp(Math.min((H - 10) / total, W / 34), 5.5, 15);
+    const space = clamp(Math.min((H - 10) / total, W / 31), 5.5, 22);
     const padTop = (H - total * space) / 2;
     const yBottom = padTop + topExt * space;
     const ks = m.key.signature.length;
