@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Politique de confidentialité — Violon</title>
+<meta name="description" content="Ce que l'application Violon fait (et ne fait pas) de vos données.">
+<meta name="theme-color" content="#1a1410">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  body{margin:0;padding:24px 16px 64px}
+  .legal{max-width:720px;margin:0 auto;line-height:1.6}
+  .legal h1{font-family:var(--serif);font-size:1.9rem;margin:.4em 0 .2em}
+  .legal h2{font-family:var(--serif);font-size:1.25rem;margin:1.6em 0 .4em;color:var(--rule)}
+  .legal a{color:var(--rule)}
+  .legal .back{display:inline-block;margin-bottom:12px}
+  .legal .note{border:1px solid var(--rule-dim);border-radius:var(--radius);padding:12px 14px;background:var(--panel)}
+  .legal li{margin:.35em 0}
+  .legal footer{margin-top:2.5em;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main class="legal">
+<a class="back" href="../index.html#accueil">← Retour à l'application</a>
+<h1>Politique de confidentialité</h1>
+<p class="note">Version du [date de publication]. Éditeur : [Nom de l'éditeur], [adresse], [adresse e-mail de contact].</p>
+
+<h2>En bref</h2>
+<ul>
+<li>Le son de votre violon est analysé <strong>dans votre navigateur</strong>. Il n'est ni enregistré, ni envoyé sur Internet.</li>
+<li>Pas de compte, pas de cookie, pas de traceur, pas de publicité, pas d'outil d'analyse d'audience.</li>
+<li>Votre progression et vos réglages restent <strong>sur votre appareil</strong>.</li>
+</ul>
+
+<h2>Microphone</h2>
+<p>L'accordeur et les exercices demandent l'accès au microphone. Le signal est traité en temps réel par votre navigateur pour estimer la hauteur des notes. Aucun enregistrement n'est conservé et aucune donnée audio ne quitte votre appareil. Vous pouvez retirer l'autorisation à tout moment dans les réglages de votre navigateur.</p>
+
+<h2>Données conservées sur votre appareil</h2>
+<p>L'application utilise le stockage local du navigateur (<code>localStorage</code>, clé <code>violon.data</code>) pour mémoriser :</p>
+<ul>
+<li>vos réglages (diapason, sensibilité, préférences d'affichage) ;</li>
+<li>votre progression (séances d'entraînement, scores, séries de jours) ;</li>
+<li>vos morceaux favoris.</li>
+</ul>
+<p>Ces données ne contiennent aucune information permettant de vous identifier et ne sont jamais transmises à l'éditeur. Les morceaux que vous importez depuis vos fichiers sont lus localement et ne sont pas téléversés.</p>
+
+<h2>Fonctionnement hors ligne</h2>
+<p>Un service worker met en cache les fichiers de l'application et les partitions que vous ouvrez, afin qu'elle fonctionne sans connexion. Ce cache est stocké dans votre navigateur.</p>
+
+<h2>Liens externes</h2>
+<p>Certains liens (sources de partitions, code source) ouvrent des sites tiers qui appliquent leur propre politique de confidentialité.</p>
+
+<h2>Supprimer vos données</h2>
+<ul>
+<li>Dans l'application : Réglages, « Exporter » pour sauvegarder, puis « Tout effacer ».</li>
+<li>Ou dans votre navigateur : supprimez les données du site (stockage local et cache).</li>
+</ul>
+
+<h2>Vos droits</h2>
+<p>Aucune donnée personnelle n'étant collectée par l'éditeur, il n'y a rien à lui demander d'accéder, de rectifier ou de supprimer. Pour toute question : [adresse e-mail de contact]. Vous pouvez aussi saisir l'autorité de protection des données de votre pays (en France : la CNIL).</p>
+<p class="note">Si un service payant, un compte ou un outil de mesure d'audience est ajouté plus tard, cette politique devra être mise à jour avant sa mise en service.</p>
+
+<footer>
+<a href="confidentialite.html">Confidentialité</a> · <a href="conditions.html">Conditions d'utilisation</a> · <a href="credits.html">Crédits et licences</a>
+</footer>
+</main>
+</body>
+</html>
