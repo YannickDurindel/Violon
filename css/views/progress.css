@@ -1,4 +1,12 @@
 /* ---- progress ---- */
+.recent-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.recent-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 4px; border-top: 1px solid var(--rule-faint); }
+.recent-list li:first-child { border-top: 0; }
+.recent-list .meta { min-width: 0; }
+.recent-list .meta b { display: block; font-size: .92rem; font-weight: 500; }
+.recent-list .meta small { color: var(--muted); font-size: .76rem; }
+.recent-list .acc { font-variant-numeric: tabular-nums; color: var(--rule); font-weight: 600; }
+.empty .btn { text-decoration: none; }
 .week { display: flex; align-items: flex-end; gap: 8px; height: 110px; margin: 10px 0 4px; }
 .week .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
 .week .bar { width: 100%; min-height: 3px; background: var(--rule); border-radius: 5px 5px 2px 2px; opacity: .9; }

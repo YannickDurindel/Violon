@@ -1,1062 +1,152 @@
 [
-{
-"id": "a-star-is-born-shallow-accompagnement",
-"title": "A Star Is Born – Shallow (accompagnement)",
-"file": "a-star-is-born-Shallow-guitar-acc.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "a-thousand-years",
-"title": "A Thousand Years",
-"file": "A-thousand-years.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "accolay-concerto-n1-en-la-mineur",
-"title": "Accolay – Concerto n°1 en la mineur",
-"file": "vsm-accolay-violin-concerto-1-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "across-the-stars",
-"title": "Across the Stars",
-"file": "Across-the-stars-.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "all-of-me",
-"title": "All of Me",
-"file": "All-of-me.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "aria-bach",
-"title": "Aria (Bach)",
-"file": "Aria-de-Bach-.pdf",
-"category": "Classique",
-"license": "restricted"
-},
-{
-"id": "ave-maria",
-"title": "Ave Maria",
-"file": "Ave-Maria.pdf",
-"category": "Classique",
-"license": "restricted"
-},
-{
-"id": "bach-air-sur-la-corde-de-sol-violon-piano",
-"title": "Bach – Air sur la corde de sol (violon + piano)",
-"file": "vsm-bach-air-for-the-g-string-score.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "bach-concerto-en-la-mineur-bwv-1041-partie-soliste",
-"title": "Bach – Concerto en la mineur BWV 1041 (partie soliste)",
-"file": "Bach-Concerto-A-minor-BWV1041.pdf",
-"category": "Classique",
-"license": "cc"
-},
-{
-"id": "bach-concerto-en-mi-majeur-bwv-1042",
-"title": "Bach – Concerto en mi majeur BWV 1042",
-"file": "vsm-bach-violin-concerto-bwv-1042-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "bach-concerto-pour-deux-violons-bwv-1043-violon-1",
-"title": "Bach – Concerto pour deux violons BWV 1043 (violon 1)",
-"file": "vsm-bach-double-concerto-violin-1.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "bach-concerto-pour-deux-violons-bwv-1043-violon-2",
-"title": "Bach – Concerto pour deux violons BWV 1043 (violon 2)",
-"file": "vsm-bach-double-concerto-violin-2.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "bach-gavotte-en-rondeau-partita-n3-violon-seul",
-"title": "Bach – Gavotte en rondeau (Partita n°3, violon seul)",
-"file": "vsm-bach-gavotte-en-rondeau.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "bach-gavotte-en-sol-mineur",
-"title": "Bach – Gavotte en sol mineur",
-"file": "vsm-bach-gavotte-in-g-minor-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "bach-menuet-en-sol-majeur",
-"title": "Bach – Menuet en sol majeur",
-"file": "vsm-bach-menuet-in-g-major-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "bach-menuet-en-sol-mineur",
-"title": "Bach – Menuet en sol mineur",
-"file": "vsm-bach-menuet-in-g-minor-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "bach-musette-en-re-majeur",
-"title": "Bach – Musette en ré majeur",
-"file": "vsm-bach-musette-in-d-major-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "bach-partita-n2-bwv-1004-chaconne",
-"title": "Bach – Partita n°2 BWV 1004 (Chaconne)",
-"file": "Bach-Partita-2-BWV1004.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "beethoven-concerto-en-re-majeur-op-61",
-"title": "Beethoven – Concerto en ré majeur op. 61",
-"file": "vsm-beethoven-violin-concerto-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "beethoven-menuet-du-septuor-op-20-violon-piano",
-"title": "Beethoven – Menuet du Septuor op. 20 (violon + piano)",
-"file": "vsm-beethoven-minuet-score.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "beethoven-romance-n1-en-sol-majeur-op-40",
-"title": "Beethoven – Romance n°1 en sol majeur op. 40",
-"file": "vsm-beethoven-romance-1-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "beethoven-romance-n2-en-fa-majeur-op-50",
-"title": "Beethoven – Romance n°2 en fa majeur op. 50",
-"file": "vsm-beethoven-romance-2-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "beethoven-sonate-a-kreutzer-op-47",
-"title": "Beethoven – Sonate à Kreutzer op. 47",
-"file": "vsm-beethoven-violin-sonata-9-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "blackbird",
-"title": "Blackbird",
-"file": "Blackbird-jouerduviolon.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "bolero-facile",
-"title": "Boléro (facile)",
-"file": "Bolero Facile.pdf",
-"category": "Classique",
-"license": "restricted",
-"easy": true
-},
-{
-"id": "bolero-ravel",
-"title": "Boléro (Ravel)",
-"file": "Ravel - Bolero.pdf",
-"category": "Classique",
-"license": "restricted"
-},
-{
-"id": "braga-serenade-de-l-ange-violon-piano",
-"title": "Braga – Sérénade de l'ange (violon + piano)",
-"file": "vsm-braga-angels-serenade-score.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "brahms-concerto-en-re-majeur-op-77",
-"title": "Brahms – Concerto en ré majeur op. 77",
-"file": "vsm-brahms-violin-concerto-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "brahms-danse-hongroise-n5",
-"title": "Brahms – Danse hongroise n°5",
-"file": "brahms-hungarian-dance-5-2-violin.pdf",
-"category": "Classique",
-"license": "restricted"
-},
-{
-"id": "bruch-concerto-n1-en-sol-mineur",
-"title": "Bruch – Concerto n°1 en sol mineur",
-"file": "vsm-bruch-violin-concerto-1-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "can-t-help-falling-in-love",
-"title": "Can't Help Falling in Love",
-"file": "cant-help-falling-in-love-.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "canon-pachelbel",
-"title": "Canon (Pachelbel)",
-"file": "Canon.pachelbel.pdf",
-"category": "Classique",
-"license": "restricted",
-"song": "canon-pachelbel"
-},
-{
-"id": "carnaval-des-animaux-violon-1",
-"title": "Carnaval des animaux – Violon 1",
-"file": "CarnavalAnimaux.Violin1.pdf",
-"category": "Classique",
-"license": "restricted"
-},
-{
-"id": "carnaval-des-animaux-violon-2",
-"title": "Carnaval des animaux – Violon 2",
-"file": "CarnavalAnimaux.Violin2.pdf",
-"category": "Classique",
-"license": "restricted"
-},
-{
-"id": "carol-of-the-bells",
-"title": "Carol of the Bells",
-"file": "Carol-of-the-bells.pdf",
-"category": "Noël",
-"license": "restricted"
-},
-{
-"id": "chandelier",
-"title": "Chandelier",
-"file": "Chandelier.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "christophe-colomb",
-"title": "Christophe Colomb",
-"file": "Christophe-Colom.pdf",
-"category": "Folk",
-"license": "restricted"
-},
-{
-"id": "clair-de-lune-violon-i-quatuor",
-"title": "Clair de lune – Violon I (quatuor)",
-"file": "IMSLP965645-PMLP2397-Clair_de_lune_string_quartet-Violin_I.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "comptine-d-un-autre-ete",
-"title": "Comptine d'un autre été",
-"file": "comptine-dun-autre-ete-originale.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "corelli-la-folia",
-"title": "Corelli – La Folia",
-"file": "vsm-corelli-la-folia-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "corpse-bride",
-"title": "Corpse Bride",
-"file": "corpsebride.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "crystallize",
-"title": "Crystallize",
-"file": "crystallize.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "crystallize-facile",
-"title": "Crystallize (facile)",
-"file": "crystallize-easy.pdf",
-"category": "Pop & films",
-"license": "restricted",
-"easy": true
-},
-{
-"id": "da-vinci-code-spiccato",
-"title": "Da Vinci Code – spiccato",
-"file": "Davincicode-spiccato.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "da-vinci-code-violon-1",
-"title": "Da Vinci Code – Violon 1",
-"file": "Dacinvicodeviolin1.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "da-vinci-code-violon-2",
-"title": "Da Vinci Code – Violon 2",
-"file": "Davincicodeviolin2.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "danse-de-la-fee-dragee-piano",
-"title": "Danse de la Fée Dragée (piano)",
-"file": "Dance_of_the_Sugar_Plum_Fairy_Piano.pdf",
-"category": "Classique",
-"license": "restricted"
-},
-{
-"id": "don-t-stop-me-now",
-"title": "Don't Stop Me Now",
-"file": "Dont-stop-me-now.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "douce-nuit",
-"title": "Douce nuit",
-"file": "douce-nuit-2.pdf",
-"category": "Noël",
-"license": "restricted"
-},
-{
-"id": "drigo-valse-bluette-violon-piano",
-"title": "Drigo – Valse Bluette (violon + piano)",
-"file": "vsm-drigo-valse-bluette-score.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "e-t",
-"title": "E.T.",
-"file": "E.T.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "eccles-sonate-en-sol-mineur",
-"title": "Eccles – Sonate en sol mineur",
-"file": "Eccles-Sonata-g-minor.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "elgar-salut-d-amour-violon-piano",
-"title": "Elgar – Salut d'amour (violon + piano)",
-"file": "vsm-elgar-salut-damour-score.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "game-of-thrones",
-"title": "Game of Thrones",
-"file": "Game-of-thrones-Violon.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "gladiator",
-"title": "Gladiator",
-"file": "Gladiator.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "godfather",
-"title": "Godfather",
-"file": "Godfather.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "gossec-gavotte-violon-piano",
-"title": "Gossec – Gavotte (violon + piano)",
-"file": "vsm-gossec-gavotte-score.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "haendel-largo-xerxes-violon-piano",
-"title": "Haendel – Largo (Xerxès) (violon + piano)",
-"file": "vsm-handel-largo-score.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "hallelujah",
-"title": "Hallelujah",
-"file": "Hallelujah.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "harry-potter-hedwig-s-theme-doigtes",
-"title": "Harry Potter – Hedwig's Theme (doigtés)",
-"file": "Harry-Potter-Hedwigs-Theme.mus_.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "harry-potter-hedwig-s-theme-solo-complet",
-"title": "Harry Potter – Hedwig's Theme (solo complet)",
-"file": "Harry Potter Hedwig_s Theme (solo)all parts.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "haydn-serenade-violon-piano",
-"title": "Haydn – Sérénade (violon + piano)",
-"file": "vsm-haydn-serenade-score.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "he-s-a-pirate",
-"title": "He's a Pirate",
-"file": "Hes-a-Pirate-Violin-1.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "inception-loop",
-"title": "Inception (loop)",
-"file": "Inception-loop-pdf.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "james-bond",
-"title": "James Bond",
-"file": "James-Bond-originale.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "je-t-emmene-au-vent",
-"title": "Je t'emmène au vent",
-"file": "Jtemmene-au-vent.pdf",
-"category": "Folk",
-"license": "restricted"
-},
-{
-"id": "jingle-bell-rock",
-"title": "Jingle Bell Rock",
-"file": "Jinglebellrock.pdf",
-"category": "Noël",
-"license": "restricted"
-},
-{
-"id": "jingle-bells",
-"title": "Jingle Bells",
-"file": "Jinglebells-2.pdf",
-"category": "Noël",
-"license": "restricted"
-},
-{
-"id": "jurassic-world",
-"title": "Jurassic World",
-"file": "Jurrasic_world.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "kreisler-caprice-viennois",
-"title": "Kreisler – Caprice viennois",
-"file": "vsm-kreisler-caprice-viennois-op-2-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "kreisler-la-gitana",
-"title": "Kreisler – La Gitana",
-"file": "vsm-kreisler-la-gitana-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "kreisler-liebesfreud",
-"title": "Kreisler – Liebesfreud",
-"file": "vsm-kreisler-liebesfreud-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "kreisler-prelude-et-allegro-a-la-maniere-de-pugnani",
-"title": "Kreisler – Prélude et Allegro (à la manière de Pugnani)",
-"file": "vsm-kreisler-praeludium-and-allegro-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "kreutzer-42-etudes-violon-seul",
-"title": "Kreutzer – 42 Études (violon seul)",
-"file": "vsm-kreutzer-42-studies-or-caprices.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "l-oiseau-sebastien",
-"title": "L'oiseau (Sébastien)",
-"file": "oiseausebastien.pdf",
-"category": "Folk",
-"license": "restricted"
-},
-{
-"id": "la-casa-de-papel",
-"title": "La Casa de Papel",
-"file": "La-casa-de-Papel-jouer-du-violon.com_.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "la-la-land",
-"title": "La La Land",
-"file": "La-La-Land-jouer-du-violon.com_.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "la-valse-d-amelie",
-"title": "La valse d'Amélie",
-"file": "la-valse-damelie-jouer-du-violon.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "la-vie-en-rose",
-"title": "La vie en rose",
-"file": "La-vie-en-rose.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "la-vie-en-rose-2025",
-"title": "La vie en rose (2025)",
-"file": "La-vie-en-rose-2025.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "le-cygne-saint-saens",
-"title": "Le Cygne (Saint-Saëns)",
-"file": "Swan.mus - The-Swan.pdf",
-"category": "Classique",
-"license": "restricted"
-},
-{
-"id": "le-dernier-des-mohicans",
-"title": "Le Dernier des Mohicans",
-"file": "Thelastofthemohicans.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "le-lac-des-cygnes",
-"title": "Le Lac des cygnes",
-"file": "lac-des-cygnes-Violon.pdf",
-"category": "Classique",
-"license": "restricted"
-},
-{
-"id": "le-seigneur-des-anneaux",
-"title": "Le Seigneur des anneaux",
-"file": "The-Lord-of-the-Rings-Violons.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "lift-me-up",
-"title": "Lift Me Up",
-"file": "Liftmeup.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "lift-me-up-facile",
-"title": "Lift Me Up (facile)",
-"file": "Liftmeup-easy.pdf",
-"category": "Pop & films",
-"license": "restricted",
-"easy": true
-},
-{
-"id": "love-yourself",
-"title": "Love Yourself",
-"file": "Love-Yourself.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "martini-gavotte",
-"title": "Martini – Gavotte",
-"file": "Martini-Gavotte.pdf",
-"category": "Classique",
-"license": "cc",
-"song": "martini-gavotte"
-},
-{
-"id": "mascagni-intermezzo-cavalleria-rusticana-violon-piano",
-"title": "Mascagni – Intermezzo (Cavalleria rusticana) (violon + piano)",
-"file": "vsm-mascagni-intermezzo-score.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "massenet-meditation-de-thais",
-"title": "Massenet – Méditation de Thaïs",
-"file": "vsm-massenet-meditation-from-thais-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "mendelssohn-concerto-en-mi-mineur-op-64",
-"title": "Mendelssohn – Concerto en mi mineur op. 64",
-"file": "vsm-mendelssohn-violin-concerto-op-64-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "minuit-chretiens",
-"title": "Minuit, chrétiens",
-"file": "Minuit-Chretiens.pdf",
-"category": "Noël",
-"license": "restricted"
-},
-{
-"id": "minuit-chretiens-facile",
-"title": "Minuit, chrétiens (facile)",
-"file": "Minuit_Chretienseasy.pdf",
-"category": "Noël",
-"license": "restricted",
-"easy": true
-},
-{
-"id": "misirlou",
-"title": "Misirlou",
-"file": "Misirlou.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "mission-impossible",
-"title": "Mission: Impossible",
-"file": "Mission-impossible.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "monti-csardas",
-"title": "Monti – Csárdás",
-"file": "monti-czardas-violin.pdf",
-"category": "Classique",
-"license": "restricted"
-},
-{
-"id": "mozart-concerto-n3-en-sol-majeur-k-216",
-"title": "Mozart – Concerto n°3 en sol majeur K. 216",
-"file": "vsm-mozart-violin-concerto-3-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "mozart-concerto-n5-en-la-majeur-k-219",
-"title": "Mozart – Concerto n°5 en la majeur K. 219",
-"file": "vsm-mozart-violin-concerto-5-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "mozart-menuet-divertimento-k-334-violon-piano",
-"title": "Mozart – Menuet (Divertimento K. 334) (violon + piano)",
-"file": "vsm-mozart-minuet-score.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "mutter-rammstein",
-"title": "Mutter (Rammstein)",
-"file": "Mutter.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "no-time-to-die",
-"title": "No Time to Die",
-"file": "No-time-to-die.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "ode-to-joy-violon-2",
-"title": "Ode to Joy (Violon 2)",
-"file": "Ode-To-Joy-Violin-2.pdf",
-"category": "Classique",
-"license": "restricted",
-"song": "ode-a-la-joie"
-},
-{
-"id": "paganini-caprice-n24",
-"title": "Paganini – Caprice n°24",
-"file": "Paganini-Caprice-24.pdf",
-"category": "Classique",
-"license": "cc"
-},
-{
-"id": "paganini-la-campanella",
-"title": "Paganini – La Campanella",
-"file": "vsm-paganini-la-campanella-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "paganini-perpetuum-mobile-violon-seul",
-"title": "Paganini – Perpetuum mobile (violon seul)",
-"file": "vsm-paganini-perpetuum-mobile.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "pavane",
-"title": "Pavane",
-"file": "Pavane.pdf",
-"category": "Classique",
-"license": "restricted"
-},
-{
-"id": "perfect",
-"title": "Perfect",
-"file": "Perfect.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "petit-papa-noel",
-"title": "Petit Papa Noël",
-"file": "petit-papa-noel-2.pdf",
-"category": "Noël",
-"license": "restricted"
-},
-{
-"id": "pirates-des-caraibes",
-"title": "Pirates des Caraïbes",
-"file": "Pirates-des-caraibes.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "princess-mononoke",
-"title": "Princess Mononoke",
-"file": "Princess-Mononoke.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "princess-mononoke-theme-principal",
-"title": "Princess Mononoke (thème principal)",
-"file": "Princessmononokemain.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "red-apple-rag-violon-traditionnel",
-"title": "Red Apple Rag (violon traditionnel)",
-"file": "Red-Apple-Rag.pdf",
-"category": "Folk",
-"license": "public",
-"song": "red-apple-rag"
-},
-{
-"id": "rieding-concertino-en-style-hongrois-op-21-violon-piano",
-"title": "Rieding – Concertino en style hongrois op. 21 (violon + piano)",
-"file": "vsm-rieding-concertino-op-21-score.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "rieding-concerto-n2-en-si-mineur-op-35",
-"title": "Rieding – Concerto n°2 en si mineur op. 35",
-"file": "vsm-rieding-concerto-2-op-35-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "romeo-et-juliette",
-"title": "Roméo et Juliette",
-"file": "Romeo-and-Juliet.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "russian-dance-violon-i",
-"title": "Russian Dance – Violon I",
-"file": "IMSLP404769-PMLP03607-Russian_Dance_-_Violin_I.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "saint-saens-introduction-et-rondo-capriccioso",
-"title": "Saint-Saëns – Introduction et Rondo capriccioso",
-"file": "vsm-saint-saens-introduction-and-rondo-capriccioso-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "sally-s-song",
-"title": "Sally's Song",
-"file": "Sallys_song.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "sarasate-zigeunerweisen-op-20",
-"title": "Sarasate – Zigeunerweisen op. 20",
-"file": "vsm-sarasate-gypsy-airs-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "schubert-serenade-standchen-violon-piano",
-"title": "Schubert – Sérénade (Ständchen) (violon + piano)",
-"file": "vsm-schubert-serenade-score.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "schumann-traumerei-violon-piano",
-"title": "Schumann – Träumerei (violon + piano)",
-"file": "vsm-schumann-traumerei-score.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "seitz-concerto-d-eleve-n2-en-sol-majeur",
-"title": "Seitz – Concerto d'élève n°2 en sol majeur",
-"file": "vsm-seitz-violin-concerto-2-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "seitz-concerto-d-eleve-n3-en-sol-mineur",
-"title": "Seitz – Concerto d'élève n°3 en sol mineur",
-"file": "vsm-seitz-violin-concerto-3-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "serenade-schubert",
-"title": "Sérénade (Schubert)",
-"file": "Serenade-Schubert.pdf",
-"category": "Classique",
-"license": "restricted"
-},
-{
-"id": "shallow",
-"title": "Shallow",
-"file": "Shallow.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "skyfall",
-"title": "Skyfall",
-"file": "Skyfall-violon.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "soldier-s-joy-violon-traditionnel",
-"title": "Soldier's Joy (violon traditionnel)",
-"file": "Soldiers-Joy.pdf",
-"category": "Folk",
-"license": "public",
-"song": "soldiers-joy"
-},
-{
-"id": "somewhere-over-the-rainbow",
-"title": "Somewhere Over the Rainbow",
-"file": "Somewhere-over-the-rainbow-.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "star-wars-force-theme",
-"title": "Star Wars – Force Theme",
-"file": "Star-Wars-The-Force-Theme.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "tartini-sonate-le-trille-du-diable",
-"title": "Tartini – Sonate Le Trille du diable",
-"file": "vsm-tartini-devils-trill-sonata-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "tchaikovski-concerto-en-re-majeur",
-"title": "Tchaïkovski – Concerto en ré majeur",
-"file": "vsm-tchaikovsky-violin-concerto-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "terminator",
-"title": "Terminator",
-"file": "Terminator.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "the-ecstasy-of-gold",
-"title": "The Ecstasy of Gold",
-"file": "The-ecstasy-of-Gold.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "the-lannisters",
-"title": "The Lannisters",
-"file": "The-Lannisters.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "the-sound-of-silence",
-"title": "The Sound of Silence",
-"file": "The_sound_of_silence.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "the-sound-of-silence-facile",
-"title": "The Sound of Silence (facile)",
-"file": "The_sound_of_silence-easy.pdf",
-"category": "Pop & films",
-"license": "restricted",
-"easy": true
-},
-{
-"id": "thinking-out-loud",
-"title": "Thinking Out Loud",
-"file": "Thinking-out-loud.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "titanic",
-"title": "Titanic",
-"file": "Titanic.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "titanium",
-"title": "Titanium",
-"file": "Titanium-jouer-du-violon.com_.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "viva-la-vida",
-"title": "Viva la Vida",
-"file": "Viva-la-vida.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "vivaldi-les-quatre-saisons-l-automne",
-"title": "Vivaldi – Les Quatre Saisons : L'Automne",
-"file": "vsm-vivaldi-the-four-seasons-autumn.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "vivaldi-les-quatre-saisons-l-ete",
-"title": "Vivaldi – Les Quatre Saisons : L'Été",
-"file": "vsm-vivaldi-the-four-seasons-summer.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "vivaldi-les-quatre-saisons-l-hiver",
-"title": "Vivaldi – Les Quatre Saisons : L'Hiver",
-"file": "vsm-vivaldi-the-four-seasons-winter.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "vivaldi-les-quatre-saisons-le-printemps",
-"title": "Vivaldi – Les Quatre Saisons : Le Printemps",
-"file": "vsm-vivaldi-the-four-seasons-spring.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "wake-me-up",
-"title": "Wake Me Up",
-"file": "wake-me-up-p.pdf",
-"category": "Pop & films",
-"license": "restricted"
-},
-{
-"id": "waltz-no-2-chostakovitch",
-"title": "Waltz No. 2 (Chostakovitch)",
-"file": "Waltz+No.+2+Free+Violin+Sheet+Music.pdf",
-"category": "Classique",
-"license": "restricted"
-},
-{
-"id": "waltz-no-2-chostakovitch-version-2",
-"title": "Waltz No. 2 (Chostakovitch, version 2)",
-"file": "Waltz_2.pdf",
-"category": "Classique",
-"license": "restricted"
-},
-{
-"id": "white-christmas",
-"title": "White Christmas",
-"file": "White-Christmas-Partition-complete.pdf",
-"category": "Noël",
-"license": "restricted"
-},
-{
-"id": "wieniawski-legende-op-17",
-"title": "Wieniawski – Légende op. 17",
-"file": "vsm-wieniawski-legende-violin.pdf",
-"category": "Classique",
-"license": "public"
-},
-{
-"id": "zombie",
-"title": "Zombie",
-"file": "Zombie.pdf",
-"category": "Pop & films",
-"license": "restricted"
-}
+{"id": "a-star-is-born-shallow-accompagnement", "title": "A Star Is Born – Shallow (accompagnement)", "composer": "Lady Gaga / Mark Ronson / Anthony Rossomando / Andrew Wyatt", "file": "a-star-is-born-Shallow-guitar-acc.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "a-thousand-years", "title": "A Thousand Years", "composer": "Christina Perri / David Hodges", "file": "A-thousand-years.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "accolay-concerto-n1-en-la-mineur", "title": "Accolay – Concerto n°1 en la mineur", "composer": "Jean-Baptiste Accolay", "died": 1900, "file": "vsm-accolay-violin-concerto-1-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Accolay, mort en 1900) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "across-the-stars", "title": "Across the Stars", "composer": "John Williams", "file": "Across-the-stars-.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "all-of-me", "title": "All of Me", "composer": "John Legend / Toby Gad", "file": "All-of-me.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "aria-bach", "title": "Aria (Bach)", "composer": "Johann Sebastian Bach", "died": 1750, "file": "Aria-de-Bach-.pdf", "category": "Classique", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Œuvre d'origine du domaine public (Bach), mais arrangement de Marie Leloup (jouer-du-violon.com) protégé : droits réservés."},
+{"id": "ave-maria", "title": "Ave Maria", "composer": "Franz Schubert", "died": 1828, "file": "Ave-Maria.pdf", "category": "Classique", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Œuvre d'origine du domaine public (Schubert), mais arrangement de Marie Leloup (jouer-du-violon.com) protégé : droits réservés."},
+{"id": "bach-air-sur-la-corde-de-sol-violon-piano", "title": "Bach – Air sur la corde de sol (violon + piano)", "composer": "Johann Sebastian Bach", "died": 1750, "file": "vsm-bach-air-for-the-g-string-score.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Bach, mort en 1750) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "bach-concerto-en-la-mineur-bwv-1041-partie-soliste", "title": "Bach – Concerto en la mineur BWV 1041 (partie soliste)", "composer": "Johann Sebastian Bach", "died": 1750, "file": "Bach-Concerto-A-minor-BWV1041.pdf", "category": "Classique", "source": "Mutopia Project", "rights": "cc-by-sa", "license": "cc", "licenseNote": "Composition du domaine public ; édition Mutopia © 2015 Federico Bruni et Javier Ruiz-Alma, licence CC BY-SA 4.0 (attribution et partage dans les mêmes conditions)."},
+{"id": "bach-concerto-en-mi-majeur-bwv-1042", "title": "Bach – Concerto en mi majeur BWV 1042", "composer": "Johann Sebastian Bach", "died": 1750, "file": "vsm-bach-violin-concerto-bwv-1042-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Bach, mort en 1750) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "bach-concerto-pour-deux-violons-bwv-1043-violon-1", "title": "Bach – Concerto pour deux violons BWV 1043 (violon 1)", "composer": "Johann Sebastian Bach", "died": 1750, "file": "vsm-bach-double-concerto-violin-1.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Bach, mort en 1750) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "bach-concerto-pour-deux-violons-bwv-1043-violon-2", "title": "Bach – Concerto pour deux violons BWV 1043 (violon 2)", "composer": "Johann Sebastian Bach", "died": 1750, "file": "vsm-bach-double-concerto-violin-2.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Bach, mort en 1750) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "bach-gavotte-en-rondeau-partita-n3-violon-seul", "title": "Bach – Gavotte en rondeau (Partita n°3, violon seul)", "composer": "Johann Sebastian Bach", "died": 1750, "file": "vsm-bach-gavotte-en-rondeau.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Bach, mort en 1750) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "bach-gavotte-en-sol-mineur", "title": "Bach – Gavotte en sol mineur", "composer": "Johann Sebastian Bach", "died": 1750, "file": "vsm-bach-gavotte-in-g-minor-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Bach, mort en 1750) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "bach-menuet-en-sol-majeur", "title": "Bach – Menuet en sol majeur", "composer": "Johann Sebastian Bach", "died": 1750, "file": "vsm-bach-menuet-in-g-major-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Bach, mort en 1750) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "bach-menuet-en-sol-mineur", "title": "Bach – Menuet en sol mineur", "composer": "Johann Sebastian Bach", "died": 1750, "file": "vsm-bach-menuet-in-g-minor-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Bach, mort en 1750) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "bach-musette-en-re-majeur", "title": "Bach – Musette en ré majeur", "composer": "Johann Sebastian Bach", "died": 1750, "file": "vsm-bach-musette-in-d-major-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Bach, mort en 1750) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "bach-partita-n2-bwv-1004-chaconne", "title": "Bach – Partita n°2 BWV 1004 (Chaconne)", "composer": "Johann Sebastian Bach", "died": 1750, "file": "Bach-Partita-2-BWV1004.pdf", "category": "Classique", "source": "Scan d'édition ancienne (source non indiquée)", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Bach, mort en 1750) ; scan sans mention de source : origine de l'édition à confirmer avant diffusion commerciale."},
+{"id": "beethoven-concerto-en-re-majeur-op-61", "title": "Beethoven – Concerto en ré majeur op. 61", "composer": "Ludwig van Beethoven", "died": 1827, "file": "vsm-beethoven-violin-concerto-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Beethoven, mort en 1827) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "beethoven-menuet-du-septuor-op-20-violon-piano", "title": "Beethoven – Menuet du Septuor op. 20 (violon + piano)", "composer": "Ludwig van Beethoven", "died": 1827, "file": "vsm-beethoven-minuet-score.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Beethoven, mort en 1827) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "beethoven-romance-n1-en-sol-majeur-op-40", "title": "Beethoven – Romance n°1 en sol majeur op. 40", "composer": "Ludwig van Beethoven", "died": 1827, "file": "vsm-beethoven-romance-1-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Beethoven, mort en 1827) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "beethoven-romance-n2-en-fa-majeur-op-50", "title": "Beethoven – Romance n°2 en fa majeur op. 50", "composer": "Ludwig van Beethoven", "died": 1827, "file": "vsm-beethoven-romance-2-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Beethoven, mort en 1827) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "beethoven-sonate-a-kreutzer-op-47", "title": "Beethoven – Sonate à Kreutzer op. 47", "composer": "Ludwig van Beethoven", "died": 1827, "file": "vsm-beethoven-violin-sonata-9-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Beethoven, mort en 1827) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "blackbird", "title": "Blackbird", "composer": "Paul McCartney / John Lennon", "file": "Blackbird-jouerduviolon.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "bolero-facile", "title": "Boléro (facile)", "composer": "Maurice Ravel", "died": 1937, "file": "Bolero Facile.pdf", "category": "Classique", "easy": true, "source": "Arrangement Maylis Messagier", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Maylis Messagier, droits réservés ; Ravel (mort en 1937) reste protégé aux États-Unis."},
+{"id": "bolero-ravel", "title": "Boléro (Ravel)", "composer": "Maurice Ravel", "died": 1937, "file": "Ravel - Bolero.pdf", "category": "Classique", "source": "Arrangement Maylis Messagier", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Maylis Messagier, droits réservés."},
+{"id": "braga-serenade-de-l-ange-violon-piano", "title": "Braga – Sérénade de l'ange (violon + piano)", "composer": "Gaetano Braga", "died": 1907, "file": "vsm-braga-angels-serenade-score.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Braga, mort en 1907) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "brahms-concerto-en-re-majeur-op-77", "title": "Brahms – Concerto en ré majeur op. 77", "composer": "Johannes Brahms", "died": 1897, "file": "vsm-brahms-violin-concerto-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Brahms, mort en 1897) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "brahms-danse-hongroise-n5", "title": "Brahms – Danse hongroise n°5", "composer": "Johannes Brahms", "died": 1897, "file": "brahms-hungarian-dance-5-2-violin.pdf", "category": "Classique", "source": "Scan (source non indiquée)", "rights": "unknown", "license": "restricted", "licenseNote": "Brahms est dans le domaine public mais l'édition n'indique aucune source ni licence : à vérifier."},
+{"id": "bruch-concerto-n1-en-sol-mineur", "title": "Bruch – Concerto n°1 en sol mineur", "composer": "Max Bruch", "died": 1920, "file": "vsm-bruch-violin-concerto-1-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Bruch, mort en 1920) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "can-t-help-falling-in-love", "title": "Can't Help Falling in Love", "composer": "Hugo Peretti / Luigi Creatore / George Weiss", "file": "cant-help-falling-in-love-.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "canon-pachelbel", "title": "Canon (Pachelbel)", "composer": "Johann Pachelbel", "died": 1706, "file": "Canon.pachelbel.pdf", "category": "Classique", "song": "canon-pachelbel", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Œuvre du domaine public, mais l'arrangement de Marie Leloup reste protégé (la version MIDI jouable est sous CC BY-SA, voir les crédits)."},
+{"id": "carnaval-des-animaux-violon-1", "title": "Carnaval des animaux – Violon 1", "composer": "Camille Saint-Saëns", "died": 1921, "file": "CarnavalAnimaux.Violin1.pdf", "category": "Classique", "source": "Scan (source non indiquée)", "rights": "unknown", "license": "restricted", "licenseNote": "Saint-Saëns (mort en 1921) est dans le domaine public ; scan sans source ni licence : à vérifier."},
+{"id": "carnaval-des-animaux-violon-2", "title": "Carnaval des animaux – Violon 2", "composer": "Camille Saint-Saëns", "died": 1921, "file": "CarnavalAnimaux.Violin2.pdf", "category": "Classique", "source": "Scan (source non indiquée)", "rights": "unknown", "license": "restricted", "licenseNote": "Saint-Saëns (mort en 1921) est dans le domaine public ; scan sans source ni licence : à vérifier."},
+{"id": "carol-of-the-bells", "title": "Carol of the Bells", "composer": "Mykola Leontovych", "died": 1921, "file": "Carol-of-the-bells.pdf", "category": "Noël", "source": "Partition Newzik (source non indiquée)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement non crédité d'une œuvre dont l'harmonisation usuelle (Wilhousky, 1936) est protégée : droits réservés par prudence."},
+{"id": "chandelier", "title": "Chandelier", "composer": "Sia / Jesse Shatkin", "file": "Chandelier.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "christophe-colomb", "title": "Christophe Colomb", "composer": "", "file": "Christophe-Colom.pdf", "category": "Folk", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "clair-de-lune-violon-i-quatuor", "title": "Clair de lune – Violon I (quatuor)", "composer": "Claude Debussy", "died": 1918, "file": "IMSLP965645-PMLP2397-Clair_de_lune_string_quartet-Violin_I.pdf", "category": "Classique", "source": "IMSLP", "rights": "unknown", "license": "restricted", "licenseNote": "Debussy (mort en 1918) est dans le domaine public, mais l'arrangement pour quatuor n'indique ni arrangeur ni licence : à vérifier sur IMSLP."},
+{"id": "comptine-d-un-autre-ete", "title": "Comptine d'un autre été", "composer": "Yann Tiersen", "file": "comptine-dun-autre-ete-originale.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "corelli-la-folia", "title": "Corelli – La Folia", "composer": "Arcangelo Corelli", "died": 1713, "file": "vsm-corelli-la-folia-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Corelli, mort en 1713) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "corpse-bride", "title": "Corpse Bride", "composer": "Danny Elfman", "file": "corpsebride.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "crystallize", "title": "Crystallize", "composer": "Lindsey Stirling", "file": "crystallize.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "crystallize-facile", "title": "Crystallize (facile)", "composer": "Lindsey Stirling", "file": "crystallize-easy.pdf", "category": "Pop & films", "easy": true, "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "da-vinci-code-spiccato", "title": "Da Vinci Code – spiccato", "composer": "Hans Zimmer", "file": "Davincicode-spiccato.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "da-vinci-code-violon-1", "title": "Da Vinci Code – Violon 1", "composer": "Hans Zimmer", "file": "Dacinvicodeviolin1.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "da-vinci-code-violon-2", "title": "Da Vinci Code – Violon 2", "composer": "Hans Zimmer", "file": "Davincicodeviolin2.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "danse-de-la-fee-dragee-piano", "title": "Danse de la Fée Dragée (piano)", "composer": "Piotr Ilitch Tchaïkovski", "died": 1893, "file": "Dance_of_the_Sugar_Plum_Fairy_Piano.pdf", "category": "Classique", "source": "Scan (source non indiquée)", "rights": "unknown", "license": "restricted", "licenseNote": "Tchaïkovski est dans le domaine public ; édition piano sans source ni licence : à vérifier."},
+{"id": "don-t-stop-me-now", "title": "Don't Stop Me Now", "composer": "Freddie Mercury (Queen)", "died": 1991, "file": "Dont-stop-me-now.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "douce-nuit", "title": "Douce nuit", "composer": "Franz Xaver Gruber", "died": 1863, "file": "douce-nuit-2.pdf", "category": "Noël", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Œuvre d'origine du domaine public (Gruber), mais arrangement de Marie Leloup (jouer-du-violon.com) protégé : droits réservés."},
+{"id": "drigo-valse-bluette-violon-piano", "title": "Drigo – Valse Bluette (violon + piano)", "composer": "Riccardo Drigo", "died": 1930, "file": "vsm-drigo-valse-bluette-score.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Drigo, mort en 1930) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "e-t", "title": "E.T.", "composer": "John Williams", "file": "E.T.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "eccles-sonate-en-sol-mineur", "title": "Eccles – Sonate en sol mineur", "composer": "Henry Eccles", "died": 1742, "file": "Eccles-Sonata-g-minor.pdf", "category": "Classique", "source": "Mutopia Project", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public ; édition Mutopia (Benjamin Crowell) placée dans le domaine public par le transcripteur."},
+{"id": "elgar-salut-d-amour-violon-piano", "title": "Elgar – Salut d'amour (violon + piano)", "composer": "Edward Elgar", "died": 1934, "file": "vsm-elgar-salut-damour-score.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Elgar, mort en 1934) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "game-of-thrones", "title": "Game of Thrones", "composer": "Ramin Djawadi", "file": "Game-of-thrones-Violon.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "gladiator", "title": "Gladiator", "composer": "Hans Zimmer / Lisa Gerrard", "file": "Gladiator.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "godfather", "title": "Godfather", "composer": "Nino Rota", "died": 1979, "file": "Godfather.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "gossec-gavotte-violon-piano", "title": "Gossec – Gavotte (violon + piano)", "composer": "François-Joseph Gossec", "died": 1829, "file": "vsm-gossec-gavotte-score.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Gossec, mort en 1829) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "haendel-largo-xerxes-violon-piano", "title": "Haendel – Largo (Xerxès) (violon + piano)", "composer": "Georg Friedrich Haendel", "died": 1759, "file": "vsm-handel-largo-score.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Haendel, mort en 1759) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "hallelujah", "title": "Hallelujah", "composer": "Leonard Cohen", "died": 2016, "file": "Hallelujah.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "harry-potter-hedwig-s-theme-doigtes", "title": "Harry Potter – Hedwig's Theme (doigtés)", "composer": "John Williams", "file": "Harry-Potter-Hedwigs-Theme.mus_.pdf", "category": "Pop & films", "source": "fiddlerman.com", "rights": "reserved", "license": "restricted", "licenseNote": "Transcription Fiddlerman d'un thème de John Williams : droits réservés."},
+{"id": "harry-potter-hedwig-s-theme-solo-complet", "title": "Harry Potter – Hedwig's Theme (solo complet)", "composer": "John Williams", "file": "Harry Potter Hedwig_s Theme (solo)all parts.pdf", "category": "Pop & films", "source": "Source non indiquée", "rights": "reserved", "license": "restricted", "licenseNote": "Thème de John Williams, arrangement sans source : droits réservés."},
+{"id": "haydn-serenade-violon-piano", "title": "Haydn – Sérénade (violon + piano)", "composer": "Joseph Haydn", "died": 1809, "file": "vsm-haydn-serenade-score.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Haydn, mort en 1809) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "he-s-a-pirate", "title": "He's a Pirate", "composer": "Klaus Badelt / Hans Zimmer", "file": "Hes-a-Pirate-Violin-1.pdf", "category": "Pop & films", "source": "fiddlerman.com", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement Fiddlerman d'un thème de Klaus Badelt : droits réservés."},
+{"id": "inception-loop", "title": "Inception (loop)", "composer": "Hans Zimmer", "file": "Inception-loop-pdf.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "james-bond", "title": "James Bond", "composer": "Monty Norman / John Barry", "died": 2011, "file": "James-Bond-originale.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "je-t-emmene-au-vent", "title": "Je t'emmène au vent", "composer": "Louise Attaque", "file": "Jtemmene-au-vent.pdf", "category": "Folk", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "jingle-bell-rock", "title": "Jingle Bell Rock", "composer": "Joe Beal / Jim Boothe", "file": "Jinglebellrock.pdf", "category": "Noël", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "jingle-bells", "title": "Jingle Bells", "composer": "James Lord Pierpont", "died": 1893, "file": "Jinglebells-2.pdf", "category": "Noël", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Œuvre d'origine du domaine public (Pierpont), mais arrangement de Marie Leloup (jouer-du-violon.com) protégé : droits réservés."},
+{"id": "jurassic-world", "title": "Jurassic World", "composer": "John Williams / Michael Giacchino", "file": "Jurrasic_world.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "kreisler-caprice-viennois", "title": "Kreisler – Caprice viennois", "composer": "Fritz Kreisler", "died": 1962, "file": "vsm-kreisler-caprice-viennois-op-2-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "unknown", "license": "restricted", "licenseNote": "Kreisler est mort en 1962 : ses œuvres restent protégées dans l'UE jusqu'en 2032 (domaine public aux États-Unis pour les œuvres publiées avant 1930). Retirer ou obtenir une autorisation."},
+{"id": "kreisler-la-gitana", "title": "Kreisler – La Gitana", "composer": "Fritz Kreisler", "died": 1962, "file": "vsm-kreisler-la-gitana-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "unknown", "license": "restricted", "licenseNote": "Kreisler est mort en 1962 : ses œuvres restent protégées dans l'UE jusqu'en 2032 (domaine public aux États-Unis pour les œuvres publiées avant 1930). Retirer ou obtenir une autorisation."},
+{"id": "kreisler-liebesfreud", "title": "Kreisler – Liebesfreud", "composer": "Fritz Kreisler", "died": 1962, "file": "vsm-kreisler-liebesfreud-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "unknown", "license": "restricted", "licenseNote": "Kreisler est mort en 1962 : ses œuvres restent protégées dans l'UE jusqu'en 2032 (domaine public aux États-Unis pour les œuvres publiées avant 1930). Retirer ou obtenir une autorisation."},
+{"id": "kreisler-prelude-et-allegro-a-la-maniere-de-pugnani", "title": "Kreisler – Prélude et Allegro (à la manière de Pugnani)", "composer": "Fritz Kreisler", "died": 1962, "file": "vsm-kreisler-praeludium-and-allegro-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "unknown", "license": "restricted", "licenseNote": "Kreisler est mort en 1962 : ses œuvres restent protégées dans l'UE jusqu'en 2032 (domaine public aux États-Unis pour les œuvres publiées avant 1930). Retirer ou obtenir une autorisation."},
+{"id": "kreutzer-42-etudes-violon-seul", "title": "Kreutzer – 42 Études (violon seul)", "composer": "Rodolphe Kreutzer", "died": 1831, "file": "vsm-kreutzer-42-studies-or-caprices.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Kreutzer, mort en 1831) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "l-oiseau-sebastien", "title": "L'oiseau (Sébastien)", "composer": "", "file": "oiseausebastien.pdf", "category": "Folk", "source": "candelon.weebly.com", "rights": "reserved", "license": "restricted", "licenseNote": "Musique de série TV (1968) relevée par un tiers : droits réservés."},
+{"id": "la-casa-de-papel", "title": "La Casa de Papel", "composer": "Manuel Riva / Alberto Pérez", "file": "La-casa-de-Papel-jouer-du-violon.com_.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "la-la-land", "title": "La La Land", "composer": "Justin Hurwitz", "file": "La-La-Land-jouer-du-violon.com_.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "la-valse-d-amelie", "title": "La valse d'Amélie", "composer": "Yann Tiersen", "file": "la-valse-damelie-jouer-du-violon.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "la-vie-en-rose", "title": "La vie en rose", "composer": "Édith Piaf / Louiguy", "died": 1991, "file": "La-vie-en-rose.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "la-vie-en-rose-2025", "title": "La vie en rose (2025)", "composer": "Édith Piaf / Louiguy", "died": 1991, "file": "La-vie-en-rose-2025.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "le-cygne-saint-saens", "title": "Le Cygne (Saint-Saëns)", "composer": "Camille Saint-Saëns", "died": 1921, "file": "Swan.mus - The-Swan.pdf", "category": "Classique", "source": "Partition MuseScore (source non indiquée)", "rights": "unknown", "license": "restricted", "licenseNote": "Saint-Saëns est dans le domaine public ; transcription sans crédit ni licence : à vérifier."},
+{"id": "le-dernier-des-mohicans", "title": "Le Dernier des Mohicans", "composer": "Trevor Jones / Randy Edelman", "file": "Thelastofthemohicans.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "le-lac-des-cygnes", "title": "Le Lac des cygnes", "composer": "Piotr Ilitch Tchaïkovski", "died": 1893, "file": "lac-des-cygnes-Violon.pdf", "category": "Classique", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Œuvre d'origine du domaine public (Tchaïkovski), mais arrangement de Marie Leloup (jouer-du-violon.com) protégé : droits réservés."},
+{"id": "le-seigneur-des-anneaux", "title": "Le Seigneur des anneaux", "composer": "Howard Shore", "file": "The-Lord-of-the-Rings-Violons.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "lift-me-up", "title": "Lift Me Up", "composer": "Rihanna / Tems / Ryan Coogler / Ludwig Göransson", "file": "Liftmeup.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "lift-me-up-facile", "title": "Lift Me Up (facile)", "composer": "Rihanna / Tems / Ryan Coogler / Ludwig Göransson", "file": "Liftmeup-easy.pdf", "category": "Pop & films", "easy": true, "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "love-yourself", "title": "Love Yourself", "composer": "Justin Bieber / Ed Sheeran / Benny Blanco", "file": "Love-Yourself.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "martini-gavotte", "title": "Martini – Gavotte", "composer": "Giovanni Battista Martini", "died": 1784, "file": "Martini-Gavotte.pdf", "category": "Classique", "song": "martini-gavotte", "source": "Mutopia Project", "rights": "cc-by-sa", "license": "cc", "licenseNote": "Composition du domaine public ; édition Mutopia © 2011 Fabien Mirloup, licence CC BY-SA 3.0 (attribution et partage dans les mêmes conditions)."},
+{"id": "mascagni-intermezzo-cavalleria-rusticana-violon-piano", "title": "Mascagni – Intermezzo (Cavalleria rusticana) (violon + piano)", "composer": "Pietro Mascagni", "died": 1945, "file": "vsm-mascagni-intermezzo-score.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Mascagni, mort en 1945) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "massenet-meditation-de-thais", "title": "Massenet – Méditation de Thaïs", "composer": "Jules Massenet", "died": 1912, "file": "vsm-massenet-meditation-from-thais-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Massenet, mort en 1912) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "mendelssohn-concerto-en-mi-mineur-op-64", "title": "Mendelssohn – Concerto en mi mineur op. 64", "composer": "Felix Mendelssohn", "died": 1847, "file": "vsm-mendelssohn-violin-concerto-op-64-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Mendelssohn, mort en 1847) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "minuit-chretiens", "title": "Minuit, chrétiens", "composer": "Adolphe Adam", "died": 1856, "file": "Minuit-Chretiens.pdf", "category": "Noël", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Œuvre d'origine du domaine public (Adam), mais arrangement de Marie Leloup (jouer-du-violon.com) protégé : droits réservés."},
+{"id": "minuit-chretiens-facile", "title": "Minuit, chrétiens (facile)", "composer": "Adolphe Adam", "died": 1856, "file": "Minuit_Chretienseasy.pdf", "category": "Noël", "easy": true, "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Œuvre d'origine du domaine public (Adam), mais arrangement de Marie Leloup (jouer-du-violon.com) protégé : droits réservés."},
+{"id": "misirlou", "title": "Misirlou", "composer": "Nicolas Roubanis / Dick Dale", "file": "Misirlou.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "mission-impossible", "title": "Mission: Impossible", "composer": "Lalo Schifrin", "died": 2025, "file": "Mission-impossible.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "monti-csardas", "title": "Monti – Csárdás", "composer": "Vittorio Monti", "died": 1922, "file": "monti-czardas-violin.pdf", "category": "Classique", "source": "Scan (source non indiquée)", "rights": "unknown", "license": "restricted", "licenseNote": "Monti (mort en 1922) est dans le domaine public ; édition sans source ni licence : à vérifier."},
+{"id": "mozart-concerto-n3-en-sol-majeur-k-216", "title": "Mozart – Concerto n°3 en sol majeur K. 216", "composer": "Wolfgang Amadeus Mozart", "died": 1791, "file": "vsm-mozart-violin-concerto-3-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Mozart, mort en 1791) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "mozart-concerto-n5-en-la-majeur-k-219", "title": "Mozart – Concerto n°5 en la majeur K. 219", "composer": "Wolfgang Amadeus Mozart", "died": 1791, "file": "vsm-mozart-violin-concerto-5-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Mozart, mort en 1791) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "mozart-menuet-divertimento-k-334-violon-piano", "title": "Mozart – Menuet (Divertimento K. 334) (violon + piano)", "composer": "Wolfgang Amadeus Mozart", "died": 1791, "file": "vsm-mozart-minuet-score.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Mozart, mort en 1791) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "mutter-rammstein", "title": "Mutter (Rammstein)", "composer": "Rammstein", "file": "Mutter.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "no-time-to-die", "title": "No Time to Die", "composer": "Billie Eilish / Finneas O'Connell", "file": "No-time-to-die.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "ode-to-joy-violon-2", "title": "Ode to Joy (Violon 2)", "composer": "Ludwig van Beethoven", "died": 1827, "file": "Ode-To-Joy-Violin-2.pdf", "category": "Classique", "source": "Fichier personnel (app Notes, 2022)", "rights": "unknown", "license": "restricted", "licenseNote": "Beethoven est dans le domaine public ; la transcription n'a pas de source identifiée : à vérifier. Partie du violon 2 d'un arrangement : elle ne correspond pas au morceau jouable « Ode à la joie »."},
+{"id": "paganini-caprice-n24", "title": "Paganini – Caprice n°24", "composer": "Niccolò Paganini", "died": 1840, "file": "Paganini-Caprice-24.pdf", "category": "Classique", "source": "Mutopia Project", "rights": "cc-by-sa", "license": "cc", "licenseNote": "Composition du domaine public ; édition Mutopia © 2015 Samuel Rummel, licence CC BY-SA 4.0 (attribution et partage dans les mêmes conditions)."},
+{"id": "paganini-la-campanella", "title": "Paganini – La Campanella", "composer": "Niccolò Paganini", "died": 1840, "file": "vsm-paganini-la-campanella-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Paganini, mort en 1840) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "paganini-perpetuum-mobile-violon-seul", "title": "Paganini – Perpetuum mobile (violon seul)", "composer": "Niccolò Paganini", "died": 1840, "file": "vsm-paganini-perpetuum-mobile.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Paganini, mort en 1840) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "pavane", "title": "Pavane", "composer": "Gabriel Fauré", "died": 1924, "file": "Pavane.pdf", "category": "Classique", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "perfect", "title": "Perfect", "composer": "Ed Sheeran", "file": "Perfect.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "petit-papa-noel", "title": "Petit Papa Noël", "composer": "Henri Martinet / Raymond Vincy", "file": "petit-papa-noel-2.pdf", "category": "Noël", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "pirates-des-caraibes", "title": "Pirates des Caraïbes", "composer": "Klaus Badelt / Hans Zimmer", "file": "Pirates-des-caraibes.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "princess-mononoke", "title": "Princess Mononoke", "composer": "Joe Hisaishi", "file": "Princess-Mononoke.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "princess-mononoke-theme-principal", "title": "Princess Mononoke (thème principal)", "composer": "Joe Hisaishi", "file": "Princessmononokemain.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "red-apple-rag-violon-traditionnel", "title": "Red Apple Rag (violon traditionnel)", "composer": "Traditionnel", "file": "Red-Apple-Rag.pdf", "category": "Folk", "song": "red-apple-rag", "source": "Mutopia Project", "rights": "pd", "license": "public", "licenseNote": "Air traditionnel ; édition Mutopia (Taj Morton) placée dans le domaine public par le transcripteur."},
+{"id": "rieding-concertino-en-style-hongrois-op-21-violon-piano", "title": "Rieding – Concertino en style hongrois op. 21 (violon + piano)", "composer": "Oskar Rieding", "died": 1918, "file": "vsm-rieding-concertino-op-21-score.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Rieding, mort en 1918) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "rieding-concerto-n2-en-si-mineur-op-35", "title": "Rieding – Concerto n°2 en si mineur op. 35", "composer": "Oskar Rieding", "died": 1918, "file": "vsm-rieding-concerto-2-op-35-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Rieding, mort en 1918) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "romeo-et-juliette", "title": "Roméo et Juliette", "composer": "Nino Rota", "died": 1979, "file": "Romeo-and-Juliet.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "russian-dance-violon-i", "title": "Russian Dance – Violon I", "composer": "Piotr Ilitch Tchaïkovski", "died": 1893, "file": "IMSLP404769-PMLP03607-Russian_Dance_-_Violin_I.pdf", "category": "Classique", "source": "IMSLP", "rights": "unknown", "license": "restricted", "licenseNote": "Tchaïkovski est dans le domaine public ; l'arrangement est signé Quinn Mason (compositeur vivant) : licence de l'édition à vérifier sur IMSLP."},
+{"id": "saint-saens-introduction-et-rondo-capriccioso", "title": "Saint-Saëns – Introduction et Rondo capriccioso", "composer": "Camille Saint-Saëns", "died": 1921, "file": "vsm-saint-saens-introduction-and-rondo-capriccioso-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Saint-Saëns, mort en 1921) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "sally-s-song", "title": "Sally's Song", "composer": "Danny Elfman", "file": "Sallys_song.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "sarasate-zigeunerweisen-op-20", "title": "Sarasate – Zigeunerweisen op. 20", "composer": "Pablo de Sarasate", "died": 1908, "file": "vsm-sarasate-gypsy-airs-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Sarasate, mort en 1908) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "schubert-serenade-standchen-violon-piano", "title": "Schubert – Sérénade (Ständchen) (violon + piano)", "composer": "Franz Schubert", "died": 1828, "file": "vsm-schubert-serenade-score.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Schubert, mort en 1828) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "schumann-traumerei-violon-piano", "title": "Schumann – Träumerei (violon + piano)", "composer": "Robert Schumann", "died": 1856, "file": "vsm-schumann-traumerei-score.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Schumann, mort en 1856) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "seitz-concerto-d-eleve-n2-en-sol-majeur", "title": "Seitz – Concerto d'élève n°2 en sol majeur", "composer": "Friedrich Seitz", "died": 1918, "file": "vsm-seitz-violin-concerto-2-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Seitz, mort en 1918) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "seitz-concerto-d-eleve-n3-en-sol-mineur", "title": "Seitz – Concerto d'élève n°3 en sol mineur", "composer": "Friedrich Seitz", "died": 1918, "file": "vsm-seitz-violin-concerto-3-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Seitz, mort en 1918) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "serenade-schubert", "title": "Sérénade (Schubert)", "composer": "Franz Schubert", "died": 1828, "file": "Serenade-Schubert.pdf", "category": "Classique", "source": "Scan (source non indiquée)", "rights": "unknown", "license": "restricted", "licenseNote": "Schubert est dans le domaine public ; édition sans source ni licence : à vérifier."},
+{"id": "shallow", "title": "Shallow", "composer": "Lady Gaga / Mark Ronson / Anthony Rossomando / Andrew Wyatt", "file": "Shallow.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "skyfall", "title": "Skyfall", "composer": "Adele / Paul Epworth", "file": "Skyfall-violon.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "soldier-s-joy-violon-traditionnel", "title": "Soldier's Joy (violon traditionnel)", "composer": "Traditionnel", "file": "Soldiers-Joy.pdf", "category": "Folk", "song": "soldiers-joy", "source": "Mutopia Project", "rights": "pd", "license": "public", "licenseNote": "Air traditionnel ; édition Mutopia marquée « Public Domain »."},
+{"id": "somewhere-over-the-rainbow", "title": "Somewhere Over the Rainbow", "composer": "Harold Arlen", "died": 1986, "file": "Somewhere-over-the-rainbow-.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "star-wars-force-theme", "title": "Star Wars – Force Theme", "composer": "John Williams", "file": "Star-Wars-The-Force-Theme.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "tartini-sonate-le-trille-du-diable", "title": "Tartini – Sonate Le Trille du diable", "composer": "Giuseppe Tartini", "died": 1770, "file": "vsm-tartini-devils-trill-sonata-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Tartini, mort en 1770) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "tchaikovski-concerto-en-re-majeur", "title": "Tchaïkovski – Concerto en ré majeur", "composer": "Piotr Ilitch Tchaïkovski", "died": 1893, "file": "vsm-tchaikovsky-violin-concerto-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Tchaïkovski, mort en 1893) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "terminator", "title": "Terminator", "composer": "Brad Fiedel", "file": "Terminator.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "the-ecstasy-of-gold", "title": "The Ecstasy of Gold", "composer": "Ennio Morricone", "died": 2020, "file": "The-ecstasy-of-Gold.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "the-lannisters", "title": "The Lannisters", "composer": "Ramin Djawadi", "file": "The-Lannisters.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "the-sound-of-silence", "title": "The Sound of Silence", "composer": "Paul Simon", "file": "The_sound_of_silence.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "the-sound-of-silence-facile", "title": "The Sound of Silence (facile)", "composer": "Paul Simon", "file": "The_sound_of_silence-easy.pdf", "category": "Pop & films", "easy": true, "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "thinking-out-loud", "title": "Thinking Out Loud", "composer": "Ed Sheeran / Amy Wadge", "file": "Thinking-out-loud.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "titanic", "title": "Titanic", "composer": "James Horner", "died": 2015, "file": "Titanic.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "titanium", "title": "Titanium", "composer": "David Guetta / Sia / Afrojack", "file": "Titanium-jouer-du-violon.com_.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "viva-la-vida", "title": "Viva la Vida", "composer": "Coldplay", "file": "Viva-la-vida.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "vivaldi-les-quatre-saisons-l-automne", "title": "Vivaldi – Les Quatre Saisons : L'Automne", "composer": "Antonio Vivaldi", "died": 1741, "file": "vsm-vivaldi-the-four-seasons-autumn.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Vivaldi, mort en 1741) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "vivaldi-les-quatre-saisons-l-ete", "title": "Vivaldi – Les Quatre Saisons : L'Été", "composer": "Antonio Vivaldi", "died": 1741, "file": "vsm-vivaldi-the-four-seasons-summer.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Vivaldi, mort en 1741) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "vivaldi-les-quatre-saisons-l-hiver", "title": "Vivaldi – Les Quatre Saisons : L'Hiver", "composer": "Antonio Vivaldi", "died": 1741, "file": "vsm-vivaldi-the-four-seasons-winter.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Vivaldi, mort en 1741) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "vivaldi-les-quatre-saisons-le-printemps", "title": "Vivaldi – Les Quatre Saisons : Le Printemps", "composer": "Antonio Vivaldi", "died": 1741, "file": "vsm-vivaldi-the-four-seasons-spring.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Vivaldi, mort en 1741) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "wake-me-up", "title": "Wake Me Up", "composer": "Avicii / Aloe Blacc / Mike Einziger", "died": 2018, "file": "wake-me-up-p.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "waltz-no-2-chostakovitch", "title": "Waltz No. 2 (Chostakovitch)", "composer": "Dmitri Chostakovitch", "died": 1975, "file": "Waltz+No.+2+Free+Violin+Sheet+Music.pdf", "category": "Classique", "source": "Source non indiquée", "rights": "reserved", "license": "restricted", "licenseNote": "Chostakovitch (mort en 1975) est protégé jusqu'en 2045 dans l'UE."},
+{"id": "waltz-no-2-chostakovitch-version-2", "title": "Waltz No. 2 (Chostakovitch, version 2)", "composer": "Dmitri Chostakovitch", "died": 1975, "file": "Waltz_2.pdf", "category": "Classique", "source": "Source non indiquée", "rights": "reserved", "license": "restricted", "licenseNote": "Chostakovitch (mort en 1975) est protégé jusqu'en 2045 dans l'UE."},
+{"id": "white-christmas", "title": "White Christmas", "composer": "Irving Berlin", "died": 1989, "file": "White-Christmas-Partition-complete.pdf", "category": "Noël", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."},
+{"id": "wieniawski-legende-op-17", "title": "Wieniawski – Légende op. 17", "composer": "Henryk Wieniawski", "died": 1880, "file": "vsm-wieniawski-legende-violin.pdf", "category": "Classique", "source": "violinsheetmusic.org", "rights": "pd", "license": "public", "licenseNote": "Composition du domaine public (Wieniawski, mort en 1880) ; édition violinsheetmusic.org : vérifier ses conditions d'usage avant diffusion commerciale."},
+{"id": "zombie", "title": "Zombie", "composer": "Dolores O'Riordan (The Cranberries)", "died": 2018, "file": "Zombie.pdf", "category": "Pop & films", "source": "jouer-du-violon.com (arr. Marie Leloup)", "rights": "reserved", "license": "restricted", "licenseNote": "Arrangement de Marie Leloup (jouer-du-violon.com) d'une œuvre protégée : droits réservés, licence nécessaire."}
 ]

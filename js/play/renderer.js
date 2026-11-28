@@ -119,7 +119,11 @@ export class RollRenderer {
       const dim = n.start + n.dur < s.pos && it.status === "pending" ? 0.45 : 1;
       g.save();
       g.globalAlpha = alpha * dim;
-      if (active) { g.shadowColor = base; g.shadowBlur = 16; }
+      if (active) {            // cheap glow (shadowBlur is very slow on software canvases)
+        g.globalAlpha = 0.22 * dim; g.fillStyle = base;
+        roundRect(g, nx - 4, ny - 4, nw + 8, noteH + 8, 9); g.fill();
+        g.globalAlpha = alpha * dim;
+      }
       g.fillStyle = fill;
       roundRect(g, nx, ny, nw, noteH, 6); g.fill();
       g.restore();
@@ -129,7 +133,7 @@ export class RollRenderer {
         roundRect(g, nx - 3, ny - 3, nw + 6, noteH + 6, 8); g.stroke(); g.restore();
       }
       if (s.showNames && nw >= 26 && noteH >= 13) {
-        g.fillStyle = "#1a1410"; g.font = `600 ${clamp(noteH * 0.5, 10, 13)}px system-ui, sans-serif`;
+        g.fillStyle = it.status === "miss" || dim < 1 ? COLORS.textStrong : "#1a1410"; g.font = `600 ${clamp(noteH * 0.5, 10, 13)}px system-ui, sans-serif`;
         g.textAlign = "left"; g.textBaseline = "middle";
         g.fillText(midiToName(n.midi).short, nx + 7, ny + noteH / 2 + 0.5);
       }
@@ -158,7 +162,9 @@ export class RollRenderer {
 
     // the "now" line
     g.save();
-    g.strokeStyle = COLORS.now; g.globalAlpha = 0.85; g.lineWidth = 2; g.shadowColor = COLORS.now; g.shadowBlur = 8;
+    g.strokeStyle = COLORS.now; g.globalAlpha = 0.18; g.lineWidth = 7;
+    g.beginPath(); g.moveTo(nowX, 0); g.lineTo(nowX, H); g.stroke();
+    g.globalAlpha = 0.85; g.lineWidth = 2;
     g.beginPath(); g.moveTo(nowX, 0); g.lineTo(nowX, H); g.stroke();
     g.restore();
     const head = s.trail[s.trail.length - 1];

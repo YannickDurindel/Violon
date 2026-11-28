@@ -12,23 +12,70 @@ test("service worker version matches the app version", async () => {
   assert.match(sw, new RegExp(`const VERSION = "${VERSION.replace(/\./g, "\\.")}"`));
 });
 
-test("every file precached by the service worker exists", async () => {
+const listOf = (src, name) => {
+  const m = src.match(new RegExp(`const ${name} = \\[([\\s\\S]*?)\\];`));
+  assert.ok(m, `${name} list not found in sw.js`);
+  return [...m[1].matchAll(/"([^"]+)"/g)].map(x => x[1]);
+};
+
+async function walk(dir, ext) {
+  const { readdir } = await import("node:fs/promises");
+  const out = [];
+  for (const d of await readdir(root(dir), { withFileTypes: true })) {
+    const p = `${dir}/${d.name}`;
+    if (d.isDirectory()) out.push(...await walk(p, ext));
+    else if (ext.some(e => d.name.endsWith(e))) out.push(p);
+  }
+  return out;
+}
+
+test("every file required by the service worker exists, one entry per line", async () => {
   const sw = await read("sw.js");
-  const shell = sw.match(/const SHELL = \[([\s\S]*?)\];/)[1];
-  const files = [...shell.matchAll(/"([^"]+)"/g)].map(m => m[1]).filter(f => f !== "./");
-  assert.ok(files.length > 20);
-  for (const f of files) assert.ok(await exists(f), `precached file missing: ${f}`);
+  const shell = listOf(sw, "SHELL");
+  assert.ok(shell.length > 20);
+  assert.equal(new Set(shell).size, shell.length, "duplicate entries in SHELL");
+  const block = sw.match(/const SHELL = \[([\s\S]*?)\];/)[1];
+  for (const line of block.split("\n").filter(l => l.trim())) assert.equal((line.match(/"/g) || []).length, 2, `SHELL must hold one entry per line: ${line.trim()}`);
+  for (const f of shell.filter(f => f !== "./")) assert.ok(await exists(f), `precached file missing: ${f}`);
 });
 
-test("every JS module is precached (so offline never breaks)", async () => {
-  const sw = await read("sw.js");
-  const { readdir } = await import("node:fs/promises");
-  for (const dir of ["js", "js/core", "js/play", "js/features"]) {
-    for (const f of await readdir(root(dir))) {
-      if (!f.endsWith(".js")) continue;
-      assert.ok(sw.includes(`"${dir}/${f}"`), `${dir}/${f} is not in the service worker shell list`);
-    }
-  }
+test("everything the app needs offline is in the service worker SHELL list", async () => {
+  const shell = new Set(listOf(await read("sw.js"), "SHELL"));
+  const needed = [
+    ...(await walk("js", [".js"])), ...(await walk("css", [".css"])),
+    // data/songs/ (one file per OMR song) and data/strips/ (PDF line manifests) are loaded on demand and cached by the
+    // runtime rules, so they are deliberately NOT precached (hundreds of small files would bloat the install).
+    ...(await walk("data", [".json"])).filter(f => !f.startsWith("data/songs/") && !f.startsWith("data/strips/")),
+    ...(await walk("Midi", [".mid"])),
+    "index.html", "404.html", "accordeur.html", "gammes.html", "manifest.webmanifest",
+    "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
+  ];
+  const missing = needed.filter(f => !shell.has(f));
+  assert.deepEqual(missing, [], `add these lines to SHELL in sw.js:\n  "${missing.join('",\n  "')}",`);
+});
+
+test("index.html: CSP + referrer policy, no inline script, boot guard, icons", async () => {
+  const html = await read("index.html");
+  const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+  assert.ok(csp, "missing CSP meta");
+  assert.match(csp, /script-src 'self'(;|$)/);
+  assert.doesNotMatch(csp, /script-src[^;]*unsafe-inline/);
+  assert.match(csp, /object-src 'none'/);
+  assert.match(html, /<meta name="referrer"/);
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/, "inline <script> would be blocked by the CSP");
+  assert.match(html, /js\/boot\.js/);
+  assert.match(html, /apple-touch-icon" href="icons\/icon-180\.png"/);
+});
+
+test("innerHTML is never used by the shell", async () => {
+  assert.doesNotMatch(await read("js/app.js"), /innerHTML|outerHTML|insertAdjacentHTML/);
+  assert.doesNotMatch(await read("js/boot.js"), /innerHTML|outerHTML|insertAdjacentHTML/);
+});
+
+test("legacy pages redirect to the right route", async () => {
+  assert.match(await read("accordeur.html"), /index\.html#accordeur/);
+  assert.match(await read("gammes.html"), /index\.html#entrainement\/gammes/);
+  assert.match(await read("404.html"), /Page introuvable/);
 });
 
 test("every sheet-music file listed in the repertoire exists, with valid metadata", async () => {
@@ -51,7 +98,20 @@ test("playable pieces in the repertoire point at real songs", async () => {
   for (const s of songs.filter(s => s.midi)) assert.ok(await exists(s.midi), `missing midi ${s.midi}`);
 });
 
-test("manifest icons exist", async () => {
+test("manifest: id, shortcuts, screenshots and real icon sizes", async () => {
   const m = JSON.parse(await read("manifest.webmanifest"));
-  for (const i of m.icons) assert.ok(await exists(i.src), i.src);
+  assert.ok(m.id);
+  assert.ok(m.icons.some(i => i.purpose === "maskable"), "needs a maskable icon");
+  for (const i of [...m.icons, ...m.screenshots, ...m.shortcuts.flatMap(s => s.icons)]) {
+    assert.ok(await exists(i.src), i.src);
+    if (i.type === "image/png") {
+      const buf = await readFile(root(i.src));
+      const [w, hgt] = [buf.readUInt32BE(16), buf.readUInt32BE(20)];
+      assert.equal(`${w}x${hgt}`, i.sizes, `${i.src} declared ${i.sizes} but is ${w}x${hgt}`);
+    }
+  }
+  const targets = new Set(["accordeur", "jouer"]);
+  for (const s of m.shortcuts) targets.delete(s.url.split("#")[1]);
+  assert.equal(targets.size, 0, "shortcuts for Accordeur and Jouer");
+  assert.ok(m.screenshots.some(s => s.form_factor === "wide") && m.screenshots.some(s => s.form_factor === "narrow"));
 });

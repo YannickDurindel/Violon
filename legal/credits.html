@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crédits et licences — Violon</title>
+<meta name="description" content="Sources, auteurs et licences des partitions et fichiers MIDI de l'application Violon.">
+<meta name="theme-color" content="#1a1410">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  body{margin:0;padding:24px 16px 64px}
+  .legal{max-width:720px;margin:0 auto;line-height:1.6}
+  .legal h1{font-family:var(--serif);font-size:1.9rem;margin:.4em 0 .2em}
+  .legal h2{font-family:var(--serif);font-size:1.25rem;margin:1.6em 0 .4em;color:var(--rule)}
+  .legal a{color:var(--rule)}
+  .legal .back{display:inline-block;margin-bottom:12px}
+  .legal .note{border:1px solid var(--rule-dim);border-radius:var(--radius);padding:12px 14px;background:var(--panel)}
+  .legal li{margin:.35em 0}
+  .legal summary{cursor:pointer;color:var(--rule)}
+  .legal footer{margin-top:2.5em;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main class="legal">
+<a class="back" href="../index.html#accueil">← Retour à l'application</a>
+<h1>Crédits et licences</h1>
+<p class="note">Ces informations proviennent d'un audit des fichiers de l'application ; elles ne constituent pas un avis juridique.</p>
+
+<h2>Fichiers MIDI des morceaux jouables</h2>
+<ul>
+<li><strong>Canon en ré</strong> (Pachelbel) : Mutopia Project, Jim Paterson (via mfiles.co.uk), licence CC BY-SA.</li>
+<li><strong>Gavotte</strong> (G. B. Martini) : Mutopia Project, Fabien Mirloup © 2011, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" rel="noopener">CC BY-SA 3.0</a>.</li>
+<li><strong>Ave Maria</strong> (Bach / Gounod), <strong>Soldier's Joy</strong>, <strong>Red Apple Rag</strong> : Mutopia Project, domaine public (licence de l'édition Gounod à reconfirmer sur mutopiaproject.org).</li>
+<li>Les autres mélodies sont des airs traditionnels du domaine public, saisis pour l'application.</li>
+</ul>
+<p>Les œuvres CC BY-SA ont été converties dans le format interne de l'application ; toute version adaptée reste sous la licence d'origine (partage dans les mêmes conditions).</p>
+
+<div id="dynamic"><p>Chargement de la liste des partitions…</p></div>
+<noscript><p>La liste détaillée des partitions nécessite JavaScript. Sources principales : violinsheetmusic.org, Mutopia Project, IMSLP (domaine public ou CC BY-SA) ; jouer-du-violon.com, fiddlerman.com (droits réservés).</p></noscript>
+
+<h2>Technologies</h2>
+<p>Application écrite en JavaScript natif, sans dépendance externe à l'exécution.</p>
+<p>Notation musicale : police <strong>Bravura</strong> (extrait), © Steinberg Media Technologies GmbH, licence SIL Open Font License 1.1 — <a href="../assets/fonts/Bravura-OFL.txt">texte de la licence</a>.</p>
+
+<footer>
+<a href="confidentialite.html">Confidentialité</a> · <a href="conditions.html">Conditions d'utilisation</a> · <a href="credits.html">Crédits et licences</a>
+</footer>
+</main>
+<script type="module">
+import { isListable, needsAttribution } from "../js/config.js";
+const el = (tag, attrs, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  n.append(...kids.filter(Boolean));
+  return n;
+};
+const host = document.getElementById("dynamic");
+try {
+  const res = await fetch("../data/pieces.json");
+  if (!res.ok) throw new Error(res.status);
+  const shown = (await res.json()).filter(isListable);
+  const cc = shown.filter(needsAttribution);
+  const pd = shown.filter(p => p.rights === "pd");
+  const other = shown.filter(p => p.rights === "reserved" || p.rights === "unknown");
+  const out = [];
+  out.push(el("h2", {}, "Partitions sous licence CC BY-SA (attribution obligatoire)"));
+  out.push(cc.length
+    ? el("ul", { id: "cc-list" }, ...cc.map(p => {
+        const v4 = /4\.0/.test(p.licenseNote);
+        return el("li", {}, el("strong", {}, p.title), " — ", p.composer, ". ", p.licenseNote, " Source : ",
+          el("a", { href: "https://www.mutopiaproject.org/", rel: "noopener" }, "Mutopia Project"), ". Licence : ",
+          el("a", { href: `https://creativecommons.org/licenses/by-sa/${v4 ? "4.0" : "3.0"}/deed.fr`, rel: "noopener" }, v4 ? "CC BY-SA 4.0" : "CC BY-SA 3.0"), ".");
+      }))
+    : el("p", {}, "Aucune dans cette version."));
+  out.push(el("h2", {}, "Partitions du domaine public"));
+  out.push(el("p", {}, `${pd.length} partitions dont la composition est dans le domaine public, éditions de `,
+    el("a", { href: "https://violinsheetmusic.org/", rel: "noopener" }, "violinsheetmusic.org"), ", du ",
+    el("a", { href: "https://www.mutopiaproject.org/", rel: "noopener" }, "Mutopia Project"), " ou d'",
+    el("a", { href: "https://imslp.org/", rel: "noopener" }, "IMSLP"), "."));
+  out.push(el("details", {}, el("summary", {}, "Liste détaillée"),
+    el("ul", {}, ...pd.map(p => el("li", {}, p.title, " — ", p.composer, p.died ? ` (mort en ${p.died})` : "", " — ", p.source)))));
+  if (other.length) {
+    out.push(el("h2", {}, "Partitions à usage personnel (droits réservés ou non vérifiés)"));
+    out.push(el("p", {}, `Ces ${other.length} partitions sont des arrangements dont les droits appartiennent à leurs auteurs (notamment Marie Leloup, jouer-du-violon.com, et fiddlerman.com). Elles sont présentées pour un usage personnel uniquement. Les titres d'œuvres et de marques cités appartiennent à leurs titulaires.`));
+    out.push(el("details", {}, el("summary", {}, "Liste détaillée"),
+      el("ul", {}, ...other.map(p => el("li", {}, p.title, p.composer ? " — " + p.composer : "", " — ", p.source)))));
+  }
+  host.replaceChildren(...out);
+} catch {
+  host.replaceChildren(el("p", {}, "Impossible de charger la liste détaillée des partitions."));
+}
+</script>
+</body>
+</html>

@@ -17,7 +17,19 @@
   --bad: #c15c53;
   --bad-text: #e8978f;
   --s-g: #d4915a; --s-d: #6aa5c8; --s-a: #a98fd0; --s-e: #d4799a;
+  --on-rule: #241c16;           /* text on amber surfaces (5.7:1) */
+  --stop: #b04a42;              /* destructive/stop surface: white text 5.3:1 */
+  --focus: #f3ead9;
   --radius: 14px;
+  --radius-sm: 10px;
+  /* spacing rhythm (4px base) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  /* type scale */
+  --fs-xs: .75rem; --fs-sm: .875rem; --fs-md: 1rem; --fs-lg: 1.25rem; --fs-xl: 1.75rem; --fs-2xl: 2.25rem;
+  /* elevation */
+  --shadow-1: 0 1px 2px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.03) inset;
+  --shadow-2: 0 8px 30px rgba(0,0,0,.45);
+  --tap: 44px;
   --nav-h: 64px;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --serif: "Big Caslon", Didot, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
@@ -25,7 +37,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; color-scheme: dark; scroll-padding-top: 72px; }
 body {
   margin: 0;
   min-height: 100dvh;
@@ -33,14 +45,21 @@ body {
   background-attachment: fixed;
   color: var(--text);
   font-family: var(--sans);
-  line-height: 1.45;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
   -webkit-tap-highlight-color: transparent;
 }
 h1, h2, h3, p { margin: 0; }
-a { color: var(--rule); }
-:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 6px; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+img, svg, canvas { max-width: 100%; }
+a { color: var(--rule); text-underline-offset: 3px; }
+a:hover { color: #dc9c50; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+main:focus { outline: none; box-shadow: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: 8px; top: -60px; background: var(--rule); color: #241c16; padding: 8px 14px; border-radius: 8px; z-index: 100; font-weight: 600; }
+.skip { position: absolute; left: 8px; top: -60px; background: var(--rule); color: var(--on-rule); padding: 12px 18px; border-radius: 8px; z-index: 100; font-weight: 600; }
 .skip:focus { top: 8px; }
 [hidden] { display: none !important; }
 .icon { flex: none; }
@@ -55,49 +74,69 @@ a { color: var(--rule); }
   border-bottom: 1px solid var(--rule-faint);
 }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: var(--serif); font-size: 1.35rem; letter-spacing: .02em; }
-.brand-mark { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(145deg, #dc9c50, #a96f2c); color: #241c16; display: grid; place-items: center; font-size: 1.1rem; font-family: var(--serif); box-shadow: 0 1px 0 rgba(255,255,255,.25) inset; }
+.brand-mark { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(145deg, #dc9c50, #a96f2c); color: var(--on-rule); display: grid; place-items: center; font-size: 1.1rem; font-family: var(--serif); box-shadow: 0 1px 0 rgba(255,255,255,.25) inset; }
 .topbar .spacer { flex: 1; }
 
 .menu { display: flex; gap: 4px; }
 .menu a {
   display: flex; align-items: center; gap: 8px;
-  padding: 9px 14px; border-radius: 10px;
+  padding: 9px 14px; min-height: var(--tap); border-radius: 10px;
   color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 600; letter-spacing: .03em;
   transition: background-color .15s, color .15s;
 }
 .menu a:hover { background: var(--panel-raised); color: var(--text); }
-.menu a[aria-current="page"] { background: var(--rule); color: #241c16; }
+.menu a:active { transform: scale(.97); }
+.menu a[aria-current="page"] { background: var(--rule); color: var(--on-rule); box-shadow: var(--shadow-1); }
 
-.icon-btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: transparent; color: var(--muted); border: 1px solid transparent; cursor: pointer; padding: 0; }
+.icon-btn { display: grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: 10px; background: transparent; color: var(--muted); border: 1px solid transparent; cursor: pointer; padding: 0; }
 .icon-btn:hover { background: var(--panel-raised); color: var(--text); }
+.icon-btn:active { background: var(--panel-hi); }
 
-main { padding: 24px 20px 56px; max-width: 980px; margin: 0 auto; outline: none; }
+main { padding: 24px 20px 56px; max-width: 1240px; margin: 0 auto; outline: none; }
 .view { max-width: 620px; margin: 0 auto; animation: fadein .25s var(--ease); }
-.view.wide { max-width: 940px; }
+.view.wide { max-width: 1160px; }
 @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 720px) {
-  .topbar { padding: 8px 14px; }
+  .brand { font-size: 1.2rem; }
+  /* backdrop-filter on the topbar would make it the containing block of the fixed bottom menu. */
+  .topbar { padding: 8px 14px; backdrop-filter: none; background: var(--bg); }
   .menu {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; gap: 0; justify-content: space-around;
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     background: rgba(26, 20, 16, .96); backdrop-filter: blur(12px); border-top: 1px solid var(--rule-dim);
   }
-  .menu a { flex: 1; flex-direction: column; gap: 3px; padding: 6px 2px; font-size: .66rem; letter-spacing: 0; border-radius: 8px; text-align: center; min-width: 0; }
+  .menu a { flex: 1; flex-direction: column; gap: 3px; padding: 6px 2px; min-height: 52px; justify-content: center; font-size: .7rem; letter-spacing: 0; border-radius: 8px; text-align: center; min-width: 0; }
   .menu a[aria-current="page"] { background: transparent; color: var(--rule); }
   .menu a[aria-current="page"] .icon { transform: translateY(-1px); }
   main { padding: 16px 14px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom)); }
 }
 
 /* ---- cards: the "purfling" double line of a violin's edge ---- */
-.card { position: relative; background: var(--panel); padding: 3px; border-radius: var(--radius); margin: 0 0 16px; }
+.card { position: relative; background: var(--panel); padding: 3px; border-radius: var(--radius); margin: 0 0 var(--sp-4); box-shadow: var(--shadow-1), 0 12px 32px -16px rgba(0,0,0,.6); }
 .card::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--rule-dim); border-radius: 10px; pointer-events: none; }
 .card-inner { position: relative; padding: 28px 26px 24px; }
 @media (max-width: 420px) { .card-inner { padding: 24px 16px 20px; } }
-.eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--rule); text-align: center; margin-bottom: 6px; }
-.title { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; text-align: center; margin-bottom: 4px; }
+.eyebrow { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--rule); text-align: center; margin-bottom: 6px; }
+.title { font-family: var(--serif); font-size: var(--fs-xl); font-weight: 500; text-align: center; margin-bottom: 4px; }
 .subtitle { font-size: .86rem; color: var(--muted); text-align: center; margin-bottom: 20px; }
 .divider { height: 1px; background: var(--rule-dim); margin: 20px 0; border: 0; }
 .center { text-align: center; }
 .muted { color: var(--muted); }
 .small { font-size: .8rem; }
+
+/* ---- user preferences ---- */
+@media (prefers-reduced-data: reduce) {
+  body { background-attachment: scroll; }
+  .topbar, .menu, dialog::backdrop { backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .menu a[aria-current="page"], .pill.active, .chip-btn.active, .peg.active { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .card::before { border-color: CanvasText; }
+  .switch-track { border: 2px solid ButtonText; }
+  .switch input:checked + .switch-track { background: Highlight; }
+  .switch-thumb { background: ButtonText; }
+  .meter-bead { border-color: Canvas; background: CanvasText; forced-color-adjust: none; }
+  :focus-visible { outline-color: Highlight; box-shadow: none; }
+}
+@media (max-width: 360px) { main { padding-left: 10px; padding-right: 10px; } .card-inner { padding-left: 12px; padding-right: 12px; } }

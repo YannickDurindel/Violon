@@ -107,3 +107,15 @@ test("foldIntoRange moves stray low/high notes by octaves and leaves the rest al
   assert.deepEqual(song.notes.map(n => n.midi), [66, 60, 93]);
   assert.equal(foldIntoRange(song).folded, 0);
 });
+
+test("parseMelody rejects missing, zero and non-finite durations", () => {
+  for (const bad of ["G4", "G4:0", "G4:-1", "G4:1/0", "r:x"]) assert.throws(() => parseMelody(bad), /invalide|Durée/, bad);
+  assert.equal(parseMelody("r:2 G4:1.5").totalBeats, 3.5);
+});
+
+test("normalizeSong keeps warnings and drops non-finite notes", () => {
+  const s = normalizeSong({ notes: [{ midi: 60, start: 0, dur: 1 }, { midi: NaN, start: 1, dur: 1 }, { midi: 62, start: 1, dur: 0 }], warnings: ["w"] });
+  assert.equal(s.notes.length, 1);
+  assert.deepEqual(s.warnings, ["w"]);
+  assert.deepEqual(normalizeSong({ notes: [{ midi: 60, start: 0, dur: 1 }] }).warnings, []);
+});

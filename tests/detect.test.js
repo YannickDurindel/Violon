@@ -49,3 +49,48 @@ test("classifyCents and stats", () => {
   assert.deepEqual([s.total, s.passCount, s.pct, s.avgAbsCents], [2, 1, 50, 12]);
   assert.equal(computeStats([]).pct, 0);
 });
+
+// ---- time-based behaviour (works the same on slow devices) ----
+
+const run = (d, fps, seconds, freqAt, target) => {
+  const out = [];
+  for (let i = 0; i < fps * seconds; i++) {
+    const t = i / fps;
+    const m = d.push(freqAt(t), target, t);
+    if (m != null) out.push({ t, mean: m });
+  }
+  return out;
+};
+
+test("fires within ~0.25 s on a fast device and on a slow one (8 fps)", () => {
+  for (const fps of [60, 30, 8]) {
+    const hits = run(new StableNoteDetector(), fps, 2, () => 440, 440);
+    assert.equal(hits.length, 1, `${fps} fps`);
+    assert.ok(hits[0].t <= 0.45, `${fps} fps fired at ${hits[0].t}s`);
+  }
+});
+
+test("ordinary vibrato (±10¢ at 5.5 Hz) still counts as a held note", () => {
+  const vib = t => 440 * Math.pow(2, (10 * Math.sin(2 * Math.PI * 5.5 * t)) / 1200);
+  const hits = run(new StableNoteDetector(), 60, 2, vib, 440);
+  assert.equal(hits.length, 1);
+  assert.ok(Math.abs(1200 * Math.log2(hits[0].mean / 440)) < 8);
+});
+
+test("a glide or scoop through the target does not fire", () => {
+  const glide = t => 440 * Math.pow(2, (t * 300) / 1200); // 300 ¢/s
+  assert.equal(run(new StableNoteDetector(), 60, 0.6, glide, 440).length, 0);
+});
+
+test("a short burst of frames (a click) does not fire", () => {
+  const d = new StableNoteDetector();
+  const fired = [0, 0.001, 0.002, 0.003, 0.004].map(t => d.push(440, 440, t)).filter(x => x != null);
+  assert.equal(fired.length, 0);
+});
+
+test("works without timestamps (assumes 60 fps) and keeps the same behaviour", () => {
+  const d = new StableNoteDetector();
+  let fired = 0;
+  for (let i = 0; i < 60; i++) if (d.push(440, 440) != null) fired++;
+  assert.equal(fired, 1);
+});
