@@ -1,5 +1,8 @@
 # Violon
 
+> **Reprise de travail :** voir [docs/SESSION_STATE.md](docs/SESSION_STATE.md) (état, vérifications, étapes suivantes).
+
+
 Application web (en français) pour apprendre le violon : accordeur, gammes, exercices de justesse, mode **Jouer** avec notes défilantes, répertoire de partitions PDF et suivi des progrès. Aucun compte, aucun serveur : tout tourne dans le navigateur et le son du micro n'est jamais envoyé.
 
 ## Fonctionnalités
