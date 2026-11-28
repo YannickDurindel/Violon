@@ -41,3 +41,14 @@ table.fingerboard td.na { color: var(--muted); opacity: .5; }
 .score-line { font-family: var(--serif); font-size: 1.8rem; text-align: center; }
 .score-sub { text-align: center; font-size: .84rem; color: var(--muted); margin-top: 4px; }
 .results { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--rule-dim); }
+
+/* ---- tabs (Gammes / Exercices) and the fingerboard grid ---- */
+.train-tabs { margin-bottom: 14px; }
+.tabs-seg { display: flex; flex-wrap: nowrap; }
+.tabs-seg .pill { flex: 1 1 0; min-height: 44px; }
+.fingerboard-grid { overflow-x: auto; max-width: 100%; }
+.fingerboard-grid table.fingerboard { min-width: 280px; }
+@media (max-width: 480px) {
+  .note-display { font-size: 4rem; min-height: 4rem; }
+  .table-wrap { max-height: 240px; }
+}
