@@ -44,3 +44,9 @@
 .mic-meter { display: inline-flex; align-items: center; gap: 8px; font-size: .74rem; color: var(--muted); }
 .mic-meter .bar { width: 70px; height: 6px; background: var(--rule-faint); border-radius: 999px; overflow: hidden; }
 .mic-meter .bar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .08s linear; }
+
+/* "Partition" view: black notes on white paper, lower and wider than the bar view */
+.stage-box.paper { background: #fbf8f0; border-color: rgba(21, 17, 13, 0.35); }
+.stage-box.paper canvas { height: clamp(150px, 24vh, 210px); }
+.stage-box.paper .stage-overlay .big { color: #15110d; text-shadow: 0 2px 14px rgba(251, 248, 240, 0.9); }
+@media (max-width: 560px) { .stage-box.paper canvas { height: clamp(140px, 22vh, 190px); } }

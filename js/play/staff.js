@@ -57,9 +57,10 @@ const ACC_W = { sharp: 1.0, flat: 0.9, natural: 0.67 };
 
 // ---------------------------------------------------------------- palette
 const COLORS = {
-  bg: "#17110d", header: "#1b1410", ink: "#f1e7d2", staff: "rgba(241,231,210,0.58)", faint: "rgba(241,231,210,0.34)",
-  text: "#a6927c", textStrong: "#f3ead9", now: "#f3ead9",
-  good: "#6fae7f", near: "#c98a3f", bad: "#c15c53",
+  // "paper" palette: black engraving on warm white, like a printed score
+  bg: "#fbf8f0", header: "#fbf8f0", ink: "#15110d", staff: "rgba(21,17,13,0.75)", faint: "rgba(21,17,13,0.42)",
+  text: "#6b5b4b", textStrong: "#15110d", now: "#c2410c", finger: "#8a5a14",
+  good: "#1f8f4e", near: "#c77700", bad: "#c62828",
 };
 const STATUS_COLOR = { perfect: COLORS.good, good: COLORS.good, off: COLORS.near, miss: COLORS.bad };
 
@@ -134,7 +135,7 @@ export class StaffRenderer {
     const topExt = topS / 2 + 3.3;                         // + fingers row + bar numbers
     const botExt = -botS / 2 + 2.3;                        // + note names row
     const total = topExt + botExt;
-    const space = clamp(Math.min((H - 10) / total, W / 31), 5.5, 22);
+    const space = clamp(Math.min((H - 10) / total, W / 31), 5.5, 13);
     const padTop = (H - total * space) / 2;
     const yBottom = padTop + topExt * space;
     const ks = m.key.signature.length;
@@ -145,12 +146,12 @@ export class StaffRenderer {
     const keyX = clefX + 2.7 * space + 0.5 * space;
     const tsX = keyX + (ks ? ks * 1.15 + 0.5 : 0) * space;
     const header = tsX + (tsW + 0.9) * space;
-    const ppb = clamp((W - header) / 6.6, 4.8 * space, 7 * space);
+    const ppb = clamp((W - header) / 11, (W < 520 ? 2.5 : 3.2) * space, 6.5 * space);   // ~11 beats on screen: slower scrolling, easier to read
     const nowX = header + Math.min(1.0 * ppb, (W - header) * 0.22);
     this.lay = { space, yBottom, header, ppb, nowX, clefX, keyX, tsX, tsW, topS, botS, topExt, botExt, barOff: 0.55 * space };
     // cached header fade
     const gr = this.g.createLinearGradient(header, 0, header + space * 1.6, 0);
-    gr.addColorStop(0, "rgba(23,17,13,0.9)"); gr.addColorStop(1, "rgba(23,17,13,0)");
+    gr.addColorStop(0, "rgba(251,248,240,0.95)"); gr.addColorStop(1, "rgba(251,248,240,0)");
     this.lay.fade = gr;
   }
 
@@ -180,7 +181,7 @@ export class StaffRenderer {
     g.beginPath(); g.rect(L.header, 0, W - L.header, H); g.clip();
 
     if (s.section) {
-      g.fillStyle = "rgba(0,0,0,0.38)";
+      g.fillStyle = "rgba(110,98,86,0.22)";
       const fx = x(s.section.fromBeat), tx = x(s.section.toBeat);
       if (fx > L.header) g.fillRect(L.header, 0, fx - L.header, H);
       if (tx < W) g.fillRect(Math.max(L.header, tx), 0, W - Math.max(L.header, tx), H);
@@ -288,7 +289,7 @@ export class StaffRenderer {
       }
       // notehead (the active one glows)
       const glyph = e.value === "whole" ? G.whole : e.value === "half" ? G.half : G.black;
-      if (active) { g.shadowColor = status === "pending" ? "#f6d9a0" : col; g.shadowBlur = sp * 1.6; }
+      if (active) { g.shadowColor = status === "pending" ? "rgba(194,65,12,0.75)" : col; g.shadowBlur = sp * 1.3; }
       g.fillText(glyph, left, yN);
       if (active) g.shadowBlur = 0;
       // flags (single notes only)
@@ -340,7 +341,7 @@ export class StaffRenderer {
           const f = suggestFingering(e.midi);
           if (f) {
             const top = Math.max(8, e.stemDir > 0 ? e.stemTip : e.step + 1);
-            g.fillStyle = "#e9c88f";
+            g.fillStyle = COLORS.finger;
             g.fillText(f.finger === 0 ? "0" : String(f.finger), cx, yS(top + 1.4));
           }
         }

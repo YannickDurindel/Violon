@@ -184,6 +184,7 @@ export function create(ctx) {
     if (renderer && rendererKind === wantKind) { renderer.resize(); return; }
     const made = await makeRenderer(wantKind);
     renderer = made.renderer; rendererKind = made.kind;
+    stage.classList.toggle("paper", rendererKind === "partition");   // white paper look + lower canvas
     renderer.yMin = renderer.yMax = null;
     renderer.resize();
     viewPills.set(rendererKind);
