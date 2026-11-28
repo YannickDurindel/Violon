@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harnais Partition</title>
+<style>
+  html, body { margin: 0; background: #17110d; }
+  #wrap { width: 100vw; height: 340px; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c"></canvas></div>
+<script type="module">
+import { StaffRenderer, loadStaffFont } from "../../../js/play/staff.js";
+import { loadSong } from "../../../js/play/library.js";
+
+const canvas = document.getElementById("c");
+const fetchJson = async p => (await fetch("../../../" + p)).json();
+const fetchBytes = async p => new Uint8Array(await (await fetch("../../../" + p)).arrayBuffer());
+let renderer = null;
+const catalog = await fetchJson("data/songs.json");
+await loadStaffFont();
+
+/** Build a snapshot like play.js does. statuses: { [noteIndex]: "perfect"|"good"|"off"|"miss" } */
+window.snapshotFor = (song, pos, statuses = {}, opts = {}) => ({
+  song, pos, spb: 60 / (song.bpm || 90), now: opts.now ?? 1.0, mode: opts.mode ?? "play", waiting: !!opts.waiting,
+  items: song.notes.map((note, i) => ({ index: i, note, status: statuses[i] ?? "pending" })),
+  trail: opts.trail ?? [], showNames: !!opts.showNames, showFingers: !!opts.showFingers,
+  section: opts.section ?? null, activeIndex: opts.activeIndex ?? -1,
+});
+
+window.getSong = async id => {
+  if (typeof id === "object") return id;
+  const entry = catalog.find(e => e.id === id);
+  if (!entry) throw new Error("song? " + id);
+  return loadSong(entry, { fetchBytes });
+};
+
+/** Draw one frame. Returns the engraving model summary. */
+window.draw = async (songId, pos = 0, statuses = {}, opts = {}) => {
+  const song = await window.getSong(songId);
+  if (!renderer) renderer = new StaffRenderer(canvas);
+  renderer.resize();
+  renderer.draw(window.snapshotFor(song, pos, statuses, opts));
+  return { bars: renderer.model.bars.length, key: renderer.model.key.name };
+};
+
+/** Draw n frames and return the average milliseconds per frame. */
+window.bench = async (songId, frames = 300) => {
+  const song = await window.getSong(songId);
+  if (!renderer) renderer = new StaffRenderer(canvas);
+  renderer.resize();
+  const total = song.totalBeats;
+  const t0 = performance.now();
+  for (let i = 0; i < frames; i++) {
+    const pos = (i / frames) * total;
+    const mid = 60 + (i % 12);
+    renderer.draw(window.snapshotFor(song, pos, {}, {
+      now: i / 60, showFingers: true, showNames: true,
+      trail: [{ t: i / 60 - 0.05, b: pos - 0.1, midi: mid, cls: "good" }, { t: i / 60, b: pos, midi: mid + 0.2, cls: "good" }],
+    }));
+  }
+  return (performance.now() - t0) / frames;
+};
+
+window.ready = true;
+</script>
+</body>
+</html>

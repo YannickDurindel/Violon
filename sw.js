@@ -16,6 +16,9 @@ const SHELL = [
   "data/songs.json", "data/pieces.json",
   "Midi/soldiers-joy.mid", "Midi/red-apple-rag.mid", "Midi/gounod-ave-maria.mid", "Midi/pachelbel-canon.mid", "Midi/martini-gavotte.mid",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
+  "js/play/engrave.js",
+  "js/play/staff.js",
+  "assets/fonts/Bravura-subset.woff2",
 ];
 
 self.addEventListener("install", e => {
