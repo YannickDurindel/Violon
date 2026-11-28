@@ -29,7 +29,7 @@ export function parseMelody(text) {
     if (!token || token === "|") continue;
     const [name, durStr] = token.split(":");
     const dur = durStr?.includes("/") ? Number(durStr.split("/")[0]) / Number(durStr.split("/")[1]) : Number(durStr);
-    if (!(dur > 0)) throw new Error(`Durée invalide dans « ${token} »`);
+    if (!(dur > 0) || !Number.isFinite(dur)) throw new Error(`Durée invalide dans « ${token} »`);
     if (name.toLowerCase() === "r") { t += dur; continue; }
     const midi = noteNameToMidi(name);
     if (midi == null) throw new Error(`Note invalide « ${token} »`);
@@ -67,6 +67,7 @@ export function normalizeSong(raw) {
     bpm,
     beatsPerBar,
     notes: clean,
+    warnings: Array.isArray(raw.warnings) ? raw.warnings : [],
     totalBeats: Math.max(raw.totalBeats ?? 0, last.start + last.dur),
   };
 }
