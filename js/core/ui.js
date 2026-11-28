@@ -7,7 +7,10 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 export function h(tag, props = {}, ...children) {
   const el = tag === "svg" || props?.svg ? document.createElementNS(SVG_NS, tag) : document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) {
-    if (v == null || v === false || k === "svg") continue;
+    if (v == null || k === "svg") continue;
+    // aria-* states are tri-state: "false" is meaningful (aria-pressed, aria-checked, aria-expanded…).
+    if (typeof v === "boolean" && k.startsWith("aria-")) { el.setAttribute(k, String(v)); continue; }
+    if (v === false) continue;
     if (k === "class") el.setAttribute("class", Array.isArray(v) ? v.filter(Boolean).join(" ") : v);
     else if (k === "dataset") Object.assign(el.dataset, v);
     else if (k === "style" && typeof v === "object") Object.assign(el.style, v);
@@ -67,19 +70,48 @@ export function icon(name, size = 20) {
   return svg;
 }
 
-/** Segmented choice. Returns { el, set(value), setDisabled(bool), get value }. */
+/** Segmented choice (WAI-ARIA radio group: arrows move + select, Home/End, roving tabindex).
+ *  Returns { el, set(value), setDisabled(bool), get value }. */
 export function pills({ options, value, onChange, label, className = "" }) {
   let current = value, disabled = false;
   const buttons = options.map(o => h("button", {
-    type: "button", class: ["pill", o.value === current && "active"], role: "radio", "aria-checked": o.value === current, dataset: { value: String(o.value) },
-    onclick: () => { if (disabled || o.value === current) return; set(o.value); onChange?.(o.value); },
+    type: "button", class: ["pill", o.value === current && "active"], role: "radio", "aria-checked": o.value === current,
+    tabindex: o.value === current || (o === options[0] && !options.some(x => x.value === current)) ? 0 : -1, dataset: { value: String(o.value) },
+    onclick: () => choose(o.value),
   }, h("span", { class: "n" }, o.label), o.detail ? h("span", { class: "d" }, o.detail) : null));
-  const el = h("div", { class: ["pill-row", className], role: "radiogroup", "aria-label": label }, buttons);
+  const el = h("div", { class: ["pill-row", className], role: "radiogroup", "aria-label": label,
+    onkeydown: e => {
+      if (disabled) return;
+      const i = buttons.indexOf(document.activeElement);
+      const next = radioKeyTarget(e.key, i < 0 ? 0 : i, buttons.length);
+      if (next == null) return;
+      e.preventDefault();
+      buttons[next].focus();
+      choose(options[next].value);
+    } }, buttons);
+  function choose(v) { if (disabled || v === current) return; set(v); onChange?.(v); }
   function set(v) {
     current = v;
-    buttons.forEach((b, i) => { const on = options[i].value === v; b.classList.toggle("active", on); b.setAttribute("aria-checked", on); });
+    let any = options.some(o => o.value === v);
+    buttons.forEach((b, i) => {
+      const on = options[i].value === v;
+      b.classList.toggle("active", on); b.setAttribute("aria-checked", String(on));
+      b.tabIndex = on || (!any && i === 0) ? 0 : -1;
+    });
   }
   return { el, set, get value() { return current; }, setDisabled(d) { disabled = d; buttons.forEach(b => (b.disabled = d)); } };
+}
+
+/** Index to move to for a radio-group key press, or null when the key is not handled. Pure (tested). */
+export function radioKeyTarget(key, index, count) {
+  if (!count) return null;
+  switch (key) {
+    case "ArrowRight": case "ArrowDown": return (index + 1) % count;
+    case "ArrowLeft": case "ArrowUp": return (index - 1 + count) % count;
+    case "Home": return 0;
+    case "End": return count - 1;
+    default: return null;
+  }
 }
 
 let uid = 0;
@@ -114,12 +146,41 @@ export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 // ---- feedback: toasts and the screen-reader live region ----
 
+/** Toasts: errors persist until dismissed; others auto-dismiss but pause while hovered or focused. */
 export function toast(message, { kind = "info", ms = 4200 } = {}) {
   let host = document.getElementById("toasts");
-  if (!host) { host = h("div", { id: "toasts", class: "toasts" }); document.body.append(host); }
-  const t = h("div", { class: ["toast", kind], role: kind === "error" ? "alert" : "status" }, message);
+  if (!host) {
+    host = h("div", { id: "toasts", class: "toasts", "aria-live": "polite", "aria-atomic": "false" });
+    document.body.append(host);
+  }
+  // Identical messages are not stacked (persistent error toasts would otherwise pile up).
+  for (const old of host.children) if (old.dataset.msg === message && old.classList.contains(kind)) return old;
+  const t = h("div", { dataset: { msg: message }, class: ["toast", kind], role: kind === "error" ? "alert" : "status" }, h("span", { class: "toast-msg" }, message));
+  const dismiss = () => { t.classList.add("out"); setTimeout(() => t.remove(), 300); };
+  let timer = null;
+  const start = () => { if (kind !== "error") { clearTimeout(timer); timer = setTimeout(dismiss, ms); } };
+  const stop = () => clearTimeout(timer);
+  if (kind === "error") {
+    t.append(h("button", { type: "button", class: "toast-close", "aria-label": "Fermer le message", onclick: dismiss }, icon("x", 16)));
+  } else {
+    t.addEventListener("pointerenter", stop); t.addEventListener("pointerleave", start);
+    t.addEventListener("focusin", stop); t.addEventListener("focusout", start);
+  }
   host.append(t);
-  setTimeout(() => { t.classList.add("out"); setTimeout(() => t.remove(), 300); }, ms);
+  start();
+  return t;
+}
+
+/** Show a modal <dialog> and give focus back to `opener` (default: the element focused before) when it closes. */
+export function openDialog(dialog, opener = document.activeElement) {
+  const back = opener && opener !== document.body ? opener : null;
+  dialog.addEventListener("close", () => {
+    if (back && back.isConnected) back.focus({ preventScroll: true });
+  }, { once: true });
+  if (!dialog.open) dialog.showModal();
+  // Native modal dialogs already trap focus and close on Escape; make sure something inside has focus.
+  if (!dialog.contains(document.activeElement)) { const f = dialog.querySelector("[autofocus], button, [href], input, select"); if (f) f.focus(); else { dialog.tabIndex = -1; dialog.focus(); } }
+  return dialog;
 }
 
 export function announce(message) {
